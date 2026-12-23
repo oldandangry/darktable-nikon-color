@@ -64,7 +64,7 @@ Then read [the user guide](docs/USER_GUIDE.md). It is short, and it explains whi
 
 ## Where the colours come from
 
-Nikon doesn't publish how its colour works. The colour data come from NX Studio, by reverse engineering. We also disassembled the firmware of one camera, the Z 7II, and found parts of the same colour model there. We share the results, but not the details of the firmware: our understanding of it has not been thoroughly validated, and mistakes there could have consequences. [The colour pipeline](docs/COLOR_PIPELINE.md#where-this-comes-from) says more.
+Nikon doesn't publish how its colour works. The colour data come from NX Studio, by reverse engineering. We also disassembled the firmware of the Z 7II and found parts of the same colour model there. In places we compared it with the firmware of the Z 7 and the Z 6II. We share the results, but not the details of the firmware: our understanding of it has not been thoroughly validated, and mistakes there could have consequences. [The colour pipeline](docs/COLOR_PIPELINE.md#where-this-comes-from) says more.
 
 The research, code and documentation were created with extensive help from AI assistants, under the direction of the project's author. [Validation](docs/VALIDATION.md) says what was tested, what the results were and what is still open.
 

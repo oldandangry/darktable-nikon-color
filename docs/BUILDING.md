@@ -145,7 +145,7 @@ A Windows build does not depend on where or when it was made. Local paths and th
    Get-FileHash .local\stage\windows\bin\libdarktable.dll, .local\stage\windows\lib\darktable\plugins\libcolorin.dll
    ```
 
-3. Check every file of the downloaded package:
+3. Check every file of the downloaded package. Use this repository as it was at the release (`git checkout 5.8.0-nikon.1`), because texts that are also in the package may have changed since:
 
    ```bash
    python3 tools/package.py check darktable-5.8.0-nikon.1-win64.zip

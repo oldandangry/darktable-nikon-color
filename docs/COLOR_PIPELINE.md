@@ -34,7 +34,7 @@ rgb = R · decode( T · K(hue) · L · encode( P · M · camera RGB ) )
 Nikon does not document its colour processing, and we had no access to internal documents. What is described here was worked out by reverse engineering, from two sources:
 
 - **NX Studio 1.11.0.** All colour data in the module come from it, and it is what the module was compared with.
-- **The firmware of the Z 7II.** We disassembled it and read the parts that deal with colour. The camera stores the body matrix, combines it with the same input conversion `P` as NX Studio, and holds the same matrix `L`. What its image processor then does with them we did not establish. We examined no other camera's firmware, and changed nothing in any camera.
+- **The firmware of the Z 7II.** We disassembled it and read the parts that deal with colour. The camera stores the body matrix, combines it with the same input conversion `P` as NX Studio, and holds the same matrix `L` and the same hue data, from which `K` is made. What its image processor then does with them we did not establish. In places we compared it with the firmware of the Z 7 and the Z 6II. The Z 7's holds the same `L` and hue data as the Z 7II's. We changed nothing in any camera.
 
 So the module follows NX Studio. That a camera makes its own JPEGs in the same way is plausible, but not shown.
 

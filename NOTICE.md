@@ -29,7 +29,7 @@ The two photos in `docs/images/`, `nikon-off.jpg` and `nikon-on.jpg`, are also Â
 
 `src/data/nikon_scene.json` holds matrices, hue coefficients and small tables: the numbers that describe how Nikon's NX Studio 1.11.0 treats the colours of each supported camera. They were found by reverse engineering that software. The conversion to linear Rec.2020 and the scaling with exposure were added by this project.
 
-The research also used the firmware of one camera, the Z 7II, which was disassembled and read. Some of the same numbers occur there. No camera's firmware was changed.
+The research also used the firmware of three cameras. The Z 7II's was disassembled and read, and compared in places with the Z 7's and the Z 6II's. Some of the same numbers occur in the Z 7II's and the Z 7's. No camera's firmware was changed.
 
 No firmware and no program code of Nikon's is included here, in any form, and the disassembly is not published. Our understanding of the firmware has not been thoroughly validated, and misunderstandings about how it works could have consequences. We also want to stay clear of the legal questions that sharing such details could raise. [The colour pipeline](docs/COLOR_PIPELINE.md#where-this-comes-from) says what was found at a conceptual level.
 
