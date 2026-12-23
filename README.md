@@ -8,11 +8,11 @@ This is darktable 5.8.0 with one addition: a checkbox, **Nikon scene-linear colo
 
 | Nikon off | Nikon on |
 | :-: | :-: |
-| [![An autumn forest path with darktable's standard colour: the spruce branches are a dull green](docs/images/nikon-off.jpg)](docs/images/nikon-off.jpg) | [![The same photo with the Nikon colour: the spruce and the moss are a stronger green](docs/images/nikon-on.jpg)](docs/images/nikon-on.jpg) |
+| [![A pink dahlia with a bumblebee, in darktable's standard colour: the petals are a muted pink and the background a greyish green](docs/images/nikon-off.jpg)](docs/images/nikon-off.jpg) | [![The same photo with the Nikon colour: the petals are a stronger pink and the background a clearer green](docs/images/nikon-on.jpg)](docs/images/nikon-on.jpg) |
 
-One Z 7II photo, exported twice from the same edit. Only the checkbox differs: white balance, exposure and tone mapping are the same in both, and *color calibration* is off in both. So the first picture shows darktable's matrix, not darktable's default edit. Click a picture to see it larger.
+One Z 7II photo with the checkbox off and on. Both use the as-shot white balance and *sigmoid* set to *smooth*. Click a picture to see it larger.
 
-Both pictures use *sigmoid* with its gentle *smooth* preset, and the difference between them is subtle. In your own edits it can be much clearer. With other tone mappers, *AgX* in particular, Nikon on and off can differ noticeably in saturation and in how certain colours are handled.
+How much the colours differ depends on what is in the photo and on the tone mapping you use.
 
 > ☕ **Enjoying the colours?** This project took a great deal of work, and it is free for everyone. If it is useful to you and you would like to support it, you can [buy me a coffee](https://buymeacoffee.com/oldandangry). Thank you!
 
