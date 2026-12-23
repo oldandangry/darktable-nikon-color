@@ -141,7 +141,8 @@ These checks ran on darktable 5.8.0, with the module built from this source. On 
 - **On Windows:** the rows above without a tick. The others were run only on the computer the release was built on. On one other Windows computer it was tried by hand, without problems: started from the downloaded zip, a picture exported with the Nikon option on, and the edit still there after a restart.
 - **Graphics cards** beyond that one export. The other checks ran with OpenCL switched off on Linux. AMD and Intel cards, and what happens when the card reports an error, are untested.
 - **On Linux:** systems other than Ubuntu 24.04 and Arch Linux. On Arch, one Z 7II file was tested.
-- **macOS,** and Windows on ARM.
+- **On macOS:** photos and the darkroom. GitHub built this version on an Apple Silicon Mac with macOS 15. There it starts and exports a small test picture, and the [compact checks](../tests/README.md#compact-checks) pass. Intel Macs were not tried.
+- **Windows on ARM.**
 - **Speed** in this version.
 - **The camera's own JPEGs.** All comparisons are with NX Studio.
 - **Noisy photos.** How noise shifts colours ([why it does](COLOR_PIPELINE.md#properties-and-what-follows-from-them)) was calculated, not measured on photos.

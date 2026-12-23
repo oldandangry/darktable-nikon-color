@@ -5,6 +5,7 @@ The module is not a plug-in that can be added to any darktable. It comes as a ch
 | You want | Go to |
 | --- | --- |
 | to use it on Linux | [Linux](#linux) |
+| to try it on a Mac | [macOS](#macos) |
 | to run the tests, or work on the code | [A pair for testing](#a-pair-for-testing) |
 | to build the Windows files | [Windows](#windows) |
 | to check that a release was built from this source | [Check a release](#check-a-release) |
@@ -63,6 +64,24 @@ cp package/themes/grey-orange.css "$HOME/darktable-nikon/share/darktable/themes/
 The build uses its own settings folder, `~/.config/darktable-nikon`, and can run beside your other darktable. Its version is shown as `5.8.0+nikon.1`: darktable 5.8.0, with release 1 of this module.
 
 To remove it, delete `~/darktable-nikon`. Your edits are in the settings folder.
+
+## macOS
+
+> **Not tried with photos.** It builds and starts on Apple Silicon with macOS 15, and the module's own checks pass there. Nobody has opened a NEF or used the darkroom yet. darktable 5.8 does not support Intel Macs.
+
+**1. Install the tools:** Apple's Xcode (26.3 was used) and [Homebrew](https://brew.sh/). Then [get the source](#get-the-source).
+
+**2. Install what darktable needs,** from its own list:
+
+```bash
+brew bundle --file .local/upstream/.ci/Brewfile
+```
+
+**3. Build, install and start it** with the same commands as on [Linux](#linux).
+
+darktable has [instructions of its own](https://github.com/darktable-org/darktable/blob/release-5.8.0/packaging/macosx/BUILD_hb.txt) for turning a build into an app. We have not tried them with this module. If you do, leave out `--configdir` and `--cachedir` when you start it, because they point to the folders of an ordinary darktable.
+
+[`macos.yml`](../.github/workflows/macos.yml) does the same on one of GitHub's Macs: it builds darktable, starts it, exports a small test picture and runs the compact checks. It is started by hand, under *Actions → macOS*.
 
 ## A pair for testing
 

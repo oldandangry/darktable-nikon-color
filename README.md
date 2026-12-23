@@ -58,7 +58,7 @@ It runs beside a darktable you already have. It has its own settings and library
 
 **Linux:** there is no package. You can [build it from source](docs/BUILDING.md#linux).
 
-**macOS:** not tried.
+**macOS:** there is no package. It [builds from source](docs/BUILDING.md#macos) on Apple Silicon, but nobody has used it with photos there yet. If you try it, please [tell us how it went](https://github.com/oldandangry/darktable-nikon-color/issues).
 
 Then read [the user guide](docs/USER_GUIDE.md). It is short, and it explains white balance, color calibration and copying an edit to other photos.
 

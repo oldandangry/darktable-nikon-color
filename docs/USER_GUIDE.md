@@ -24,7 +24,7 @@ For a newer release, unpack it into a new folder. It uses the same settings fold
 
 To remove it, delete that folder and the settings folder ([where it is](#beside-a-standard-darktable)). The settings folder holds the library with your edits, so keep it if you may want them again.
 
-**Linux.** Build it as described in [Building](BUILDING.md#linux).
+**Linux and macOS.** Build it as described in [Building](BUILDING.md). On macOS nobody has used it with photos yet.
 
 **Another look.** The Windows package adds a theme to darktable's own: *grey-orange*, dark neutral grey with orange accents. Choose it in *preferences → general → theme*. It changes only darktable's appearance, not your photos. On Linux, first copy [`package/themes/grey-orange.css`](../package/themes/grey-orange.css) into `share/darktable/themes/` of the installed darktable.
 
@@ -92,7 +92,7 @@ This build and a standard darktable can be installed together, and can run at th
 | Settings, library, presets, styles | `darktable` folder | `darktable-nikon` folder |
 | Sidecar files (`.xmp`) | written by default | **off** in a new profile |
 
-On Windows the settings folder is `%LOCALAPPDATA%\darktable-nikon` (paste that into Explorer's address bar); on Linux it is `~/.config/darktable-nikon`.
+On Windows the settings folder is `%LOCALAPPDATA%\darktable-nikon` (paste that into Explorer's address bar); on Linux and macOS it is `~/.config/darktable-nikon`.
 
 **Why sidecar files are off.** darktable can save an edit in an `.xmp` file beside the photo. A standard darktable would read this build's files but not understand the Nikon setting, and would show the photo in other colours. If only this build uses your photo folder, you can turn them on in *preferences → storage*. The window that welcomes you on the first start asks about it too (*create XMP files*); otherwise leave it at *never* there.
 

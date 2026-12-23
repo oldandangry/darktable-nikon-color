@@ -1,0 +1,92 @@
+# Builds darktable with the Nikon module on one of GitHub's Macs, and runs the
+# checks that need neither a photo nor a screen.
+name: macOS
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash # stops at a failure in a pipe, too
+
+env:
+  # what darktable 5.8.0 builds its own macOS package with
+  DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+  MACOSX_DEPLOYMENT_TARGET: "15.0"
+
+jobs:
+  checks:
+    name: Compact checks
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Prepare Python
+        run: |
+          sw_vers; uname -m; cc --version
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet numpy
+          "$RUNNER_TEMP/venv/bin/python" -c 'import sys, numpy; print(sys.version, numpy.__version__)'
+      - name: Run the checks
+        run: |
+          failed=0
+          check() {
+            echo "::group::$*"
+            if "$RUNNER_TEMP/venv/bin/python" "$@"; then result=pass; else result=FAIL; failed=1; fi
+            echo "::endgroup::"
+            echo "$result  $*"
+          }
+          check tools/generate_data.py --check
+          check tests/test_reference.py
+          check tests/test_core.py
+          check tests/test_metadata.py --sanitizers
+          check tests/test_tooling.py
+          exit $failed
+
+  build:
+    name: Build and start
+    runs-on: macos-15
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - name: Get darktable's source and add the module
+        run: |
+          git clone --quiet --branch release-5.8.0 --depth 1 https://github.com/darktable-org/darktable.git .local/upstream
+          git -C .local/upstream submodule --quiet update --init --depth 1 -- src/external/LibRaw src/external/OpenCL \
+            src/external/libxcf src/external/lua-scripts src/external/rawspeed src/external/whereami
+          python3 tools/prepare.py --source .local/upstream
+      - name: Install what darktable needs
+        env:
+          HOMEBREW_NO_INSTALL_UPGRADE: "1"
+        run: |
+          # darktable's own list; like darktable, go on without what fails,
+          # since CMake stops if something necessary is missing
+          brew untap --force aws/tap || true
+          brew update > /dev/null || true
+          brew bundle --file .local/upstream/.ci/Brewfile || true
+      - name: Configure
+        run: |
+          cmake -S .local/upstream -B .local/build/darktable -G Ninja -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_INSTALL_PREFIX="$HOME/darktable-nikon"
+      - name: Build
+        run: cmake --build .local/build/darktable -- -k 0
+      - name: Install
+        run: cmake --install .local/build/darktable > /dev/null
+      - name: Start it
+        run: |
+          app="$HOME/darktable-nikon"
+          "$app/bin/darktable-cli" --version | tee version.txt
+          grep -q '5\.8\.0+nikon\.1' version.txt
+          file "$app"/lib/darktable/plugins/libcolorin.*
+          grep -q 'Nikon scene-linear color' "$app"/lib/darktable/plugins/libcolorin.*
+          "$app/bin/darktable-cli" .local/upstream/data/pixmaps/256x256/darktable.png out.png \
+            --width 1000 --height 1000 --hq true --apply-custom-presets false \
+            --core --disable-opencl -d perf | tee export.txt
+          test -s out.png
+          grep -q 'processed .colorin' export.txt
+          # its own settings folder, and none for a stock darktable
+          test -d "$HOME/.config/darktable-nikon"
+          test ! -e "$HOME/.config/darktable"
