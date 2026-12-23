@@ -40,7 +40,7 @@ So the module follows NX Studio. That a camera makes its own JPEGs in the same w
 
 We publish the results, but not the disassembly or the technical details of the firmware. Our understanding of the firmware has not been thoroughly validated, and misunderstandings about how it works could have consequences. We also want to stay clear of the legal questions that sharing such details could raise. No firmware and no Nikon program code is included here.
 
-Most of the research, the code and the text was made with AI assistants, directed by the project's author. Judge it by [the checks](VALIDATION.md), many of which you can repeat. Some of it may be wrong, and [corrections](../README.md#reporting-a-problem) are welcome.
+The research, code and documentation were created with extensive help from AI assistants, under the direction of the project's author. Judge the result by [the checks](VALIDATION.md), many of which you can repeat. Some of it may be wrong, and [corrections](../README.md#reporting-a-problem) are welcome.
 
 ## Why one matrix is not enough
 
