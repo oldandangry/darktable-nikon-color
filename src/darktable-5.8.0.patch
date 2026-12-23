@@ -1,0 +1,1090 @@
+diff --git a/src/common/darktable.c b/src/common/darktable.c
+index aa176b4..b1700fb 100644
+--- a/src/common/darktable.c
++++ b/src/common/darktable.c
+@@ -276,7 +276,7 @@ static int usage(const char *argv0)
+          "--cachedir DIR\n"
+          "    darktable keeps a cache of image thumbnails for fast image preview\n"
+          "    and precompiled OpenCL binaries for fast startup. By default the\n"
+-         "    cache is located in $HOME/.cache/darktable/. Multiple thumbnail\n"
++         "    cache is located in $HOME/.cache/darktable-nikon/. Multiple thumbnail\n"
+          "    caches may exist in parallel, one for each library file.\n"
+          "\n"
+          "--conf KEY=VALUE\n"
+@@ -286,7 +286,7 @@ static int usage(const char *argv0)
+          "\n"
+          "--configdir DIR\n"
+          "    Where darktable stores user-specific configuration.\n"
+-         "    The default location is $HOME/.config/darktable/\n"
++         "    The default location is $HOME/.config/darktable-nikon/\n"
+          "\n"
+          "--datadir DIR\n"
+          "    Define the directory where darktable finds its runtime data.\n"
+@@ -386,7 +386,7 @@ static int usage(const char *argv0)
+          "--library FILE\n"
+          "    Specifies an alternate location for darktable's image information database,\n"
+          "    which is stored in an SQLite file by default (library.db) in the directory\n"
+-         "    specified by --configdir or $HOME/.config/darktable/. You can use this\n"
++         "    specified by --configdir or $HOME/.config/darktable-nikon/. You can use this\n"
+          "    option for experimentation without affecting your original library.db.\n"
+          "    If the specified database file doesn't exist, darktable will create it.\n"
+          "\n"
+@@ -1890,7 +1890,7 @@ int dt_init(int argc,
+     {
+       gchar *cfg = configdir_from_command
+         ? g_strdup(configdir_from_command)
+-        : g_build_filename(g_get_user_config_dir(), "darktable", NULL);
++        : g_build_filename(g_get_user_config_dir(), "darktable-nikon", NULL);
+       library = g_build_filename(cfg, "library.db", NULL);
+       g_free(cfg);
+     }
+@@ -2149,8 +2149,26 @@ int dt_init(int argc,
+            default_dbname ? "" : "-",
+            default_dbname ? "" : dblabel);
+ 
++  // A profile without its darktablerc is new. It starts without sidecar files,
++  // which a stock darktable sharing the image folder would read without the
++  // Nikon edit, and without the user's password store. Both stay the user's
++  // choice.
++  const gboolean new_profile = !g_file_test(darktablerc, G_FILE_TEST_EXISTS);
++
+   dt_conf_init(darktable.conf, darktablerc, FALSE, config_override);
+ 
++  if(new_profile)
++  {
++    // into the table itself: dt_conf_set_string() does not store a value that
++    // repeats a --conf override, and darktable-cli gives one for the sidecars
++    dt_pthread_mutex_lock(&darktable.conf->mutex);
++    g_hash_table_insert(darktable.conf->table,
++                        g_strdup("write_sidecar_files"), g_strdup("never"));
++    g_hash_table_insert(darktable.conf->table,
++                        g_strdup("plugins/pwstorage/pwstorage_backend"), g_strdup("none"));
++    dt_pthread_mutex_unlock(&darktable.conf->mutex);
++  }
++
+   g_slist_free_full(config_override, dt_conf_string_entry_free);
+ 
+   if(has_workspace)
+@@ -2226,7 +2244,7 @@ int dt_init(int argc,
+         if(!connection) connection = g_bus_get_sync(G_BUS_TYPE_SESSION, NULL, NULL);
+         // ... and send it to the running instance of darktable
+         image_loaded_elsewhere =
+-          g_dbus_connection_call_sync(connection, "org.darktable.service", "/darktable",
++          g_dbus_connection_call_sync(connection, "org.darktable.nikon.service", "/darktable",
+                                       "org.darktable.service.Remote", "Open",
+                                       g_variant_new("(s)", filename), NULL,
+                                       G_DBUS_CALL_FLAGS_NONE, -1, NULL, NULL) != NULL;
+diff --git a/src/common/dbus.c b/src/common/dbus.c
+index 3bb9033..d79e557 100644
+--- a/src/common/dbus.c
++++ b/src/common/dbus.c
+@@ -194,7 +194,7 @@ struct dt_dbus_t *dt_dbus_init()
+   if(dbus->introspection_data == NULL) return dbus;
+ 
+   dbus->owner_id = g_bus_own_name(G_BUS_TYPE_SESSION,
+-                                  "org.darktable.service", // FIXME
++                                  "org.darktable.nikon.service", // not stock's, see darktable.c
+                                   G_BUS_NAME_OWNER_FLAGS_NONE, _on_bus_acquired, _on_name_acquired,
+                                   _on_name_lost, dbus, NULL);
+ 
+diff --git a/src/common/file_location.c b/src/common/file_location.c
+index caf467b..36fa3cb 100644
+--- a/src/common/file_location.c
++++ b/src/common/file_location.c
+@@ -212,9 +212,11 @@ gchar *dt_loc_init_generic(const char *absolute_value,
+   return result;
+ }
+ 
++// The Nikon build keeps its own default profile. It can upgrade a library, and
++// it writes edits, that a stock darktable sharing the profile could not read.
+ gboolean dt_loc_init_user_config_dir(const char *configdir)
+ {
+-  char *default_config_dir = g_build_filename(g_get_user_config_dir(), "darktable", NULL);
++  char *default_config_dir = g_build_filename(g_get_user_config_dir(), "darktable-nikon", NULL);
+   darktable.configdir = dt_loc_init_generic(configdir, NULL, default_config_dir);
+   g_free(default_config_dir);
+   return dt_check_opendir("darktable.configdir", darktable.configdir);
+@@ -228,7 +230,7 @@ gboolean dt_loc_init_tmp_dir(const char *tmpdir)
+ 
+ gboolean dt_loc_init_user_cache_dir(const char *cachedir)
+ {
+-  char *default_cache_dir = g_build_filename(g_get_user_cache_dir(), "darktable", NULL);
++  char *default_cache_dir = g_build_filename(g_get_user_cache_dir(), "darktable-nikon", NULL);
+   darktable.cachedir = dt_loc_init_generic(cachedir, NULL, default_cache_dir);
+   g_free(default_cache_dir);
+   return dt_check_opendir("darktable.cachedir", darktable.cachedir);
+diff --git a/src/develop/develop.c b/src/develop/develop.c
+index b74b55d..064c132 100644
+--- a/src/develop/develop.c
++++ b/src/develop/develop.c
+@@ -334,25 +334,30 @@ void dt_dev_process_preview2(dt_develop_t *dev)
+   if(err) dt_print(DT_DEBUG_ALWAYS, "[dev_process_preview2] job queue exceeded!");
+ }
+ 
++// The invalidations move the timestamp before they write the status, so a
++// failing job that stores ERROR over this DIRTY sees the new timestamp
++// afterwards (see dt_dev_process_image_job).
+ void dt_dev_invalidate(dt_develop_t *dev)
+ {
+-  dev->full.pipe->status = DT_DEV_PIXELPIPE_DIRTY;
+   dev->timestamp++;
+   if(dev->preview_pipe)
+     dev->preview_pipe->input_timestamp = dev->timestamp;
+   if(dev->preview2.pipe)
+     dev->preview2.pipe->input_timestamp = dev->timestamp;
++  __atomic_thread_fence(__ATOMIC_SEQ_CST);
++  dev->full.pipe->status = DT_DEV_PIXELPIPE_DIRTY;
+ }
+ 
+ void dt_dev_invalidate_all(dt_develop_t *dev)
+ {
++  dev->timestamp++;
++  __atomic_thread_fence(__ATOMIC_SEQ_CST);
+   if(dev->full.pipe)
+     dev->full.pipe->status = DT_DEV_PIXELPIPE_DIRTY;
+   if(dev->preview_pipe)
+     dev->preview_pipe->status = DT_DEV_PIXELPIPE_DIRTY;
+   if(dev->preview2.pipe)
+     dev->preview2.pipe->status = DT_DEV_PIXELPIPE_DIRTY;
+-  dev->timestamp++;
+ }
+ 
+ // Helper to find the cloned module in pinned_dev that corresponds to a module in src_dev
+@@ -622,12 +627,13 @@ void dt_dev_pin_image(dt_develop_t *dev, const dt_imgid_t imgid)
+ void dt_dev_invalidate_preview(dt_develop_t *dev)
+ {
+   assert(dev);
+-  dev->preview_pipe->status = DT_DEV_PIXELPIPE_DIRTY;
+   dev->timestamp++;
+   if(dev->full.pipe)
+     dev->full.pipe->input_timestamp = dev->timestamp;
+   if(dev->preview2.pipe)
+     dev->preview2.pipe->input_timestamp = dev->timestamp;
++  __atomic_thread_fence(__ATOMIC_SEQ_CST);
++  dev->preview_pipe->status = DT_DEV_PIXELPIPE_DIRTY;
+ }
+ 
+ static void _dev_average_delay_update(gint64 elapsed,
+@@ -690,6 +696,18 @@ static void _dev_zoom_move(dt_dev_viewport_t *port,
+                            const gboolean from_worker,
+                            const gboolean center_fit);
+ 
++// work a failed run did not see: a history, input or reload change, or an
++// invalidation since the run began; zoom alone is not new work, and neither
++// is the load the run itself began with
++static gboolean _error_outdated(const dt_develop_t *dev,
++                                const dt_dev_pixelpipe_t *pipe,
++                                const gboolean own_load)
++{
++  return (pipe->changed & ~DT_DEV_PIPE_ZOOMED)
++    || (pipe->loading && !own_load) || pipe->input_changed || dev->image_force_reload
++    || pipe->input_timestamp != dev->timestamp;
++}
++
+ void dt_dev_process_image_job(dt_develop_t *dev,
+                               dt_dev_viewport_t *port,
+                               dt_dev_pixelpipe_t *pipe,
+@@ -715,6 +733,15 @@ void dt_dev_process_image_job(dt_develop_t *dev,
+     return;
+   }
+ 
++  // the same request would fail again
++  if(pipe->status == DT_DEV_PIXELPIPE_ERROR
++     && !(pipe->changed & ~DT_DEV_PIPE_ZOOMED)
++     && !pipe->loading && !pipe->input_changed && !dev->image_force_reload)
++  {
++    dt_pthread_mutex_unlock(&pipe->mutex);
++    return;
++  }
++
+   dt_control_busy_enter();
+   pipe->input_timestamp = dev->timestamp;
+   // let gui know to draw preview instead of us, if it's there:
+@@ -798,6 +825,8 @@ void dt_dev_process_image_job(dt_develop_t *dev,
+     pipe->input_changed = FALSE;
+   }
+ 
++  // in the darkroom the full pipe keeps `loading` until its run is good
++  const gboolean own_load = pipe->loading;
+   int restarts = 0; // to check looping
+ 
+ restart:
+@@ -938,6 +967,40 @@ restart:
+   if(shutdown <= DT_DEV_PIXELPIPE_PROCESSING)
+     restarts++;
+ 
++  // ERROR holds only for the request that failed; newer work restarts the
++  // job as any other stop does. Status leaves RUNNING during a run only
++  // when another thread asks for one (an invalidation, a color picker), so
++  // ERROR replaces RUNNING and nothing else.
++  if(shutdown == DT_DEV_PIXELPIPE_STOP_ERROR)
++  {
++    dt_dev_pixelpipe_status_t running = DT_DEV_PIXELPIPE_RUNNING;
++    if(!_error_outdated(dev, pipe, own_load)
++       && __atomic_compare_exchange_n(&pipe->status, &running, DT_DEV_PIXELPIPE_ERROR,
++                                      FALSE, __ATOMIC_SEQ_CST, __ATOMIC_SEQ_CST))
++    {
++      // the image is loaded although its edit fails: end the load as a good
++      // run does, or the job would start over on each redraw and the
++      // previews and module controls would wait for it
++      if(own_load) pipe->loading = FALSE;
++
++      // other threads write status and change flags without the pipe
++      // mutex: look again once ERROR is visible, so a concurrent edit or
++      // reload is not lost
++      __atomic_thread_fence(__ATOMIC_SEQ_CST);
++      if(_error_outdated(dev, pipe, FALSE))
++      {
++        if(own_load && dev->image_force_reload) pipe->loading = TRUE;
++        pipe->status = DT_DEV_PIXELPIPE_DIRTY;
++      }
++      dt_mipmap_cache_release(&buf);
++      dt_control_busy_leave();
++      dt_pthread_mutex_unlock(&pipe->mutex);
++      return;
++    }
++    pipe->status = DT_DEV_PIXELPIPE_RUNNING;
++    pipe->input_timestamp = dev->timestamp;
++  }
++
+   if(stopped)
+   {
+     // In some cases we don't restart the pipe but exit with DT_DEV_PIXELPIPE_INVALID status, see _dev_pixelpipe_early_exit()
+@@ -4438,6 +4501,39 @@ void dt_dev_undo_end_record(dt_develop_t *dev)
+     DT_CONTROL_SIGNAL_RAISE(DT_SIGNAL_DEVELOP_HISTORY_CHANGE);
+ }
+ 
++// The view and stored edit a snapshot is rendered for. Loading a snapshot can
++// add rows to its history, so this reads the table and not a loaded history.
++static dt_hash_t _snapshot_request_hash(const dt_imgid_t imgid,
++                                        const int snapshot_id)
++{
++  const dt_view_context_t view = dt_view_get_context_hash();
++  dt_hash_t hash = dt_hash(DT_INITHASH, &imgid, sizeof(imgid));
++  hash = dt_hash(hash, &snapshot_id, sizeof(snapshot_id));
++  hash = dt_hash(hash, &view, sizeof(view));
++
++  sqlite3_stmt *stmt;
++  // clang-format off
++  DT_DEBUG_SQLITE3_PREPARE_V2(dt_database_get(darktable.db),
++                              "SELECT num, module, operation, op_params, enabled,"
++                              "       blendop_params, multi_priority"
++                              " FROM memory.snapshot_history"
++                              " WHERE id = ?1"
++                              " ORDER BY num, rowid",
++                              -1, &stmt, NULL);
++  // clang-format on
++  DT_DEBUG_SQLITE3_BIND_INT(stmt, 1, snapshot_id);
++  while(sqlite3_step(stmt) == SQLITE_ROW)
++  {
++    for(int i = 0; i < sqlite3_column_count(stmt); i++)
++    {
++      const void *value = sqlite3_column_blob(stmt, i);
++      hash = dt_hash(hash, value, sqlite3_column_bytes(stmt, i));
++    }
++  }
++  sqlite3_finalize(stmt);
++  return hash;
++}
++
+ dt_frame_t *dt_dev_image(const dt_imgid_t imgid,
+                          const size_t width,
+                          const size_t height,
+@@ -4449,6 +4545,16 @@ dt_frame_t *dt_dev_image(const dt_imgid_t imgid,
+                          const gboolean finalscale,
+                          const dt_display_output_t *output)
+ {
++  // A selected snapshot without a picture is requested again every 150 ms,
++  // on the GUI thread. The last one that ended in a terminal error is not
++  // rendered again until its view or history changes.
++  static dt_hash_t failed_snapshot = DT_INVALID_HASH;
++  const gboolean is_snapshot = snapshot_id != -1;
++  if(is_snapshot
++     && failed_snapshot != DT_INVALID_HASH
++     && failed_snapshot == _snapshot_request_hash(imgid, snapshot_id))
++    return NULL;
++
+   dt_develop_t dev;
+   dt_dev_init(&dev, TRUE);
+   dev.gui_attached = FALSE;
+@@ -4488,7 +4594,11 @@ dt_frame_t *dt_dev_image(const dt_imgid_t imgid,
+   // this develop and the profile infos it frees
+   dt_frame_t *frame = pipe->frame;
+   pipe->frame = NULL;
++  const gboolean failed = pipe->status == DT_DEV_PIXELPIPE_ERROR;
+   dt_dev_cleanup(&dev);
++
++  if(is_snapshot && failed)
++    failed_snapshot = _snapshot_request_hash(imgid, snapshot_id);
+   return frame;
+ }
+ 
+diff --git a/src/develop/pixelpipe_hb.c b/src/develop/pixelpipe_hb.c
+index df32b5c..70facd5 100644
+--- a/src/develop/pixelpipe_hb.c
++++ b/src/develop/pixelpipe_hb.c
+@@ -61,6 +61,12 @@ static inline gboolean _pipe_has_shutdown(dt_dev_pixelpipe_t *pipe)
+       && stopper != DT_DEV_PIXELPIPE_STOP_DATA;
+ }
+ 
++// the output of a module that raised a terminal error is not valid and must not be cached
++static inline gboolean _pipe_has_error(dt_dev_pixelpipe_t *pipe)
++{
++  return dt_atomic_get_int(&pipe->shutdown) == DT_DEV_PIXELPIPE_STOP_ERROR;
++}
++
+ // benchmarking and pfm dumps should happen for these pipes if there is no shutdown request
+ static inline gboolean _is_debug_pipe(dt_dev_pixelpipe_t *pipe)
+ {
+@@ -122,6 +128,7 @@ const char *dt_dev_pixelpipe_shutdown_to_str(const dt_dev_pixelpipe_stopper_t st
+   case DT_DEV_PIXELPIPE_STOP_ZOOM:  return "DT_DEV_PIXELPIPE_STOP_ZOOM";
+   case DT_DEV_PIXELPIPE_STOP_DATA:  return "DT_DEV_PIXELPIPE_STOP_DATA";
+   case DT_DEV_PIXELPIPE_STOP_PIECE: return "DT_DEV_PIXELPIPE_STOP_PIECE";
++  case DT_DEV_PIXELPIPE_STOP_ERROR: return "DT_DEV_PIXELPIPE_STOP_ERROR";
+   default:                          return "DT_DEV_PIXELPIPE_STOP_UNDEFINED";
+   }
+ }
+@@ -420,7 +427,10 @@ void dt_dev_pixelpipe_set_shutdown(dt_dev_pixelpipe_t *pipe,
+                                    const dt_dev_pixelpipe_stopper_t stopper)
+ {
+   int expected = DT_DEV_PIXELPIPE_PROCESSING;
+-  const gboolean new = dt_atomic_CAS_int(&pipe->shutdown, &expected, stopper);
++  gboolean new = dt_atomic_CAS_int(&pipe->shutdown, &expected, stopper);
++  // a terminal error also replaces an earlier request
++  while(!new && stopper == DT_DEV_PIXELPIPE_STOP_ERROR && expected != DT_DEV_PIXELPIPE_STOP_ERROR)
++    new = dt_atomic_CAS_int(&pipe->shutdown, &expected, stopper);
+   if(new)
+     dt_print_pipe(DT_DEBUG_PIPE, "pipe shutdown request",
+       pipe, NULL, pipe->devid, NULL, NULL,
+@@ -1590,6 +1600,7 @@ static inline float *_get_fast_blendcache(const size_t nfloats,
+ */
+ static inline dt_dev_pixelpipe_stopper_t _module_pipe_stop(dt_dev_pixelpipe_t *pipe,
+                                                            const dt_iop_module_t *module,
++                                                           const float *incacheline,
+                                                            float *outcacheline)
+ {
+   const dt_dev_pixelpipe_stopper_t stopper = dt_atomic_get_int(&pipe->shutdown);
+@@ -1597,6 +1608,18 @@ static inline dt_dev_pixelpipe_stopper_t _module_pipe_stop(dt_dev_pixelpipe_t *p
+   if(stopper <= DT_DEV_PIXELPIPE_PROCESSING)
+     return DT_DEV_PIXELPIPE_STOP_NO;
+ 
++  // the failed input, the output and everything after it are not to be reused
++  if(stopper == DT_DEV_PIXELPIPE_STOP_ERROR)
++  {
++    dt_print_pipe(DT_DEBUG_PIPE, "module pipe stop",
++        pipe, module, pipe->devid, NULL, NULL, "%s",
++        dt_dev_pixelpipe_shutdown_to_str(stopper));
++    dt_dev_pixelpipe_invalidate_cacheline(pipe, incacheline, "terminal error input");
++    dt_dev_pixelpipe_invalidate_cacheline(pipe, outcacheline, "terminal error output");
++    dt_dev_pixelpipe_cache_invalidate_later(pipe, module->iop_order, "terminal error: ");
++    return stopper;
++  }
++
+   /** Ignore some UI shutdown requests
+       As every shutdown request is restarting the pipe it's better to ignore them
+       by resetting shutdown to DT_DEV_PIXELPIPE_PROCESSING if
+@@ -1630,8 +1653,9 @@ static inline dt_dev_pixelpipe_stopper_t _module_pipe_stop(dt_dev_pixelpipe_t *p
+         ignore_late ? "late " : "",
+         ignore_visual && dt_pipe_is_fast(pipe) ? "fast pipe " : "",
+         ignore_visual && dt_pipe_mask_display(pipe) ? "mask visual" : "");
+-    dt_atomic_set_int(&pipe->shutdown, DT_DEV_PIXELPIPE_PROCESSING);
+-    return DT_DEV_PIXELPIPE_STOP_NO;
++    int expected = stopper;
++    if(dt_atomic_CAS_int(&pipe->shutdown, &expected, DT_DEV_PIXELPIPE_PROCESSING))
++      return DT_DEV_PIXELPIPE_STOP_NO;
+   }
+ 
+   dt_print_pipe(DT_DEBUG_PIPE, "module pipe stop",
+@@ -1673,9 +1697,11 @@ gboolean dt_dev_piece_shutdown(dt_dev_pixelpipe_iop_t *piece, const gboolean tes
+   /** There is a pending shutdown request while processing a piece with high payload.
+       By setting shutdown to DT_DEV_PIXELPIPE_STOP_PIECE we deligate the shutdown to
+       _module_pipe_stop() and enforce cacheline invalidations for iop_orders following
+-      the testing module.
++      the testing module. A terminal error stays as it is.
+   */
+-  dt_atomic_set_int(&piece->pipe->shutdown, DT_DEV_PIXELPIPE_STOP_PIECE);
++  int expected = stopper;
++  if(stopper != DT_DEV_PIXELPIPE_STOP_ERROR)
++    dt_atomic_CAS_int(&piece->pipe->shutdown, &expected, DT_DEV_PIXELPIPE_STOP_PIECE);
+   return TRUE;
+ }
+ 
+@@ -1889,7 +1915,7 @@ static gboolean _pixelpipe_process_on_CPU(dt_dev_pixelpipe_t *pipe,
+     else
+     {
+       module->process_tiling(module, piece, tmp, *output, roi_in, roi_out, in_bpp);
+-      if(want_bcache)
++      if(want_bcache && !_pipe_has_error(pipe))
+       {
+         if(dt_pipe_no_mask_display(pipe))
+         {
+@@ -1927,7 +1953,7 @@ static gboolean _pixelpipe_process_on_CPU(dt_dev_pixelpipe_t *pipe,
+         _cpu_benchmark(pipe, module, piece, tmp, *output, roi_out, roi_in);
+ 
+       module->process(module, piece, tmp, *output, roi_in, roi_out);
+-      if(want_bcache)
++      if(want_bcache && !_pipe_has_error(pipe))
+       {
+         if(dt_pipe_no_mask_display(pipe))
+         {
+@@ -1944,7 +1970,7 @@ static gboolean _pixelpipe_process_on_CPU(dt_dev_pixelpipe_t *pipe,
+                          | PIXELPIPE_FLOW_PROCESSED_WITH_TILING);
+   }
+ 
+-  if(_module_pipe_stop(pipe, module, *output) != DT_DEV_PIXELPIPE_STOP_NO)
++  if(_module_pipe_stop(pipe, module, input, *output) != DT_DEV_PIXELPIPE_STOP_NO)
+   {
+     if(input != tmp)
+     {
+@@ -3125,7 +3151,7 @@ static gboolean _dev_pixelpipe_process_rec(dt_dev_pixelpipe_t *pipe,
+           pipe->dsc.cst = module->output_colorspace(module, pipe, piece);
+         }
+ 
+-        const dt_dev_pixelpipe_stopper_t cl_stopper = _module_pipe_stop(pipe, module, *output);
++        const dt_dev_pixelpipe_stopper_t cl_stopper = _module_pipe_stop(pipe, module, input, *output);
+         if(cl_stopper != DT_DEV_PIXELPIPE_STOP_NO)
+         {
+           /*  In case of a DT_DEV_PIXELPIPE_STOP_DATA or DT_DEV_PIXELPIPE_STOP_PIECE shutdown
+@@ -3324,7 +3350,7 @@ static gboolean _dev_pixelpipe_process_rec(dt_dev_pixelpipe_t *pipe,
+           pipe->dsc.cst = module->output_colorspace(module, pipe, piece);
+         }
+ 
+-        if(_module_pipe_stop(pipe, module, *output) != DT_DEV_PIXELPIPE_STOP_NO)
++        if(_module_pipe_stop(pipe, module, input, *output) != DT_DEV_PIXELPIPE_STOP_NO)
+         {
+           if(input != tmp)
+           {
+@@ -3939,8 +3965,11 @@ restart:
+   // Check if we had opencl errors, those can come in two ways:
+   //   processed pipe->opencl_error checked via 'err'
+   //   OpenCL events so oclerr is TRUE
++  // A terminal error is the result of this run, the CPU would give the same.
+   const int old_devid = pipe->devid;
+-  if(oclerr || (err && pipe->opencl_error))
++  if(_pipe_has_error(pipe))
++    pipe->opencl_error = FALSE;
++  else if(oclerr || (err && pipe->opencl_error))
+   {
+     // Well, there were errors -> we might need to free an invalid opencl memory object
+     dt_opencl_release_mem_object(cl_mem_out);
+diff --git a/src/develop/pixelpipe_hb.h b/src/develop/pixelpipe_hb.h
+index 925780b..6ff718e 100644
+--- a/src/develop/pixelpipe_hb.h
++++ b/src/develop/pixelpipe_hb.h
+@@ -155,7 +155,8 @@ typedef enum dt_dev_pixelpipe_status_t
+   DT_DEV_PIXELPIPE_DIRTY = 0,   // history stack changed or image new
+   DT_DEV_PIXELPIPE_RUNNING = 1, // pixelpipe is running
+   DT_DEV_PIXELPIPE_VALID = 2,   // pixelpipe has finished; valid result
+-  DT_DEV_PIXELPIPE_INVALID = 3  // pixelpipe has finished; invalid result
++  DT_DEV_PIXELPIPE_INVALID = 3, // pixelpipe has finished; invalid result
++  DT_DEV_PIXELPIPE_ERROR = 4    // terminal processing error; retry after an input/history change
+ } dt_dev_pixelpipe_status_t;
+ 
+ /* dt_dev_pixelpipe_stopper_t is used for shutdown in dt_dev_pixelpipe_t.
+@@ -197,6 +198,11 @@ typedef enum dt_dev_pixelpipe_status_t
+     As we missed processing the correct output and all following modules
+     will give different results accordingly we clear cachelines for following
+     modules (possibly writing back input cl_mem to host for a faster restart).
++
++    DT_DEV_PIXELPIPE_STOP_ERROR
++    A module could not produce valid output and running it again would fail the same way.
++    It replaces any other state and nothing replaces it during the pipe run. The run is not
++    restarted unless there is newer work, see DT_DEV_PIXELPIPE_ERROR.
+ */
+ 
+ typedef enum dt_dev_pixelpipe_stopper_t
+@@ -208,6 +214,7 @@ typedef enum dt_dev_pixelpipe_stopper_t
+   DT_DEV_PIXELPIPE_STOP_ZOOM,
+   DT_DEV_PIXELPIPE_STOP_DATA,
+   DT_DEV_PIXELPIPE_STOP_PIECE,
++  DT_DEV_PIXELPIPE_STOP_ERROR,
+ } dt_dev_pixelpipe_stopper_t;
+ 
+ typedef struct dt_dev_detail_mask_t
+diff --git a/src/iop/CMakeLists.txt b/src/iop/CMakeLists.txt
+index 92cb002..3816be8 100644
+--- a/src/iop/CMakeLists.txt
++++ b/src/iop/CMakeLists.txt
+@@ -81,11 +81,20 @@ add_iop(exposure "exposure.c" DEFAULT_VISIBLE)
+ add_iop(equalizer "equalizer.c")
+ add_iop(rgbcurve "rgbcurve.c")
+ add_iop(colorbalance "colorbalance.c" DEFAULT_VISIBLE)
+-add_iop(colorin "colorin.c" DEFAULT_VISIBLE)
++add_iop(colorin "colorin.c" "nikon_scene.c" "nikon_nef.c" DEFAULT_VISIBLE)
+ # The matrix and Lab conversion must round like the OpenCL kernels: the
+ # Release -ffast-math contracts them to fma and turns the division in the
+ # Lab function into a reciprocal multiply.
+ target_compile_options(colorin PRIVATE -fno-fast-math -ffp-contract=off)
++# The Nikon helpers need this on their own account.
++set_source_files_properties(nikon_scene.c nikon_nef.c PROPERTIES
++  COMPILE_OPTIONS "-fno-fast-math;-ffp-contract=off")
++install(TARGETS colorin DESTINATION ${CMAKE_INSTALL_LIBDIR}/darktable/plugins COMPONENT NikonPair)
++if(WIN32)
++  install(TARGETS lib_darktable RUNTIME DESTINATION bin COMPONENT NikonPair)
++else()
++  install(TARGETS lib_darktable LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}/darktable COMPONENT NikonPair)
++endif()
+ add_iop(colorout "colorout.c")
+ add_iop(colorchecker "colorchecker.c")
+ add_iop(clipping "clipping.c" DEFAULT_VISIBLE)
+diff --git a/src/iop/colorin.c b/src/iop/colorin.c
+index 3b8a047..133e787 100644
+--- a/src/iop/colorin.c
++++ b/src/iop/colorin.c
+@@ -51,6 +51,12 @@
+ #include "develop/imageop_math.h"
+ #include "develop/imageop_gui.h"
+ #include "iop/iop_api.h"
++#include "nikon_scene.h"
++#include "nikon_nef.h"
++#include "common/undo.h"
++#include "common/chromatic_adaptation.h"
++#include "common/illuminants.h"
++#include "develop/blend.h"
+ 
+ #include <assert.h>
+ #include <math.h>
+@@ -68,7 +74,7 @@
+ // grid of the LittleCMS transform baked for the GPU, see _bake_clut()
+ #define CLUT_LEVEL 65
+ 
+-DT_MODULE_INTROSPECTION(8, dt_iop_colorin_params_t)
++DT_MODULE_INTROSPECTION(1009, dt_iop_colorin_params_t)
+ 
+ static void update_profile_list(dt_iop_module_t *self);
+ 
+@@ -92,11 +98,12 @@ typedef struct dt_iop_colorin_params_t
+   dt_colorspaces_color_profile_type_t type_work; // $DEFAULT: DT_COLORSPACE_LIN_REC2020
+   char filename_work[DT_IOP_COLOR_ICC_LEN];
+   gboolean output_rgb; // $DEFAULT: TRUE
++  gboolean nikon_scene;
+ } dt_iop_colorin_params_t;
+ 
+ typedef struct dt_iop_colorin_gui_data_t
+ {
+-  GtkWidget *profile_combobox, *clipping_combobox, *work_combobox;
++  GtkWidget *profile_combobox, *clipping_combobox, *work_combobox, *nikon_scene;
+   GList *image_profiles;
+   int n_image_profiles;
+ } dt_iop_colorin_gui_data_t;
+@@ -111,6 +118,10 @@ typedef struct dt_iop_colorin_global_data_t
+ 
+ typedef struct dt_iop_colorin_data_t
+ {
++  gboolean nikon_scene, nikon_metadata_valid, nikon_profile_valid, nikon_prepared;
++  dt_imgid_t nikon_image_id;
++  nikon_nef_metadata nikon_metadata;
++  nikon_scene_state nikon_state;
+   gboolean clear_input;
+   gboolean output_rgb;
+   const dt_iop_order_iccprofile_info_t *work_profile;
+@@ -181,7 +192,7 @@ dt_iop_colorspace_type_t input_colorspace(dt_iop_module_t *self,
+   if(piece)
+   {
+     const dt_iop_colorin_data_t *const d = piece->data;
+-    if(d->type == DT_COLORSPACE_LAB)
++    if(d->type == DT_COLORSPACE_LAB && !d->nikon_scene)
+       return IOP_CS_LAB;
+   }
+   return IOP_CS_RGB;
+@@ -385,6 +396,12 @@ int legacy_params(dt_iop_module_t *self,
+     char filename_work[DT_IOP_COLOR_ICC_LEN];
+   } dt_iop_colorin_params_v7_t;
+ 
++  typedef struct dt_iop_colorin_params_v8_t
++  {
++    dt_iop_colorin_params_v7_t v7;
++    gboolean output_rgb;
++  } dt_iop_colorin_params_v8_t;
++
+ #define DT_IOP_COLOR_ICC_LEN_V5 100
+ 
+   if(old_version == 1)
+@@ -657,7 +674,7 @@ int legacy_params(dt_iop_module_t *self,
+   }
+   if(old_version == 7)
+   {
+-    dt_iop_colorin_params_t *new = calloc(1, sizeof(*new));
++    dt_iop_colorin_params_v8_t *new = calloc(1, sizeof(*new));
+     memcpy(new, old_params, sizeof(dt_iop_colorin_params_v7_t));
+     // existing edits retain the Lab output and its original processing paths
+     new->output_rgb = FALSE;
+@@ -666,6 +683,16 @@ int legacy_params(dt_iop_module_t *self,
+     *new_version = 8;
+     return 0;
+   }
++  // Nikon versions start at 1009; other versions above 8 are unknown
++  if(old_version == 8)
++  {
++    dt_iop_colorin_params_t *new = calloc(1, sizeof(*new));
++    memcpy(new, old_params, sizeof(dt_iop_colorin_params_v8_t));
++    *new_params = new;
++    *new_params_size = sizeof(*new);
++    *new_version = 1009;
++    return 0;
++  }
+   return 1;
+ #undef DT_IOP_COLOR_ICC_LEN_V5
+ }
+@@ -1548,6 +1575,113 @@ static void _process_rgb_matrix(const dt_iop_colorin_data_t *const d,
+   }
+ }
+ 
++static gboolean nikon_read_metadata(const dt_image_t *image, nikon_nef_metadata *metadata)
++{
++  /* The reader admits the supported models; other makers are not read. */
++  if(!image || strcmp(image->exif_maker, "NIKON CORPORATION")) return FALSE;
++  char filename[PATH_MAX] = { 0 };
++  /* The local copy if there is one, as for the raw pixels: the original may be offline. */
++  gboolean from_cache = TRUE;
++  dt_image_full_path(image->id, filename, sizeof(filename), &from_cache);
++  if(!filename[0]) return FALSE;
++  GError *error = NULL;
++  GMappedFile *file = g_mapped_file_new(filename, FALSE, &error);
++  if(!file)
++  {
++    if(error) g_error_free(error);
++    return FALSE;
++  }
++  const int status = nikon_nef_parse((const unsigned char *)g_mapped_file_get_contents(file),
++                                     g_mapped_file_get_length(file), metadata);
++  g_mapped_file_unref(file);
++  return status == 0;
++}
++
++/* Whether the state was prepared from these selector inputs. */
++static gboolean nikon_prepared_for(const nikon_scene_state *state, const nikon_scene_selection *selection)
++{
++  return state->q9[0] == selection->key[0] && state->q9[1] == selection->key[1]
++         && state->auxiliary == selection->auxiliary && state->gate == selection->gate;
++}
++
++/* On a terminal error no camera RGB may be advertised as working RGB. */
++static void nikon_failure(dt_iop_module_t *self, dt_dev_pixelpipe_iop_t *piece, void *out,
++                          const dt_iop_roi_t *roi)
++{
++  if(out && roi && roi->width > 0 && roi->height > 0
++     && piece->dsc_out.datatype == TYPE_FLOAT && piece->dsc_out.channels == 4
++     && (size_t)roi->width <= SIZE_MAX / (size_t)roi->height
++     && (size_t)roi->width * (size_t)roi->height <= SIZE_MAX / (4 * sizeof(float)))
++  {
++    const size_t count = (size_t)roi->width * (size_t)roi->height;
++    float *dst = out;
++    for(size_t i = 0; i < count; i++)
++      dst[4*i] = dst[4*i+1] = dst[4*i+2] = dst[4*i+3] = 0.0f;
++  }
++  /* _preview_pipe_finished_callback() clears the message after a good run. */
++  if(dt_pipe_is_preview(piece->pipe) && self->gui_data)
++    dt_iop_set_module_trouble_message(self, _("Nikon scene processing failed"),
++                                      _("Check the image calibration, white balance and profile settings."), NULL);
++  dt_dev_pixelpipe_set_shutdown(piece->pipe, DT_DEV_PIXELPIPE_STOP_ERROR);
++}
++
++static void nikon_process(dt_iop_module_t *self, dt_dev_pixelpipe_iop_t *piece,
++                          const void *in, void *out, const dt_iop_roi_t *roi_in,
++                          const dt_iop_roi_t *roi_out)
++{
++  dt_iop_colorin_data_t *d = piece->data;
++  if(dt_atomic_get_int(&piece->pipe->shutdown) == DT_DEV_PIXELPIPE_STOP_ERROR)
++  {
++    nikon_failure(self, piece, out, roi_out);
++    return;
++  }
++  if(!in || !out || !roi_in || !roi_out || roi_in->width != roi_out->width
++     || roi_in->height != roi_out->height || roi_in->x != roi_out->x || roi_in->y != roi_out->y
++     || roi_in->scale != roi_out->scale || piece->colors != 4
++     || piece->dsc_in.datatype != TYPE_FLOAT || piece->dsc_in.channels != 4
++     || piece->dsc_out.datatype != TYPE_FLOAT || piece->dsc_out.channels != 4
++     || roi_out->width <= 0 || roi_out->height <= 0
++     || (size_t)roi_out->width > SIZE_MAX / (size_t)roi_out->height
++     || (size_t)roi_out->width * (size_t)roi_out->height > SIZE_MAX / (4 * sizeof(float))
++     || !d->nikon_metadata_valid || !d->nikon_profile_valid)
++  {
++    dt_print(DT_DEBUG_ALWAYS, "[colorin] Nikon scene input, metadata or parameters unsupported");
++    nikon_failure(self, piece, out, roi_out);
++    return;
++  }
++  const gboolean wb_enabled = piece->dsc_in.temperature.enabled;
++  const double wb[3] = { wb_enabled ? piece->dsc_in.temperature.coeffs[0] : 0.0,
++                         wb_enabled ? piece->dsc_in.temperature.coeffs[1] : 0.0,
++                         wb_enabled ? piece->dsc_in.temperature.coeffs[2] : 0.0 };
++  const nikon_nef_metadata *metadata = &d->nikon_metadata;
++  nikon_scene_selection selection;
++  /* The state is prepared again, also on a call without a recommit, when the
++   * selector's key, code or gate changes. */
++  if(nikon_scene_select(metadata->group, wb, wb_enabled, metadata->as_shot_rgb, metadata->as_shot_auxiliary,
++                        metadata->as_shot_gate, &selection)
++     || ((!d->nikon_prepared || !nikon_prepared_for(&d->nikon_state, &selection))
++         && nikon_scene_prepare(metadata->group, metadata->body_q14, selection.key, selection.auxiliary,
++                                selection.gate, &d->nikon_state)))
++  {
++    d->nikon_prepared = FALSE;
++    dt_print(DT_DEBUG_ALWAYS, "[colorin] Nikon scene white balance unsupported");
++    nikon_failure(self, piece, out, roi_out);
++    return;
++  }
++  d->nikon_prepared = TRUE;
++  const size_t count = (size_t)roi_out->width * (size_t)roi_out->height;
++  const float *src = in;
++  float *dst = out;
++  int failed = 0;
++  DT_OMP_FOR(reduction(|:failed))
++  for(size_t i = 0; i < count; i++) failed |= nikon_scene_pixel(&d->nikon_state, src + 4*i, dst + 4*i);
++  if(failed)
++  {
++    dt_print(DT_DEBUG_ALWAYS, "[colorin] Nikon scene numerical failure");
++    nikon_failure(self, piece, out, roi_out);
++  }
++}
++
+ void process(dt_iop_module_t *self,
+              dt_dev_pixelpipe_iop_t *piece,
+              const void *const ivoid,
+@@ -1555,6 +1689,12 @@ void process(dt_iop_module_t *self,
+              const dt_iop_roi_t *const roi_in,
+              const dt_iop_roi_t *const roi_out)
+ {
++  if(((dt_iop_colorin_data_t *)piece->data)->nikon_scene)
++  {
++    nikon_process(self, piece, ivoid, ovoid, roi_in, roi_out);
++    return;
++  }
++
+   if(!dt_iop_have_required_input_format(4 /*we need full-color pixels*/,
+                                         self, piece->colors,
+                                         ivoid, ovoid, roi_in, roi_out))
+@@ -1651,7 +1791,25 @@ void commit_params(dt_iop_module_t *self,
+   const dt_iop_colorin_params_t *p = (dt_iop_colorin_params_t *)p1;
+   dt_iop_colorin_data_t *d = piece->data;
+ 
+-  d->output_rgb = p->output_rgb;
++  d->nikon_scene = p->nikon_scene;
++  d->nikon_profile_valid = p->type == DT_COLORSPACE_STANDARD_MATRIX
++                           && p->type_work == DT_COLORSPACE_LIN_REC2020
++                           && p->filename[0] == '\0' && p->filename_work[0] == '\0'
++                           && p->normalize == DT_NORMALIZE_OFF && !p->blue_mapping;
++  if(d->nikon_image_id != pipe->image.id)
++  {
++    d->nikon_image_id = pipe->image.id;
++    d->nikon_metadata_valid = FALSE;
++    d->nikon_prepared = FALSE;
++  }
++  if(d->nikon_scene && !d->nikon_metadata_valid)
++  {
++    d->nikon_metadata_valid = nikon_read_metadata(&pipe->image, &d->nikon_metadata);
++    d->nikon_prepared = FALSE;
++  }
++
++  // Nikon output is working RGB, also in an edit that keeps the Lab output
++  d->output_rgb = p->nikon_scene || p->output_rgb;
+   d->work_profile = NULL;
+   d->type = p->type;
+   d->type_work = p->type_work;
+@@ -1734,7 +1892,8 @@ void commit_params(dt_iop_module_t *self,
+   d->lut[2][0] = -1.0f;
+   d->nonlinearlut = FALSE;
+   d->hdr_transfer = DT_HDR_NONE;
+-  piece->process_cl_ready = TRUE;
++  // Nikon processing is CPU-only, also on the early returns below
++  piece->process_cl_ready = !d->nikon_scene;
+ 
+   dt_colorspaces_color_profile_type_t type = p->type;
+   if(type == DT_COLORSPACE_LAB) // we keep the runtime in process for safety
+@@ -1866,7 +2025,9 @@ void commit_params(dt_iop_module_t *self,
+   {
+     dt_print(DT_DEBUG_ALWAYS, "[colorin] input profile could not be generated!");
+     dt_control_log(_("input profile could not be generated!"));
+-    piece->enabled = FALSE;
++    // in Nikon mode process() stops the pipe instead of passing camera RGB on
++    d->nikon_profile_valid = FALSE;
++    piece->enabled = d->nikon_scene;
+     return;
+   }
+ 
+@@ -1876,7 +2037,8 @@ void commit_params(dt_iop_module_t *self,
+     cmsHPROFILE linear = dt_colorspaces_linearize_profile(d->input);
+     if(!linear)
+     {
+-      piece->enabled = FALSE;
++      d->nikon_profile_valid = FALSE;
++      piece->enabled = d->nikon_scene;
+       return;
+     }
+     d->input = linear;
+@@ -2023,7 +2185,7 @@ void commit_params(dt_iop_module_t *self,
+   // and process_lcms2_bm() wrap around the transform, so those stay on the CPU.
+   if(d->xform_cam_out && !d->nrgb && !d->blue_mapping && !d->hdr_transfer && !d->hsm
+      && input_format == TYPE_RGBA_FLT)
+-    piece->process_cl_ready = TRUE;
++    piece->process_cl_ready = !d->nikon_scene;
+ 
+   if(d->output_rgb && dt_is_valid_colormatrix(d->cmatrix[0][0]))
+   {
+@@ -2046,7 +2208,7 @@ void init_pipe(dt_iop_module_t *self,
+                dt_dev_pixelpipe_t *pipe,
+                dt_dev_pixelpipe_iop_t *piece)
+ {
+-  piece->data = dt_alloc1_align_type(dt_iop_colorin_data_t);
++  piece->data = dt_calloc1_align_type(dt_iop_colorin_data_t);
+   dt_iop_colorin_data_t *d = piece->data;
+   d->output_rgb = FALSE;
+   d->work_profile = NULL;
+@@ -2087,6 +2249,196 @@ void cleanup_pipe(dt_iop_module_t *self,
+   piece->data = NULL;
+ }
+ 
++typedef enum nikon_cat_status_t
++{
++  NIKON_CAT_ADMITTED = 0,
++  NIKON_CAT_UNAVAILABLE,
++  NIKON_CAT_DETECTION,
++  NIKON_CAT_UNKNOWN
++} nikon_cat_status_t;
++
++/* A color calibration instance whose blending is off and whose fields below
++ * equal its defaults did nothing but illuminant adaptation, negative clipping
++ * and gamut compression. */
++static const char *const nikon_cat_grading[] =
++{
++  "red", "green", "blue", "saturation", "lightness", "grey",
++  "normalize_R", "normalize_G", "normalize_B", "normalize_sat", "normalize_light", "normalize_grey",
++  "gamut", "clip", "version"
++};
++
++/* Activation admits only illuminants and bases of the pinned enums; a
++ * detection mode would measure the Nikon output instead of the scene. */
++static nikon_cat_status_t nikon_cat_admit(const dt_iop_module_t *module)
++{
++  const dt_illuminant_t *illuminant = module->so->get_p(module->params, "illuminant");
++  const dt_adaptation_t *adaptation = module->so->get_p(module->params, "adaptation");
++  if(!illuminant || !adaptation || !module->default_params) return NIKON_CAT_UNAVAILABLE;
++  for(size_t i = 0; i < G_N_ELEMENTS(nikon_cat_grading); i++)
++    if(!module->so->get_f(nikon_cat_grading[i])) return NIKON_CAT_UNAVAILABLE;
++  switch(*illuminant)
++  {
++    case DT_ILLUMINANT_DETECT_SURFACES:
++    case DT_ILLUMINANT_DETECT_EDGES:
++      return NIKON_CAT_DETECTION;
++    case DT_ILLUMINANT_PIPE:
++    case DT_ILLUMINANT_A:
++    case DT_ILLUMINANT_D:
++    case DT_ILLUMINANT_E:
++    case DT_ILLUMINANT_F:
++    case DT_ILLUMINANT_LED:
++    case DT_ILLUMINANT_BB:
++    case DT_ILLUMINANT_CUSTOM:
++    case DT_ILLUMINANT_CAMERA:
++    case DT_ILLUMINANT_FROM_WB:
++      break;
++    default:
++      return NIKON_CAT_UNKNOWN;
++  }
++  switch(*adaptation)
++  {
++    case DT_ADAPTATION_LINEAR_BRADFORD:
++    case DT_ADAPTATION_CAT16:
++    case DT_ADAPTATION_FULL_BRADFORD:
++    case DT_ADAPTATION_XYZ:
++    case DT_ADAPTATION_RGB:
++      return NIKON_CAT_ADMITTED;
++    default:
++      return NIKON_CAT_UNKNOWN;
++  }
++}
++
++static gboolean nikon_cat_only(const dt_iop_module_t *module)
++{
++  if(module->blend_params && module->blend_params->mask_mode != DEVELOP_MASK_DISABLED) return FALSE;
++  for(size_t i = 0; i < G_N_ELEMENTS(nikon_cat_grading); i++)
++  {
++    const char *name = nikon_cat_grading[i];
++    if(memcmp(module->so->get_p(module->params, name), module->so->get_p(module->default_params, name),
++              module->so->get_f(name)->header.size))
++      return FALSE;
++  }
++  return TRUE;
++}
++
++/* "As shot" white balance applies darktable's multipliers, as floats. They
++ * must give the Q9 key of the NEF's own gains, on which the selector relies. */
++static gboolean nikon_as_shot_agrees(const double darktable_rgb[4], const double nef_rgb[3])
++{
++  const double applied[3] = { (float)darktable_rgb[0], (float)darktable_rgb[1], (float)darktable_rgb[2] };
++  int applied_key[2], nef_key[2];
++  return nikon_scene_q9(applied, applied_key) == NIKON_SCENE_OK
++         && nikon_scene_q9(nef_rgb, nef_key) == NIKON_SCENE_OK
++         && applied_key[0] == nef_key[0] && applied_key[1] == nef_key[1];
++}
++
++static void nikon_scene_changed(GtkToggleButton *button, dt_iop_module_t *self)
++{
++  DT_GUARD_GUI_UPDATE();
++  dt_iop_colorin_params_t *p = self->params;
++  const gboolean enabled = gtk_toggle_button_get_active(button);
++  if(!enabled)
++  {
++    p->nikon_scene = FALSE;
++    dt_dev_add_history_item(self->dev, self, TRUE);
++    dt_iop_gui_update(self);
++    return;
++  }
++
++  nikon_nef_metadata metadata;
++  dt_iop_module_t *temperature = NULL;
++  nikon_cat_status_t cat = NIKON_CAT_ADMITTED;
++  for(GList *l = self->dev->iop; l && cat == NIKON_CAT_ADMITTED; l = g_list_next(l))
++  {
++    dt_iop_module_t *module = l->data;
++    if(!strcmp(module->op, "temperature")) temperature = module;
++    if(!strcmp(module->op, "channelmixerrgb") && module->enabled) cat = nikon_cat_admit(module);
++  }
++  if(cat == NIKON_CAT_DETECTION || cat == NIKON_CAT_UNKNOWN)
++  {
++    dt_control_log(cat == NIKON_CAT_DETECTION
++                   ? _("Nikon scene-linear color: choose an illuminant in color calibration, not detection")
++                   : _("Nikon scene-linear color: color calibration has an unknown illuminant or adaptation"));
++    dt_iop_gui_update(self);
++    return;
++  }
++  if(cat != NIKON_CAT_ADMITTED || !temperature || !temperature->params
++     || !temperature->so->get_p(temperature->params, "red")
++     || !temperature->so->get_p(temperature->params, "green")
++     || !temperature->so->get_p(temperature->params, "blue")
++     || !temperature->so->get_p(temperature->params, "various")
++     || !temperature->so->get_p(temperature->params, "preset")
++     || !temperature->so->get_p(temperature->params, "late_correction")
++     || !nikon_read_metadata(&self->dev->image_storage, &metadata))
++  {
++    dt_control_log(_("Nikon calibration or white balance is unavailable"));
++    dt_iop_gui_update(self);
++    return;
++  }
++  const double *as_shot = self->dev->chroma.as_shot;
++  nikon_scene_selection selection;
++  nikon_scene_state initial_state;
++  if(!nikon_as_shot_agrees(as_shot, metadata.as_shot_rgb)
++     || nikon_scene_select(metadata.group, metadata.as_shot_rgb, TRUE, metadata.as_shot_rgb,
++                           metadata.as_shot_auxiliary, metadata.as_shot_gate, &selection)
++     || nikon_scene_prepare(metadata.group, metadata.body_q14, selection.key, selection.auxiliary,
++                            selection.gate, &initial_state))
++  {
++    dt_control_log(_("Nikon as-shot white balance is unsupported"));
++    dt_iop_gui_update(self);
++    return;
++  }
++  dt_undo_start_group(darktable.undo, DT_UNDO_HISTORY);
++  // "as shot": each image uses its own multipliers, the stored ones are for display
++  *(int *)temperature->so->get_p(temperature->params, "preset") = 0;
++  *(float *)temperature->so->get_p(temperature->params, "red") = as_shot[0];
++  *(float *)temperature->so->get_p(temperature->params, "green") = as_shot[1];
++  *(float *)temperature->so->get_p(temperature->params, "blue") = as_shot[2];
++  *(float *)temperature->so->get_p(temperature->params, "various") = 1.0f;
++  // Nikon processing replaces the correction this would prepare for
++  *(gboolean *)temperature->so->get_p(temperature->params, "late_correction") = FALSE;
++  temperature->enabled = TRUE;
++  dt_dev_add_history_item(self->dev, temperature, TRUE);
++  for(GList *l = self->dev->iop; l; l = g_list_next(l))
++  {
++    dt_iop_module_t *module = l->data;
++    if(strcmp(module->op, "channelmixerrgb") || !module->enabled) continue;
++    if(nikon_cat_only(module))
++    {
++      module->enabled = FALSE;
++      dt_dev_add_history_item(self->dev, module, FALSE);
++      continue;
++    }
++    // keep the grading in its own basis; commit adapts a camera or white
++    // balance illuminant in CAT16
++    dt_illuminant_t *illuminant = module->so->get_p(module->params, "illuminant");
++    dt_adaptation_t *adaptation = module->so->get_p(module->params, "adaptation");
++    const gboolean forced_cat16 = *illuminant == DT_ILLUMINANT_CAMERA || *illuminant == DT_ILLUMINANT_FROM_WB;
++    const dt_adaptation_t basis = forced_cat16 ? DT_ADAPTATION_CAT16 : *adaptation;
++    if(*illuminant != DT_ILLUMINANT_PIPE || *adaptation != basis)
++    {
++      *illuminant = DT_ILLUMINANT_PIPE;
++      *adaptation = basis;
++      dt_dev_add_history_item(self->dev, module, TRUE);
++    }
++  }
++  p->type = DT_COLORSPACE_STANDARD_MATRIX;
++  p->filename[0] = '\0';
++  p->type_work = DT_COLORSPACE_LIN_REC2020;
++  p->filename_work[0] = '\0';
++  p->normalize = DT_NORMALIZE_OFF;
++  p->blue_mapping = FALSE;
++  p->nikon_scene = TRUE;
++  dt_dev_add_history_item(self->dev, self, TRUE);
++  dt_undo_end_group(darktable.undo);
++  for(GList *l = self->dev->iop; l; l = g_list_next(l))
++  {
++    dt_iop_module_t *module = l->data;
++    if(module == self || module == temperature || !strcmp(module->op, "channelmixerrgb"))
++      dt_iop_gui_update(module);
++  }
++}
++
+ void gui_update(dt_iop_module_t *self)
+ {
+   dt_iop_colorin_gui_data_t *g = self->gui_data;
+@@ -2096,6 +2448,10 @@ void gui_update(dt_iop_module_t *self)
+   p->filename[sizeof(p->filename) - 1] = '\0';
+   p->filename_work[sizeof(p->filename_work) - 1] = '\0';
+ 
++  gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(g->nikon_scene), p->nikon_scene);
++  gtk_widget_set_sensitive(g->profile_combobox, !p->nikon_scene);
++  gtk_widget_set_sensitive(g->work_combobox, !p->nikon_scene);
++  gtk_widget_set_sensitive(g->clipping_combobox, !p->nikon_scene);
+   dt_bauhaus_combobox_set(g->clipping_combobox, p->normalize);
+ 
+   // working profile
+@@ -2582,7 +2938,15 @@ void gui_init(dt_iop_module_t *self)
+   g->work_combobox = dt_bauhaus_combobox_new(self);
+   dt_bauhaus_widget_set_label(g->work_combobox, NULL, N_("working profile"));
+ 
+-  self->widget = dt_gui_vbox(g->profile_combobox, g->work_combobox);
++  g->nikon_scene = gtk_check_button_new_with_label(_("Nikon scene-linear color"));
++  gtk_widget_set_tooltip_text
++    (g->nikon_scene,
++     _("convert a supported Nikon raw with Nikon's color model to scene-linear Rec2020.\n\n"
++       "switching it on sets white balance to 'as shot' and turns off color calibration,\n"
++       "or only its illuminant if the module also grades.\n"
++       "adjust white balance in its own module: 'camera reference' there gives D65."));
++  self->widget = dt_gui_vbox(g->nikon_scene, g->profile_combobox, g->work_combobox);
++  g_signal_connect(G_OBJECT(g->nikon_scene), "toggled", G_CALLBACK(nikon_scene_changed), self);
+ 
+   dt_bauhaus_combobox_set(g->profile_combobox, 0);
+   // We do not set the tooltip for the input profile widget because
+diff --git a/tools/get_git_version_string.sh b/tools/get_git_version_string.sh
+index 48a4282..eb60d87 100755
+--- a/tools/get_git_version_string.sh
++++ b/tools/get_git_version_string.sh
+@@ -1,25 +1,6 @@
+ #!/bin/sh
+ 
+-VERSION="$(git describe --tags --dirty --match release-*)"
+-
+-if [ $? -eq 0 ] ;
+-then
+-  echo "$VERSION" | sed 's,^release-,,;s,-,+,;s,-,~,;'
+-  exit 0
+-fi
+-
+-# with shallow clones, there may be no tags, so the first ^
+-# try to get version string will fail
+-
+-# in that case let's at least return the commit hash
+-
+-VERSION="$(git describe --always --dirty)"
+-if [ $? -eq 0 ] ;
+-then
+-  echo "$VERSION"
+-  exit 0
+-fi
+-
+-# failed for some reason. let's just propagate
+-echo "unknown-version"
+-exit 0 # to not fail the whole build.
++# darktable 5.8.0 with the Nikon input colour module. The number after
++# "nikon." is the module's release. darktable compares versions only by the
++# numbers before the plus sign.
++echo "5.8.0+nikon.1"

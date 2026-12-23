@@ -1,0 +1,4 @@
+# Builds, hosts, downloads and test runs.
+/.local/
+__pycache__/
+*.py[cod]

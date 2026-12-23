@@ -1,0 +1,73 @@
+{
+  "schema": "nikon-darktable-windows-package/1",
+  "version": "5.8.0+nikon.1",
+  "package": {
+    "name": "darktable-5.8.0-nikon.1-win64.zip",
+    "sha256": "33fa2b20bc763c8d703aade38398d732f9346cc9346232e5a8cc22540d0cd961"
+  },
+  "files": 3143,
+  "launcher_alone": "darktable is not beside this file.",
+  "beside_stock_profile": {
+    "stock_profile_files": 8,
+    "after_cli": {
+      "write_sidecar_files": "never",
+      "plugins/pwstorage/pwstorage_backend": "none"
+    },
+    "mcp": {
+      "returncode": 0,
+      "schema_names_nikon_scene": true,
+      "nikon_render_differs": true,
+      "lab_render_refused": true,
+      "lab_reply": "{\"jsonrpc\": \"2.0\", \"id\": 5, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"render failed (invalid image or pipeline)\"}], \"isError\": true}}"
+    },
+    "after_mcp": {
+      "write_sidecar_files": "never",
+      "plugins/pwstorage/pwstorage_backend": "none"
+    },
+    "after_gui": {
+      "write_sidecar_files": "never",
+      "plugins/pwstorage/pwstorage_backend": "none"
+    },
+    "elsewhere": []
+  },
+  "stock then nikon": {
+    "libraries": {
+      "stock": [
+        "stock-second.NEF",
+        "stock.NEF"
+      ],
+      "nikon": [
+        "nikon-second.NEF",
+        "nikon.NEF"
+      ]
+    },
+    "nikon_profile": {
+      "write_sidecar_files": "never",
+      "plugins/pwstorage/pwstorage_backend": "none"
+    }
+  },
+  "nikon then stock": {
+    "libraries": {
+      "nikon": [
+        "nikon-second.NEF",
+        "nikon.NEF"
+      ],
+      "stock": [
+        "stock-second.NEF",
+        "stock.NEF"
+      ]
+    },
+    "nikon_profile": {
+      "write_sidecar_files": "never",
+      "plugins/pwstorage/pwstorage_backend": "none"
+    }
+  },
+  "moved": {
+    "library": [
+      "nikon-second.NEF",
+      "nikon.NEF"
+    ],
+    "log_lines": 9
+  },
+  "status": "pass"
+}

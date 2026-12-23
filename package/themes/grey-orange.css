@@ -1,0 +1,162 @@
+/*
+    grey-orange: a dark neutral-grey theme for darktable 5.8 with copper-orange
+    accents.
+
+    This file is part of darktable-nikon-color, under the GNU General Public
+    License, version 3 or later.
+
+    Built on darktable.css, like darktable's own themes: only colours and a few
+    accent rules change. The darkroom and lighttable backgrounds are a neutral
+    18% grey in sRGB code values (#2e2e2e).
+
+    It belongs in share/darktable/themes/, beside the two files it imports. In
+    the themes folder of the settings it would not find them.
+*/
+
+@import url("darktable.css");
+@import url("chunk-fonts.css");
+
+/* Palette */
+@define-color go_strip #1d1d1d;        /* tab strips, darkest surfaces */
+@define-color go_line #1b1b1c;         /* outlines */
+@define-color go_field #1f2021;        /* text fields */
+@define-color go_panel #272829;        /* side panels */
+@define-color go_module #2e2f30;       /* module bodies */
+@define-color go_header #3e3f40;       /* headers, collapsible sections */
+@define-color go_box #45474a;          /* boxes, scroll bars */
+@define-color go_control #6d6f73;      /* control fill */
+@define-color go_control_hi #84868c;   /* control fill, hover */
+@define-color go_text #d1d2d3;         /* text */
+@define-color go_text_dim #8c8c8c;     /* inactive tabs, placeholders */
+@define-color go_orange #ba7e52;       /* accent: selection */
+@define-color go_orange_hi #d18d5c;    /* accent: highlight, slider fill */
+@define-color go_orange_dim #996642;   /* accent: subdued */
+
+/* General */
+@define-color selected_bg_color @go_orange;     /* legacy */
+@define-color border_color @go_line;
+@define-color bg_color @go_panel;
+@define-color fg_color @go_text;
+@define-color text_color @go_line;              /* text on light surfaces */
+@define-color placeholder_text_color @go_text_dim;
+@define-color disabled_fg_color #66686b;
+
+/* Scroll bars */
+@define-color scroll_bar_inactive @go_box;
+@define-color scroll_bar_active @go_control;
+@define-color scroll_bar_bg @go_field;
+
+/* Modules */
+@define-color plugin_bg_color @go_module;
+@define-color plugin_label_color #b4b5b7;
+@define-color collapsible_bg_color @go_header;
+
+/* Module controls (sliders and comboboxes) */
+@define-color bauhaus_bg shade(@go_module, 0.72);
+@define-color bauhaus_fill @go_orange_hi;
+@define-color bauhaus_fg @go_text;
+@define-color bauhaus_border shade(@go_module, 0.5);
+@define-color bauhaus_indicator_border @go_strip;
+@define-color bauhaus_bg_hover @go_control;
+@define-color bauhaus_fg_hover #f0f0f0;
+@define-color bauhaus_fg_selected @go_orange_hi;
+@define-color bauhaus_fg_insensitive alpha(@go_text, 0.4);
+
+/* Buttons and tabs */
+@define-color button_bg @go_box;
+@define-color button_fg alpha(@go_text, 0.7);
+@define-color button_border shade(@button_bg, 1.04);
+@define-color button_hover_bg @go_control;
+@define-color button_hover_fg #0d0d0d;
+
+/* Text fields; a selection is black text on orange */
+@define-color field_bg @go_field;
+@define-color field_fg @go_text;
+@define-color field_active_bg @go_header;
+@define-color field_active_fg #e4e5e6;
+@define-color field_selected_bg @go_orange;
+@define-color field_selected_fg #000000;
+@define-color field_hover_bg @go_control;
+@define-color field_hover_fg #f0f0f0;
+
+/* Tooltips and messages */
+@define-color tooltip_bg_color @go_line;
+@define-color tooltip_fg_color @go_text;
+@define-color really_dark_bg_color #111111;
+@define-color log_fg_color #e4e5e6;
+
+/* Views: both backgrounds are an 18% grey in sRGB code values,
+   0.18 x 255 = 46 (2.7% linear; darktable's own middle grey, #777777,
+   is 18% linear). The filmstrip and timeline follow the lighttable
+   background. */
+@define-color go_grey18 #2e2e2e;
+@define-color darkroom_bg_color @go_grey18;
+@define-color lighttable_bg_color @go_grey18;
+@define-color lighttable_bg_font_color @go_text;
+
+/* Thumbnails */
+@define-color thumbnail_font_color @go_strip;
+@define-color thumbnail_bg_color #4a4b4d;
+@define-color thumbnail_fg_color #5e5f62;
+@define-color thumbnail_star_bg_color #3a3b3d;
+@define-color thumbnail_star_hover_color @go_orange_hi;
+@define-color thumbnail_selected_bg_color @go_control;
+@define-color thumbnail_hover_bg_color @go_control_hi;
+@define-color thumbnail_hover_fg_color #f0f0f0;
+
+/* Graphs keep neutral greys so curves and histograms read as before */
+@define-color graph_bg #232425;
+@define-color graph_border @go_line;
+@define-color graph_fg #b9babc;
+@define-color graph_fg_active @go_orange_hi;
+@define-color graph_grid #161617;
+@define-color graph_overlay @go_control;
+@define-color inset_histogram alpha(#a8a9ab, 0.50);
+
+/*--- Accent rules ---*/
+
+/* Notebook tabs: field_selected_fg is black here, so give tabs their own colours */
+notebook tab label
+{
+  color: @go_text_dim;
+}
+
+notebook tab:hover label
+{
+  border-bottom-color: @go_control;
+  color: @go_text;
+}
+
+notebook tab:checked label
+{
+  border-bottom-color: @go_orange_hi;
+  color: @go_text;
+}
+
+/* Scope buttons draw their icons in field_selected_fg; keep them light */
+#main-histogram .dt_module_btn:not(.rgb_toggle)
+{
+  color: alpha(@go_text, 0.56);
+}
+
+/* The module that has focus gets an orange name */
+.dt_module_focus #iop-panel-label
+{
+  color: @go_orange_hi;
+}
+
+/* Selected thumbnails: neutral fill, orange frame (the inset shadow
+   widens it without moving the thumbnail) */
+.dt_act_on_hover #thumb-main:active #thumb-back,
+.dt_act_on_hover #thumb-main:selected #thumb-back,
+.dt_act_on_selection #thumb-main:hover #thumb-back
+{
+  border-color: @go_orange;
+  box-shadow: inset 0 0 0 1px @go_orange;
+}
+
+/* Section labels inside modules get a faint orange rule */
+.dt_section_label:not(#blending-box)
+{
+  border-bottom-color: alpha(@go_orange, 0.45);
+}

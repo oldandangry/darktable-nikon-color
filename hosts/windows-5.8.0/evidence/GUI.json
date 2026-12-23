@@ -1,0 +1,126 @@
+{
+ "status": "pass",
+ "version": "darktable 5.8.0+nikon.1",
+ "pair": {
+  "core": {
+   "path": "bin/libdarktable.dll",
+   "sha256": "3be0d467f573e6089e8f90c366f2dd61cbc9a52ffcc036097b4a9e273b81939c"
+  },
+  "colorin": {
+   "path": "lib/darktable/plugins/libcolorin.dll",
+   "sha256": "c6d73f4f229af2ef956c066d1f146bd22691d476e648bffe7cc8127666e63395"
+  }
+ },
+ "what": "Nikon on, undo, redo, a white-balance change, recovery from an error, an export and a second session with the saved edit, in the real darkroom",
+ "original_offline": "only darktable's local copy was there from before Nikon was turned on, and in the whole second session; the Z 7II export has the same pixels as with the original",
+ "sessions": [
+  {
+   "file": "Z 7II (6)",
+   "original_offline": false,
+   "opencl": "on",
+   "first": {
+    "status": "PASS",
+    "message": "activation disables pure CAT, undo redo WB descriptor error recovery GUI-process export",
+    "colorin_params_sha256": "9be803ab703e045bbd89a0a13ae3837c1528e86ab5ba73852121cc3c22de49bf",
+    "wb_params_sha256": "7be2fa04dc56ab6822f270519bdeefe88327ee426ec21a5d012215ade8d52c8a",
+    "wb_enabled": true
+   },
+   "reload": {
+    "status": "PASS",
+    "message": "saved Nikon history reloaded and rendered",
+    "colorin_params_sha256": "9be803ab703e045bbd89a0a13ae3837c1528e86ab5ba73852121cc3c22de49bf",
+    "wb_params_sha256": "7be2fa04dc56ab6822f270519bdeefe88327ee426ec21a5d012215ade8d52c8a",
+    "wb_enabled": true
+   },
+   "export": {
+    "format": "TIFF",
+    "dimensions": [
+     256,
+     170
+    ],
+    "sha256": "722a845022d24a4e4f92634f0bae1522a9dc06a13ad35a185c448a9c9c706e95"
+   }
+  },
+  {
+   "file": "Z 7II (7)",
+   "original_offline": false,
+   "opencl": "on",
+   "first": {
+    "status": "PASS",
+    "message": "activation disables pure CAT, undo redo WB descriptor error recovery GUI-process export",
+    "colorin_params_sha256": "9be803ab703e045bbd89a0a13ae3837c1528e86ab5ba73852121cc3c22de49bf",
+    "wb_params_sha256": "f3f32cd664297bd248e99d6f153500a17a722d7d869c361401c7547565cc408e",
+    "wb_enabled": true
+   },
+   "reload": {
+    "status": "PASS",
+    "message": "saved Nikon history reloaded and rendered",
+    "colorin_params_sha256": "9be803ab703e045bbd89a0a13ae3837c1528e86ab5ba73852121cc3c22de49bf",
+    "wb_params_sha256": "f3f32cd664297bd248e99d6f153500a17a722d7d869c361401c7547565cc408e",
+    "wb_enabled": true
+   },
+   "export": {
+    "format": "TIFF",
+    "dimensions": [
+     256,
+     170
+    ],
+    "sha256": "c3e4eba6bd5a7ab145447ce55ae4c1db535d812e43d443b57e397b29f50b009d"
+   }
+  },
+  {
+   "file": "Z 7II (6)",
+   "original_offline": true,
+   "opencl": "on",
+   "first": {
+    "status": "PASS",
+    "message": "activation disables pure CAT, undo redo WB descriptor error recovery GUI-process export",
+    "colorin_params_sha256": "9be803ab703e045bbd89a0a13ae3837c1528e86ab5ba73852121cc3c22de49bf",
+    "wb_params_sha256": "7be2fa04dc56ab6822f270519bdeefe88327ee426ec21a5d012215ade8d52c8a",
+    "wb_enabled": true
+   },
+   "reload": {
+    "status": "PASS",
+    "message": "saved Nikon history reloaded and rendered",
+    "colorin_params_sha256": "9be803ab703e045bbd89a0a13ae3837c1528e86ab5ba73852121cc3c22de49bf",
+    "wb_params_sha256": "7be2fa04dc56ab6822f270519bdeefe88327ee426ec21a5d012215ade8d52c8a",
+    "wb_enabled": true
+   },
+   "export": {
+    "format": "TIFF",
+    "dimensions": [
+     256,
+     170
+    ],
+    "sha256": "fdd62e313123caf0617b0699c597accc00c69da6ff52993c94ef7c6e0d5a027f"
+   }
+  },
+  {
+   "file": "Z 50 (1)",
+   "original_offline": false,
+   "opencl": "on",
+   "first": {
+    "status": "PASS",
+    "message": "activation disables pure CAT, undo redo WB descriptor error recovery GUI-process export",
+    "colorin_params_sha256": "9be803ab703e045bbd89a0a13ae3837c1528e86ab5ba73852121cc3c22de49bf",
+    "wb_params_sha256": "96e39de42a59119f6829f9f76e7748f7b8cac34407480494bce5936eb04281f9",
+    "wb_enabled": true
+   },
+   "reload": {
+    "status": "PASS",
+    "message": "saved Nikon history reloaded and rendered",
+    "colorin_params_sha256": "9be803ab703e045bbd89a0a13ae3837c1528e86ab5ba73852121cc3c22de49bf",
+    "wb_params_sha256": "96e39de42a59119f6829f9f76e7748f7b8cac34407480494bce5936eb04281f9",
+    "wb_enabled": true
+   },
+   "export": {
+    "format": "TIFF",
+    "dimensions": [
+     256,
+     170
+    ],
+    "sha256": "3792e8d7deb8f04dd6b145c5f81900a810f6d0ebcabd2781b7aa120f28825ec7"
+   }
+  }
+ ]
+}

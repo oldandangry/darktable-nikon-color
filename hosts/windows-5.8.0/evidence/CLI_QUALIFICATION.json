@@ -1,0 +1,2400 @@
+{
+ "status": "pass",
+ "version": "darktable 5.8.0+nikon.1",
+ "pair": {
+  "core": {
+   "path": "bin/libdarktable.dll",
+   "sha256": "3be0d467f573e6089e8f90c366f2dd61cbc9a52ffcc036097b4a9e273b81939c"
+  },
+  "colorin": {
+   "path": "lib/darktable/plugins/libcolorin.dll",
+   "sha256": "c6d73f4f229af2ef956c066d1f146bd22691d476e648bffe7cc8127666e63395"
+  }
+ },
+ "what": "exports with the native Windows darktable-cli; the input and output of the Nikon step of each, compared value by value with tests/reference",
+ "tolerance": "2e-6 + 2e-6 * |value of the reference in float32|",
+ "maximum_error_over_tolerance": 0.02872653214682797,
+ "pixels_compared": 3769981440,
+ "files": [
+  {
+   "file": "Z 7II (1)",
+   "nef_sha256": "9db63fbe389321fc1d47efca073dbdfed583c6d770b9cb0157f6d4ef96d15ec3",
+   "model": "NIKON Z 7_2",
+   "colour_group": "Z7",
+   "colour_version": "0802",
+   "nef_compression": 10
+  },
+  {
+   "file": "Z 7II (2)",
+   "nef_sha256": "cfe8d960765099eaa4889f10a87005fc807aaa671a0cd725c3618d23ae1cbd32",
+   "model": "NIKON Z 7_2",
+   "colour_group": "Z7",
+   "colour_version": "0802",
+   "nef_compression": 10
+  },
+  {
+   "file": "D780 (1)",
+   "nef_sha256": "484e28d9273b529d07305e6fddd4325fba2daff50e08395f8c1459e5ef72be3d",
+   "model": "NIKON D780",
+   "colour_group": "Z6",
+   "colour_version": "0228",
+   "nef_compression": 3
+  },
+  {
+   "file": "Z 7II (3)",
+   "nef_sha256": "793a6f0a9fbe76f91bc51b8febd5cc02741765e0177b44dbe4eb22053c8e0bc8",
+   "model": "NIKON Z 7_2",
+   "colour_group": "Z7",
+   "colour_version": "0802",
+   "nef_compression": 10
+  },
+  {
+   "file": "Z 7II (4)",
+   "nef_sha256": "ecd673d2c5d39e5de49cefed7b6751dffcf9b8a8ae8c664fb3ee131f1a3dab20",
+   "model": "NIKON Z 7_2",
+   "colour_group": "Z7",
+   "colour_version": "0802",
+   "nef_compression": 10
+  },
+  {
+   "file": "Z 7II (5)",
+   "nef_sha256": "02a640ba9daae4b82bc16651a0579788ed9a71b38a59b57a805585a0f72d44dc",
+   "model": "NIKON Z 7_2",
+   "colour_group": "Z7",
+   "colour_version": "0802",
+   "nef_compression": 10
+  },
+  {
+   "file": "Z 7II (6)",
+   "nef_sha256": "652cc60b4dac27427437a0dd3e9352a96d5a4357b59332179a505815222c7a6c",
+   "model": "NIKON Z 7_2",
+   "colour_group": "Z7",
+   "colour_version": "0802",
+   "nef_compression": 10
+  },
+  {
+   "file": "Z 6II (1)",
+   "nef_sha256": "c82fe6657e3149b598f909116ae6b10f236e3de5c1b2e3a1b3bc4237c04e1721",
+   "model": "NIKON Z 6_2",
+   "colour_group": "Z6",
+   "colour_version": "0802",
+   "nef_compression": 3
+  },
+  {
+   "file": "Z 7II (7)",
+   "nef_sha256": "050e206961210754398da7bfbe28f52b22f492c95842d8a45ca16b0c29b45ec6",
+   "model": "NIKON Z 7_2",
+   "colour_group": "Z7",
+   "colour_version": "0802",
+   "nef_compression": 3
+  },
+  {
+   "file": "Z 5 (1)",
+   "nef_sha256": "30431e2f64374cc7cc6814d5fe15f933bca2d37fa1ab613175af5b0f116c79ba",
+   "model": "NIKON Z 5",
+   "colour_group": "Z5",
+   "colour_version": "0802",
+   "nef_compression": 3
+  },
+  {
+   "file": "Z 50 (1)",
+   "nef_sha256": "518543d81706e0969b44b638dcb1c585d5e083b3c3f1e48c0b6ac7e3d8a97f0c",
+   "model": "NIKON Z 50",
+   "colour_group": "Z50",
+   "colour_version": "0801",
+   "nef_compression": 3
+  },
+  {
+   "file": "Z5 II (1)",
+   "nef_sha256": "78ddccd50df0e5892154dfd7080b9e9855bdef59cd37b18f719668ae3b3a7c8b",
+   "model": "NIKON Z5_2",
+   "colour_group": "Zf",
+   "colour_version": "0803",
+   "nef_compression": 3,
+   "nikon_off_equals_refusing_build": true
+  },
+  {
+   "file": "Z5 II (2)",
+   "nef_sha256": "d036a71272f54bfffbce719aa22a36145f62c1eb26fa0715fb90db7482030520",
+   "model": "NIKON Z5_2",
+   "colour_group": "Zf",
+   "colour_version": "0803",
+   "nef_compression": 3,
+   "nikon_off_equals_refusing_build": true
+  },
+  {
+   "file": "Z6III (1)",
+   "nef_sha256": "a2e10f31f1332dab2361bdaa06b3d491c59c674f7f2afb9ba14f962a15403712",
+   "model": "NIKON Z6_3",
+   "colour_group": "Z6III",
+   "colour_version": "0803",
+   "nef_compression": 14,
+   "nikon_off_equals_refusing_build": true
+  },
+  {
+   "file": "Z6III (2)",
+   "nef_sha256": "15610165cc2a44af55ee647c2f45bc29f618c2fa54dc132064b5b1186939d7e0",
+   "model": "NIKON Z6_3",
+   "colour_group": "Z6III",
+   "colour_version": "0803",
+   "nef_compression": 14,
+   "nikon_off_equals_refusing_build": true
+  },
+  {
+   "file": "Z 8 (1)",
+   "nef_sha256": "8102bbe3f15e71c579ad450d040edce8f240d991c38f3d1cd1846188b640554c",
+   "model": "NIKON Z 8",
+   "colour_group": "Z8",
+   "colour_version": "0803",
+   "nef_compression": 3,
+   "nikon_off_equals_refusing_build": true,
+   "refused_with_the_z8_switched_off": "unsupported_model"
+  },
+  {
+   "file": "Z 8 (2)",
+   "nef_sha256": "abdcb368d05c49fa3ee732a00554c2e2f26dd6ba7bf83b157ea779a99575e279",
+   "model": "NIKON Z 8",
+   "colour_group": "Z8",
+   "colour_version": "0803",
+   "nef_compression": 3,
+   "nikon_off_equals_refusing_build": true,
+   "refused_with_the_z8_switched_off": "unsupported_model"
+  },
+  {
+   "file": "Z 8 (3)",
+   "nef_sha256": "5f1efa3a46d4edaaa316a260e7f3a7a9bdc51a8f4d59ecf0ffda23f2142da05a",
+   "model": "NIKON Z 8",
+   "colour_group": "Z8",
+   "colour_version": "0803",
+   "nef_compression": 3,
+   "nikon_off_equals_refusing_build": true,
+   "refused_with_the_z8_switched_off": "unsupported_model"
+  },
+  {
+   "file": "Z 8 (4)",
+   "nef_sha256": "062f5716a3448633356ed403b23bf9f6ec0310d3c9baa9b85917c41f6d0f716f",
+   "model": "NIKON Z 8",
+   "colour_group": "Z8",
+   "colour_version": "0803",
+   "nef_compression": 3,
+   "nikon_off_equals_refusing_build": true,
+   "refused_with_the_z8_switched_off": "unsupported_model"
+  },
+  {
+   "file": "Z 8 (5)",
+   "nef_sha256": "318e06cf485a900e4fbef6dce1295081fdf71fa6b2766bdab61b241b32af9663",
+   "model": "NIKON Z 8",
+   "colour_group": "Z8",
+   "colour_version": "0803",
+   "nef_compression": 3,
+   "nikon_off_equals_refusing_build": true,
+   "refused_with_the_z8_switched_off": "unsupported_model"
+  },
+  {
+   "file": "Z 8 (6)",
+   "nef_sha256": "c13a8675294456b9c979e6c1e556951654f35377b2870af2874bfb556f21ce40",
+   "model": "NIKON Z 8",
+   "colour_group": "Z8",
+   "colour_version": "0803",
+   "nef_compression": 3,
+   "nikon_off_equals_refusing_build": true,
+   "refused_with_the_z8_switched_off": "unsupported_model"
+  },
+  {
+   "file": "Z 9 (1)",
+   "nef_sha256": "00cafa3b39fe7695b71e40e62a33b18ef2ec29c3f3793ec70a595e5819929bee",
+   "model": "NIKON Z 9",
+   "colour_group": "Z8",
+   "colour_version": "0803",
+   "nef_compression": 3,
+   "nikon_off_equals_refusing_build": true
+  },
+  {
+   "file": "Z 9 (2)",
+   "nef_sha256": "af204d92988d673eb7654609d64c1489c313e2357aac659fe0786acb255a400b",
+   "model": "NIKON Z 9",
+   "colour_group": "Z8",
+   "colour_version": "0803",
+   "nef_compression": 3,
+   "nikon_off_equals_refusing_build": true
+  },
+  {
+   "file": "Z 9 (3)",
+   "nef_sha256": "99d0fe24a38f0f7623aeab21440d266a5ac09f9665cf5283f590337e84323c38",
+   "model": "NIKON Z 9",
+   "colour_group": "Z8",
+   "colour_version": "0803",
+   "nef_compression": 3,
+   "nikon_off_equals_refusing_build": true
+  },
+  {
+   "file": "Z f (1)",
+   "nef_sha256": "4e41d129dbb868b64d76045c541cd9f630206c8ac93c72ab53880e703d218433",
+   "model": "NIKON Z f",
+   "colour_group": "Zf",
+   "colour_version": "0803",
+   "nef_compression": 3,
+   "nikon_off_equals_refusing_build": true
+  },
+  {
+   "file": "Z f (2)",
+   "nef_sha256": "4e7d571fa1c236b4ec85d80a0736891b14baa828852c2ab38576918f334ba1ec",
+   "model": "NIKON Z f",
+   "colour_group": "Zf",
+   "colour_version": "0803",
+   "nef_compression": 3,
+   "nikon_off_equals_refusing_build": true
+  },
+  {
+   "file": "Z f (3)",
+   "nef_sha256": "83c82be0be8865d796096dfbcc8ef2abf5af1bd37db44dfad6715070b0c99d15",
+   "model": "NIKON Z f",
+   "colour_group": "Zf",
+   "colour_version": "0803",
+   "nef_compression": 3,
+   "nikon_off_equals_refusing_build": true
+  },
+  {
+   "file": "Z f (4)",
+   "nef_sha256": "c888f109dc420e359853a2ce768d8a6274b8ba0109b2f5cb6e0c982981d5a624",
+   "model": "NIKON Z f",
+   "colour_group": "Zf",
+   "colour_version": "0803",
+   "nef_compression": 14,
+   "nikon_off_equals_refusing_build": true
+  },
+  {
+   "file": "Z f (5)",
+   "nef_sha256": "98d6ca8e6c98048ca7ffed68ccaeda7b2b9f03807f0d320d97d5678db21748c2",
+   "model": "NIKON Z f",
+   "colour_group": "Zf",
+   "colour_version": "0803",
+   "nef_compression": 13,
+   "nikon_off_equals_refusing_build": true
+  }
+ ],
+ "full_size_cases": [
+  {
+   "file": "Z 7II (1)",
+   "case": "wb_878_890",
+   "size": [
+    8288,
+    5520
+   ],
+   "selector_q9_rb": [
+    878,
+    890
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 2,
+   "maximum_error_over_tolerance": 0.0004603878220460005,
+   "values_outside_tolerance": 0
+  },
+  {
+   "file": "Z 7II (1)",
+   "case": "wb_927_642",
+   "size": [
+    8288,
+    5520
+   ],
+   "selector_q9_rb": [
+    927,
+    642
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 0,
+   "maximum_error_over_tolerance": 0.0,
+   "values_outside_tolerance": 0
+  },
+  {
+   "file": "Z 7II (1)",
+   "case": "wb_as_shot_601_1125",
+   "size": [
+    8288,
+    5520
+   ],
+   "selector_q9_rb": [
+    601,
+    1125
+   ],
+   "selector_auxiliary": 17,
+   "selector_gate": -611,
+   "blend_level": 6,
+   "maximum_error_over_tolerance": 0.0009086387390650121,
+   "values_outside_tolerance": 0
+  },
+  {
+   "file": "Z 7II (2)",
+   "case": "wb_878_890",
+   "size": [
+    8288,
+    5520
+   ],
+   "selector_q9_rb": [
+    878,
+    890
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 2,
+   "maximum_error_over_tolerance": 0.0,
+   "values_outside_tolerance": 0
+  },
+  {
+   "file": "Z 7II (2)",
+   "case": "wb_927_642",
+   "size": [
+    8288,
+    5520
+   ],
+   "selector_q9_rb": [
+    927,
+    642
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 0,
+   "maximum_error_over_tolerance": 0.0017553481358962863,
+   "values_outside_tolerance": 0
+  },
+  {
+   "file": "Z 7II (2)",
+   "case": "wb_as_shot_1023_572",
+   "size": [
+    8288,
+    5520
+   ],
+   "selector_q9_rb": [
+    1023,
+    572
+   ],
+   "selector_auxiliary": 23,
+   "selector_gate": 1330,
+   "blend_level": 1,
+   "maximum_error_over_tolerance": 0.0017825119711275842,
+   "values_outside_tolerance": 0
+  },
+  {
+   "file": "D780 (1)",
+   "case": "wb_878_890",
+   "size": [
+    6064,
+    4040
+   ],
+   "selector_q9_rb": [
+    878,
+    890
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 2,
+   "maximum_error_over_tolerance": 0.0,
+   "values_outside_tolerance": 0
+  },
+  {
+   "file": "D780 (1)",
+   "case": "wb_927_642",
+   "size": [
+    6064,
+    4040
+   ],
+   "selector_q9_rb": [
+    927,
+    642
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 0,
+   "maximum_error_over_tolerance": 0.0018021950375117887,
+   "values_outside_tolerance": 0
+  },
+  {
+   "file": "D780 (1)",
+   "case": "wb_as_shot_993_564",
+   "size": [
+    6064,
+    4040
+   ],
+   "selector_q9_rb": [
+    993,
+    564
+   ],
+   "selector_auxiliary": 23,
+   "selector_gate": 1138,
+   "blend_level": 0,
+   "maximum_error_over_tolerance": 0.0,
+   "values_outside_tolerance": 0
+  },
+  {
+   "file": "Z 7II (3)",
+   "case": "wb_878_890",
+   "size": [
+    5520,
+    8288
+   ],
+   "selector_q9_rb": [
+    878,
+    890
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 2,
+   "maximum_error_over_tolerance": 0.02823959716779432,
+   "values_outside_tolerance": 0
+  },
+  {
+   "file": "Z 7II (3)",
+   "case": "wb_927_642",
+   "size": [
+    5520,
+    8288
+   ],
+   "selector_q9_rb": [
+    927,
+    642
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 0,
+   "maximum_error_over_tolerance": 0.0,
+   "values_outside_tolerance": 0
+  },
+  {
+   "file": "Z 7II (3)",
+   "case": "wb_as_shot_960_600",
+   "size": [
+    5520,
+    8288
+   ],
+   "selector_q9_rb": [
+    960,
+    600
+   ],
+   "selector_auxiliary": 17,
+   "selector_gate": 161,
+   "blend_level": 5,
+   "maximum_error_over_tolerance": 0.0017981034884653351,
+   "values_outside_tolerance": 0
+  },
+  {
+   "file": "Z 7II (4)",
+   "case": "wb_878_890",
+   "size": [
+    5520,
+    8288
+   ],
+   "selector_q9_rb": [
+    878,
+    890
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 2,
+   "maximum_error_over_tolerance": 0.0,
+   "values_outside_tolerance": 0
+  },
+  {
+   "file": "Z 7II (4)",
+   "case": "wb_927_642",
+   "size": [
+    5520,
+    8288
+   ],
+   "selector_q9_rb": [
+    927,
+    642
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 0,
+   "maximum_error_over_tolerance": 0.006491568886652962,
+   "values_outside_tolerance": 0
+  },
+  {
+   "file": "Z 7II (4)",
+   "case": "wb_as_shot_854_721",
+   "size": [
+    5520,
+    8288
+   ],
+   "selector_q9_rb": [
+    854,
+    721
+   ],
+   "selector_auxiliary": 17,
+   "selector_gate": 1120,
+   "blend_level": 1,
+   "maximum_error_over_tolerance": 0.0,
+   "values_outside_tolerance": 0
+  },
+  {
+   "file": "Z 7II (5)",
+   "case": "wb_878_890",
+   "size": [
+    8288,
+    5520
+   ],
+   "selector_q9_rb": [
+    878,
+    890
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 2,
+   "maximum_error_over_tolerance": 0.0009151808318435136,
+   "values_outside_tolerance": 0
+  },
+  {
+   "file": "Z 7II (5)",
+   "case": "wb_927_642",
+   "size": [
+    8288,
+    5520
+   ],
+   "selector_q9_rb": [
+    927,
+    642
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 0,
+   "maximum_error_over_tolerance": 0.003342122424604743,
+   "values_outside_tolerance": 0
+  },
+  {
+   "file": "Z 7II (5)",
+   "case": "wb_as_shot_568_567",
+   "size": [
+    8288,
+    5520
+   ],
+   "selector_q9_rb": [
+    568,
+    567
+   ],
+   "selector_auxiliary": 8,
+   "selector_gate": -348,
+   "blend_level": 0,
+   "maximum_error_over_tolerance": 0.0017826122856783077,
+   "values_outside_tolerance": 0
+  },
+  {
+   "file": "Z 7II (6)",
+   "case": "wb_878_890",
+   "size": [
+    8288,
+    5520
+   ],
+   "selector_q9_rb": [
+    878,
+    890
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 2,
+   "maximum_error_over_tolerance": 0.0,
+   "values_outside_tolerance": 0
+  },
+  {
+   "file": "Z 7II (6)",
+   "case": "wb_927_642",
+   "size": [
+    8288,
+    5520
+   ],
+   "selector_q9_rb": [
+    927,
+    642
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 0,
+   "maximum_error_over_tolerance": 0.0,
+   "values_outside_tolerance": 0
+  },
+  {
+   "file": "Z 7II (6)",
+   "case": "wb_as_shot_568_567",
+   "size": [
+    8288,
+    5520
+   ],
+   "selector_q9_rb": [
+    568,
+    567
+   ],
+   "selector_auxiliary": 8,
+   "selector_gate": 336,
+   "blend_level": 0,
+   "maximum_error_over_tolerance": 0.0017923831609315847,
+   "values_outside_tolerance": 0
+  },
+  {
+   "file": "Z 6II (1)",
+   "case": "wb_878_890",
+   "size": [
+    6064,
+    4040
+   ],
+   "selector_q9_rb": [
+    878,
+    890
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 2,
+   "maximum_error_over_tolerance": 0.0,
+   "values_outside_tolerance": 0
+  },
+  {
+   "file": "Z 6II (1)",
+   "case": "wb_927_642",
+   "size": [
+    6064,
+    4040
+   ],
+   "selector_q9_rb": [
+    927,
+    642
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 0,
+   "maximum_error_over_tolerance": 0.0,
+   "values_outside_tolerance": 0
+  },
+  {
+   "file": "Z 6II (1)",
+   "case": "wb_as_shot_853_634",
+   "size": [
+    6064,
+    4040
+   ],
+   "selector_q9_rb": [
+    853,
+    634
+   ],
+   "selector_auxiliary": 55,
+   "selector_gate": 1199,
+   "blend_level": 0,
+   "maximum_error_over_tolerance": 0.0,
+   "values_outside_tolerance": 0
+  },
+  {
+   "file": "Z 7II (7)",
+   "case": "wb_878_890",
+   "size": [
+    8288,
+    5520
+   ],
+   "selector_q9_rb": [
+    878,
+    890
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 2,
+   "maximum_error_over_tolerance": 0.0,
+   "values_outside_tolerance": 0
+  },
+  {
+   "file": "Z 7II (7)",
+   "case": "wb_927_642",
+   "size": [
+    8288,
+    5520
+   ],
+   "selector_q9_rb": [
+    927,
+    642
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 0,
+   "maximum_error_over_tolerance": 0.0,
+   "values_outside_tolerance": 0
+  },
+  {
+   "file": "Z 7II (7)",
+   "case": "wb_as_shot_854_634",
+   "size": [
+    8288,
+    5520
+   ],
+   "selector_q9_rb": [
+    854,
+    634
+   ],
+   "selector_auxiliary": 23,
+   "selector_gate": 1117,
+   "blend_level": 0,
+   "maximum_error_over_tolerance": 0.010605756927887238,
+   "values_outside_tolerance": 0
+  },
+  {
+   "file": "Z 5 (1)",
+   "case": "wb_878_890",
+   "size": [
+    6040,
+    4032
+   ],
+   "selector_q9_rb": [
+    878,
+    890
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 2,
+   "maximum_error_over_tolerance": 0.006403428221296434,
+   "values_outside_tolerance": 0
+  },
+  {
+   "file": "Z 5 (1)",
+   "case": "wb_927_642",
+   "size": [
+    6040,
+    4032
+   ],
+   "selector_q9_rb": [
+    927,
+    642
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 0,
+   "maximum_error_over_tolerance": 0.006263155444854144,
+   "values_outside_tolerance": 0
+  },
+  {
+   "file": "Z 5 (1)",
+   "case": "wb_as_shot_1097_596",
+   "size": [
+    6040,
+    4032
+   ],
+   "selector_q9_rb": [
+    1097,
+    596
+   ],
+   "selector_auxiliary": 23,
+   "selector_gate": 1337,
+   "blend_level": 1,
+   "maximum_error_over_tolerance": 0.0,
+   "values_outside_tolerance": 0
+  },
+  {
+   "file": "Z 50 (1)",
+   "case": "wb_878_890",
+   "size": [
+    5600,
+    3728
+   ],
+   "selector_q9_rb": [
+    878,
+    890
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 1,
+   "maximum_error_over_tolerance": 0.0,
+   "values_outside_tolerance": 0
+  },
+  {
+   "file": "Z 50 (1)",
+   "case": "wb_927_642",
+   "size": [
+    5600,
+    3728
+   ],
+   "selector_q9_rb": [
+    927,
+    642
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 0,
+   "maximum_error_over_tolerance": 0.0,
+   "values_outside_tolerance": 0
+  },
+  {
+   "file": "Z 50 (1)",
+   "case": "wb_as_shot_1135_617",
+   "size": [
+    5600,
+    3728
+   ],
+   "selector_q9_rb": [
+    1135,
+    617
+   ],
+   "selector_auxiliary": 8,
+   "selector_gate": 1301,
+   "blend_level": 1,
+   "maximum_error_over_tolerance": 0.0,
+   "values_outside_tolerance": 0
+  },
+  {
+   "file": "Z5 II (1)",
+   "case": "wb_0_512",
+   "size": [
+    6064,
+    4040
+   ],
+   "selector_q9_rb": [
+    1044,
+    572
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 1,
+   "maximum_error_over_tolerance": 0.0,
+   "values_outside_tolerance": 0,
+   "recorded_blend_level": {
+    "level": 1,
+    "source": "calculated, at the manual code"
+   }
+  },
+  {
+   "file": "Z5 II (1)",
+   "case": "wb_927_642",
+   "size": [
+    6064,
+    4040
+   ],
+   "selector_q9_rb": [
+    1044,
+    572
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 1,
+   "maximum_error_over_tolerance": 0.0,
+   "values_outside_tolerance": 0,
+   "recorded_blend_level": {
+    "level": 1,
+    "source": "calculated, at the manual code"
+   }
+  },
+  {
+   "file": "Z5 II (1)",
+   "case": "wb_as_shot_1044_572",
+   "size": [
+    6064,
+    4040
+   ],
+   "selector_q9_rb": [
+    1044,
+    572
+   ],
+   "selector_auxiliary": 23,
+   "selector_gate": 1242,
+   "blend_level": 1,
+   "maximum_error_over_tolerance": 0.01769869528758079,
+   "values_outside_tolerance": 0,
+   "recorded_blend_level": {
+    "level": 1,
+    "source": "Nikon, as shot"
+   }
+  },
+  {
+   "file": "Z5 II (1)",
+   "case": "wb_disabled_1044_572",
+   "size": [
+    6064,
+    4040
+   ],
+   "selector_q9_rb": [
+    1044,
+    572
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 1,
+   "maximum_error_over_tolerance": 0.0017948753487249853,
+   "values_outside_tolerance": 0,
+   "recorded_blend_level": {
+    "level": 1,
+    "source": "calculated, at the manual code"
+   }
+  },
+  {
+   "file": "Z5 II (2)",
+   "case": "wb_0_512",
+   "size": [
+    6064,
+    4040
+   ],
+   "selector_q9_rb": [
+    610,
+    1075
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 4,
+   "maximum_error_over_tolerance": 0.0,
+   "values_outside_tolerance": 0,
+   "recorded_blend_level": {
+    "level": 4,
+    "source": "calculated, at the manual code"
+   }
+  },
+  {
+   "file": "Z5 II (2)",
+   "case": "wb_927_642",
+   "size": [
+    6064,
+    4040
+   ],
+   "selector_q9_rb": [
+    610,
+    1075
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 4,
+   "maximum_error_over_tolerance": 0.0,
+   "values_outside_tolerance": 0,
+   "recorded_blend_level": {
+    "level": 4,
+    "source": "calculated, at the manual code"
+   }
+  },
+  {
+   "file": "Z5 II (2)",
+   "case": "wb_as_shot_610_1075",
+   "size": [
+    6064,
+    4040
+   ],
+   "selector_q9_rb": [
+    610,
+    1075
+   ],
+   "selector_auxiliary": 17,
+   "selector_gate": -694,
+   "blend_level": 6,
+   "maximum_error_over_tolerance": 0.006484038029609257,
+   "values_outside_tolerance": 0,
+   "recorded_blend_level": {
+    "level": 6,
+    "source": "Nikon, as shot"
+   }
+  },
+  {
+   "file": "Z5 II (2)",
+   "case": "wb_disabled_610_1075",
+   "size": [
+    6064,
+    4040
+   ],
+   "selector_q9_rb": [
+    610,
+    1075
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 4,
+   "maximum_error_over_tolerance": 0.0061659361697108325,
+   "values_outside_tolerance": 0,
+   "recorded_blend_level": {
+    "level": 4,
+    "source": "calculated, at the manual code"
+   }
+  },
+  {
+   "file": "Z6III (1)",
+   "case": "wb_0_512",
+   "size": [
+    6064,
+    4040
+   ],
+   "selector_q9_rb": [
+    1093,
+    594
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 1,
+   "maximum_error_over_tolerance": 0.0,
+   "values_outside_tolerance": 0,
+   "recorded_blend_level": {
+    "level": 1,
+    "source": "calculated, at the manual code"
+   }
+  },
+  {
+   "file": "Z6III (1)",
+   "case": "wb_927_642",
+   "size": [
+    6064,
+    4040
+   ],
+   "selector_q9_rb": [
+    1093,
+    594
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 1,
+   "maximum_error_over_tolerance": 0.0,
+   "values_outside_tolerance": 0,
+   "recorded_blend_level": {
+    "level": 1,
+    "source": "calculated, at the manual code"
+   }
+  },
+  {
+   "file": "Z6III (1)",
+   "case": "wb_as_shot_1093_594",
+   "size": [
+    6064,
+    4040
+   ],
+   "selector_q9_rb": [
+    1093,
+    594
+   ],
+   "selector_auxiliary": 23,
+   "selector_gate": 1249,
+   "blend_level": 1,
+   "maximum_error_over_tolerance": 0.0017659864074074767,
+   "values_outside_tolerance": 0,
+   "recorded_blend_level": {
+    "level": 1,
+    "source": "Nikon, as shot"
+   }
+  },
+  {
+   "file": "Z6III (1)",
+   "case": "wb_disabled_1093_594",
+   "size": [
+    6064,
+    4040
+   ],
+   "selector_q9_rb": [
+    1093,
+    594
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 1,
+   "maximum_error_over_tolerance": 0.0017765776450968007,
+   "values_outside_tolerance": 0,
+   "recorded_blend_level": {
+    "level": 1,
+    "source": "calculated, at the manual code"
+   }
+  },
+  {
+   "file": "Z6III (2)",
+   "case": "wb_0_512",
+   "size": [
+    6064,
+    4040
+   ],
+   "selector_q9_rb": [
+    996,
+    605
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 0,
+   "maximum_error_over_tolerance": 0.0,
+   "values_outside_tolerance": 0,
+   "recorded_blend_level": {
+    "level": 0,
+    "source": "calculated, at the manual code"
+   }
+  },
+  {
+   "file": "Z6III (2)",
+   "case": "wb_927_642",
+   "size": [
+    6064,
+    4040
+   ],
+   "selector_q9_rb": [
+    996,
+    605
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 0,
+   "maximum_error_over_tolerance": 0.010986637150992717,
+   "values_outside_tolerance": 0,
+   "recorded_blend_level": {
+    "level": 0,
+    "source": "calculated, at the manual code"
+   }
+  },
+  {
+   "file": "Z6III (2)",
+   "case": "wb_as_shot_996_605",
+   "size": [
+    6064,
+    4040
+   ],
+   "selector_q9_rb": [
+    996,
+    605
+   ],
+   "selector_auxiliary": 17,
+   "selector_gate": 1033,
+   "blend_level": 2,
+   "maximum_error_over_tolerance": 0.0,
+   "values_outside_tolerance": 0,
+   "recorded_blend_level": {
+    "level": 2,
+    "source": "Nikon, as shot"
+   }
+  },
+  {
+   "file": "Z6III (2)",
+   "case": "wb_disabled_996_605",
+   "size": [
+    6064,
+    4040
+   ],
+   "selector_q9_rb": [
+    996,
+    605
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 0,
+   "maximum_error_over_tolerance": 0.0,
+   "values_outside_tolerance": 0,
+   "recorded_blend_level": {
+    "level": 0,
+    "source": "calculated, at the manual code"
+   }
+  },
+  {
+   "file": "Z 8 (1)",
+   "case": "wb_0_512",
+   "size": [
+    8280,
+    5520
+   ],
+   "selector_q9_rb": [
+    948,
+    730
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 0,
+   "maximum_error_over_tolerance": 0.0,
+   "values_outside_tolerance": 0,
+   "recorded_blend_level": {
+    "level": 0,
+    "source": "Nikon, at the manual code"
+   }
+  },
+  {
+   "file": "Z 8 (1)",
+   "case": "wb_927_642",
+   "size": [
+    8280,
+    5520
+   ],
+   "selector_q9_rb": [
+    948,
+    730
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 0,
+   "maximum_error_over_tolerance": 0.0017671805817475773,
+   "values_outside_tolerance": 0,
+   "recorded_blend_level": {
+    "level": 0,
+    "source": "Nikon, at the manual code"
+   }
+  },
+  {
+   "file": "Z 8 (1)",
+   "case": "wb_as_shot_948_730",
+   "size": [
+    8280,
+    5520
+   ],
+   "selector_q9_rb": [
+    948,
+    730
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 1267,
+   "blend_level": 0,
+   "maximum_error_over_tolerance": 0.0,
+   "values_outside_tolerance": 0,
+   "recorded_blend_level": {
+    "level": 0,
+    "source": "Nikon, as shot"
+   }
+  },
+  {
+   "file": "Z 8 (1)",
+   "case": "wb_disabled_948_730",
+   "size": [
+    8280,
+    5520
+   ],
+   "selector_q9_rb": [
+    948,
+    730
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 0,
+   "maximum_error_over_tolerance": 0.0,
+   "values_outside_tolerance": 0,
+   "recorded_blend_level": {
+    "level": 0,
+    "source": "Nikon, at the manual code"
+   }
+  },
+  {
+   "file": "Z 8 (2)",
+   "case": "wb_0_512",
+   "size": [
+    8280,
+    5520
+   ],
+   "selector_q9_rb": [
+    1123,
+    594
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 1,
+   "maximum_error_over_tolerance": 0.0,
+   "values_outside_tolerance": 0,
+   "recorded_blend_level": {
+    "level": 1,
+    "source": "Nikon, at the manual code"
+   }
+  },
+  {
+   "file": "Z 8 (2)",
+   "case": "wb_927_642",
+   "size": [
+    8280,
+    5520
+   ],
+   "selector_q9_rb": [
+    1123,
+    594
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 1,
+   "maximum_error_over_tolerance": 0.0,
+   "values_outside_tolerance": 0,
+   "recorded_blend_level": {
+    "level": 1,
+    "source": "Nikon, at the manual code"
+   }
+  },
+  {
+   "file": "Z 8 (2)",
+   "case": "wb_as_shot_1123_594",
+   "size": [
+    8280,
+    5520
+   ],
+   "selector_q9_rb": [
+    1123,
+    594
+   ],
+   "selector_auxiliary": 23,
+   "selector_gate": 1253,
+   "blend_level": 1,
+   "maximum_error_over_tolerance": 0.011831974695287014,
+   "values_outside_tolerance": 0,
+   "recorded_blend_level": {
+    "level": 1,
+    "source": "Nikon, as shot"
+   }
+  },
+  {
+   "file": "Z 8 (2)",
+   "case": "wb_disabled_1123_594",
+   "size": [
+    8280,
+    5520
+   ],
+   "selector_q9_rb": [
+    1123,
+    594
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 1,
+   "maximum_error_over_tolerance": 0.0,
+   "values_outside_tolerance": 0,
+   "recorded_blend_level": {
+    "level": 1,
+    "source": "Nikon, at the manual code"
+   }
+  },
+  {
+   "file": "Z 8 (3)",
+   "case": "wb_0_512",
+   "size": [
+    8280,
+    5520
+   ],
+   "selector_q9_rb": [
+    619,
+    1356
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 5,
+   "maximum_error_over_tolerance": 0.00180502660053261,
+   "values_outside_tolerance": 0,
+   "recorded_blend_level": {
+    "level": 5,
+    "source": "Nikon, at the manual code"
+   }
+  },
+  {
+   "file": "Z 8 (3)",
+   "case": "wb_927_642",
+   "size": [
+    8280,
+    5520
+   ],
+   "selector_q9_rb": [
+    619,
+    1356
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 5,
+   "maximum_error_over_tolerance": 0.0,
+   "values_outside_tolerance": 0,
+   "recorded_blend_level": {
+    "level": 5,
+    "source": "Nikon, at the manual code"
+   }
+  },
+  {
+   "file": "Z 8 (3)",
+   "case": "wb_as_shot_619_1356",
+   "size": [
+    8280,
+    5520
+   ],
+   "selector_q9_rb": [
+    619,
+    1356
+   ],
+   "selector_auxiliary": 20,
+   "selector_gate": -657,
+   "blend_level": 6,
+   "maximum_error_over_tolerance": 0.0001161180944160225,
+   "values_outside_tolerance": 0,
+   "recorded_blend_level": {
+    "level": 6,
+    "source": "Nikon, as shot"
+   }
+  },
+  {
+   "file": "Z 8 (3)",
+   "case": "wb_disabled_619_1356",
+   "size": [
+    8280,
+    5520
+   ],
+   "selector_q9_rb": [
+    619,
+    1356
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 5,
+   "maximum_error_over_tolerance": 0.0,
+   "values_outside_tolerance": 0,
+   "recorded_blend_level": {
+    "level": 5,
+    "source": "Nikon, at the manual code"
+   }
+  },
+  {
+   "file": "Z 8 (4)",
+   "case": "wb_0_512",
+   "size": [
+    8280,
+    5520
+   ],
+   "selector_q9_rb": [
+    1026,
+    655
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 0,
+   "maximum_error_over_tolerance": 0.0,
+   "values_outside_tolerance": 0,
+   "recorded_blend_level": {
+    "level": 0,
+    "source": "calculated, at the manual code"
+   }
+  },
+  {
+   "file": "Z 8 (4)",
+   "case": "wb_927_642",
+   "size": [
+    8280,
+    5520
+   ],
+   "selector_q9_rb": [
+    1026,
+    655
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 0,
+   "maximum_error_over_tolerance": 0.00046068634319217593,
+   "values_outside_tolerance": 0,
+   "recorded_blend_level": {
+    "level": 0,
+    "source": "calculated, at the manual code"
+   }
+  },
+  {
+   "file": "Z 8 (4)",
+   "case": "wb_as_shot_1026_655",
+   "size": [
+    8280,
+    5520
+   ],
+   "selector_q9_rb": [
+    1026,
+    655
+   ],
+   "selector_auxiliary": 8,
+   "selector_gate": 290,
+   "blend_level": 0,
+   "maximum_error_over_tolerance": 0.0,
+   "values_outside_tolerance": 0,
+   "recorded_blend_level": {
+    "level": 0,
+    "source": "Nikon, as shot"
+   }
+  },
+  {
+   "file": "Z 8 (4)",
+   "case": "wb_disabled_1026_655",
+   "size": [
+    8280,
+    5520
+   ],
+   "selector_q9_rb": [
+    1026,
+    655
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 0,
+   "maximum_error_over_tolerance": 0.0004586319170435761,
+   "values_outside_tolerance": 0,
+   "recorded_blend_level": {
+    "level": 0,
+    "source": "calculated, at the manual code"
+   }
+  },
+  {
+   "file": "Z 8 (5)",
+   "case": "wb_0_512",
+   "size": [
+    8280,
+    5520
+   ],
+   "selector_q9_rb": [
+    855,
+    763
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 0,
+   "maximum_error_over_tolerance": 0.0,
+   "values_outside_tolerance": 0,
+   "recorded_blend_level": {
+    "level": 0,
+    "source": "calculated, at the manual code"
+   }
+  },
+  {
+   "file": "Z 8 (5)",
+   "case": "wb_927_642",
+   "size": [
+    8280,
+    5520
+   ],
+   "selector_q9_rb": [
+    855,
+    763
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 0,
+   "maximum_error_over_tolerance": 0.0017932565562732911,
+   "values_outside_tolerance": 0,
+   "recorded_blend_level": {
+    "level": 0,
+    "source": "calculated, at the manual code"
+   }
+  },
+  {
+   "file": "Z 8 (5)",
+   "case": "wb_as_shot_855_763",
+   "size": [
+    8280,
+    5520
+   ],
+   "selector_q9_rb": [
+    855,
+    763
+   ],
+   "selector_auxiliary": 18,
+   "selector_gate": 364,
+   "blend_level": 4,
+   "maximum_error_over_tolerance": 0.0017980700386471063,
+   "values_outside_tolerance": 0,
+   "recorded_blend_level": {
+    "level": 4,
+    "source": "Nikon, as shot"
+   }
+  },
+  {
+   "file": "Z 8 (5)",
+   "case": "wb_disabled_855_763",
+   "size": [
+    8280,
+    5520
+   ],
+   "selector_q9_rb": [
+    855,
+    763
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 0,
+   "maximum_error_over_tolerance": 0.0,
+   "values_outside_tolerance": 0,
+   "recorded_blend_level": {
+    "level": 0,
+    "source": "calculated, at the manual code"
+   }
+  },
+  {
+   "file": "Z 8 (6)",
+   "case": "wb_0_512",
+   "size": [
+    8280,
+    5520
+   ],
+   "selector_q9_rb": [
+    977,
+    787
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 0,
+   "maximum_error_over_tolerance": 0.0017919646263315618,
+   "values_outside_tolerance": 0,
+   "recorded_blend_level": {
+    "level": 0,
+    "source": "calculated, at the manual code"
+   }
+  },
+  {
+   "file": "Z 8 (6)",
+   "case": "wb_927_642",
+   "size": [
+    8280,
+    5520
+   ],
+   "selector_q9_rb": [
+    977,
+    787
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 0,
+   "maximum_error_over_tolerance": 0.0009144341523437825,
+   "values_outside_tolerance": 0,
+   "recorded_blend_level": {
+    "level": 0,
+    "source": "calculated, at the manual code"
+   }
+  },
+  {
+   "file": "Z 8 (6)",
+   "case": "wb_as_shot_977_787",
+   "size": [
+    8280,
+    5520
+   ],
+   "selector_q9_rb": [
+    977,
+    787
+   ],
+   "selector_auxiliary": 17,
+   "selector_gate": 1834,
+   "blend_level": 0,
+   "maximum_error_over_tolerance": 0.0,
+   "values_outside_tolerance": 0,
+   "recorded_blend_level": {
+    "level": 0,
+    "source": "Nikon, as shot"
+   }
+  },
+  {
+   "file": "Z 8 (6)",
+   "case": "wb_disabled_977_787",
+   "size": [
+    8280,
+    5520
+   ],
+   "selector_q9_rb": [
+    977,
+    787
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 0,
+   "maximum_error_over_tolerance": 0.02664526376972609,
+   "values_outside_tolerance": 0,
+   "recorded_blend_level": {
+    "level": 0,
+    "source": "calculated, at the manual code"
+   }
+  },
+  {
+   "file": "Z 9 (1)",
+   "case": "wb_0_512",
+   "size": [
+    8268,
+    5520
+   ],
+   "selector_q9_rb": [
+    1107,
+    606
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 1,
+   "maximum_error_over_tolerance": 0.0,
+   "values_outside_tolerance": 0,
+   "recorded_blend_level": {
+    "level": 1,
+    "source": "calculated, at the manual code"
+   }
+  },
+  {
+   "file": "Z 9 (1)",
+   "case": "wb_927_642",
+   "size": [
+    8268,
+    5520
+   ],
+   "selector_q9_rb": [
+    1107,
+    606
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 1,
+   "maximum_error_over_tolerance": 0.0017681498325924582,
+   "values_outside_tolerance": 0,
+   "recorded_blend_level": {
+    "level": 1,
+    "source": "calculated, at the manual code"
+   }
+  },
+  {
+   "file": "Z 9 (1)",
+   "case": "wb_as_shot_1107_606",
+   "size": [
+    8268,
+    5520
+   ],
+   "selector_q9_rb": [
+    1107,
+    606
+   ],
+   "selector_auxiliary": 23,
+   "selector_gate": 1271,
+   "blend_level": 1,
+   "maximum_error_over_tolerance": 0.0,
+   "values_outside_tolerance": 0,
+   "recorded_blend_level": {
+    "level": 1,
+    "source": "Nikon, as shot"
+   }
+  },
+  {
+   "file": "Z 9 (1)",
+   "case": "wb_disabled_1107_606",
+   "size": [
+    8268,
+    5520
+   ],
+   "selector_q9_rb": [
+    1107,
+    606
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 1,
+   "maximum_error_over_tolerance": 0.0009104991251132273,
+   "values_outside_tolerance": 0,
+   "recorded_blend_level": {
+    "level": 1,
+    "source": "calculated, at the manual code"
+   }
+  },
+  {
+   "file": "Z 9 (2)",
+   "case": "wb_0_512",
+   "size": [
+    8268,
+    5520
+   ],
+   "selector_q9_rb": [
+    630,
+    1203
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 4,
+   "maximum_error_over_tolerance": 0.00343842569726425,
+   "values_outside_tolerance": 0,
+   "recorded_blend_level": {
+    "level": 4,
+    "source": "calculated, at the manual code"
+   }
+  },
+  {
+   "file": "Z 9 (2)",
+   "case": "wb_927_642",
+   "size": [
+    8268,
+    5520
+   ],
+   "selector_q9_rb": [
+    630,
+    1203
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 4,
+   "maximum_error_over_tolerance": 0.003401060626197977,
+   "values_outside_tolerance": 0,
+   "recorded_blend_level": {
+    "level": 4,
+    "source": "calculated, at the manual code"
+   }
+  },
+  {
+   "file": "Z 9 (2)",
+   "case": "wb_as_shot_630_1203",
+   "size": [
+    8268,
+    5520
+   ],
+   "selector_q9_rb": [
+    630,
+    1203
+   ],
+   "selector_auxiliary": 17,
+   "selector_gate": -622,
+   "blend_level": 6,
+   "maximum_error_over_tolerance": 0.0009100902593481848,
+   "values_outside_tolerance": 0,
+   "recorded_blend_level": {
+    "level": 6,
+    "source": "Nikon, as shot"
+   }
+  },
+  {
+   "file": "Z 9 (2)",
+   "case": "wb_disabled_630_1203",
+   "size": [
+    8268,
+    5520
+   ],
+   "selector_q9_rb": [
+    630,
+    1203
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 4,
+   "maximum_error_over_tolerance": 0.0,
+   "values_outside_tolerance": 0,
+   "recorded_blend_level": {
+    "level": 4,
+    "source": "calculated, at the manual code"
+   }
+  },
+  {
+   "file": "Z 9 (3)",
+   "case": "wb_0_512",
+   "size": [
+    8268,
+    5520
+   ],
+   "selector_q9_rb": [
+    876,
+    790
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 0,
+   "maximum_error_over_tolerance": 0.02872653214682797,
+   "values_outside_tolerance": 0,
+   "recorded_blend_level": {
+    "level": 0,
+    "source": "calculated, at the manual code"
+   }
+  },
+  {
+   "file": "Z 9 (3)",
+   "case": "wb_927_642",
+   "size": [
+    8268,
+    5520
+   ],
+   "selector_q9_rb": [
+    876,
+    790
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 0,
+   "maximum_error_over_tolerance": 0.0,
+   "values_outside_tolerance": 0,
+   "recorded_blend_level": {
+    "level": 0,
+    "source": "calculated, at the manual code"
+   }
+  },
+  {
+   "file": "Z 9 (3)",
+   "case": "wb_as_shot_876_790",
+   "size": [
+    8268,
+    5520
+   ],
+   "selector_q9_rb": [
+    876,
+    790
+   ],
+   "selector_auxiliary": 20,
+   "selector_gate": 2243,
+   "blend_level": 0,
+   "maximum_error_over_tolerance": 0.0017559974345158443,
+   "values_outside_tolerance": 0,
+   "recorded_blend_level": {
+    "level": 0,
+    "source": "Nikon, as shot"
+   }
+  },
+  {
+   "file": "Z 9 (3)",
+   "case": "wb_disabled_876_790",
+   "size": [
+    8268,
+    5520
+   ],
+   "selector_q9_rb": [
+    876,
+    790
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 0,
+   "maximum_error_over_tolerance": 0.0033382093667364086,
+   "values_outside_tolerance": 0,
+   "recorded_blend_level": {
+    "level": 0,
+    "source": "calculated, at the manual code"
+   }
+  },
+  {
+   "file": "Z f (1)",
+   "case": "wb_0_512",
+   "size": [
+    6064,
+    4040
+   ],
+   "selector_q9_rb": [
+    646,
+    1052
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 4,
+   "maximum_error_over_tolerance": 0.00011608373472215728,
+   "values_outside_tolerance": 0,
+   "recorded_blend_level": {
+    "level": 4,
+    "source": "calculated, at the manual code"
+   }
+  },
+  {
+   "file": "Z f (1)",
+   "case": "wb_927_642",
+   "size": [
+    6064,
+    4040
+   ],
+   "selector_q9_rb": [
+    646,
+    1052
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 4,
+   "maximum_error_over_tolerance": 0.0004597765141860402,
+   "values_outside_tolerance": 0,
+   "recorded_blend_level": {
+    "level": 4,
+    "source": "calculated, at the manual code"
+   }
+  },
+  {
+   "file": "Z f (1)",
+   "case": "wb_as_shot_646_1052",
+   "size": [
+    6064,
+    4040
+   ],
+   "selector_q9_rb": [
+    646,
+    1052
+   ],
+   "selector_auxiliary": 17,
+   "selector_gate": -618,
+   "blend_level": 6,
+   "maximum_error_over_tolerance": 0.0,
+   "values_outside_tolerance": 0,
+   "recorded_blend_level": {
+    "level": 6,
+    "source": "Nikon, as shot"
+   }
+  },
+  {
+   "file": "Z f (1)",
+   "case": "wb_disabled_646_1052",
+   "size": [
+    6064,
+    4040
+   ],
+   "selector_q9_rb": [
+    646,
+    1052
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 4,
+   "maximum_error_over_tolerance": 5.8133566229359557e-05,
+   "values_outside_tolerance": 0,
+   "recorded_blend_level": {
+    "level": 4,
+    "source": "calculated, at the manual code"
+   }
+  },
+  {
+   "file": "Z f (2)",
+   "case": "wb_0_512",
+   "size": [
+    6064,
+    4040
+   ],
+   "selector_q9_rb": [
+    1032,
+    569
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 1,
+   "maximum_error_over_tolerance": 0.0,
+   "values_outside_tolerance": 0,
+   "recorded_blend_level": {
+    "level": 1,
+    "source": "calculated, at the manual code"
+   }
+  },
+  {
+   "file": "Z f (2)",
+   "case": "wb_927_642",
+   "size": [
+    6064,
+    4040
+   ],
+   "selector_q9_rb": [
+    1032,
+    569
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 1,
+   "maximum_error_over_tolerance": 0.019191060711803352,
+   "values_outside_tolerance": 0,
+   "recorded_blend_level": {
+    "level": 1,
+    "source": "calculated, at the manual code"
+   }
+  },
+  {
+   "file": "Z f (2)",
+   "case": "wb_as_shot_1032_569",
+   "size": [
+    6064,
+    4040
+   ],
+   "selector_q9_rb": [
+    1032,
+    569
+   ],
+   "selector_auxiliary": 23,
+   "selector_gate": 1248,
+   "blend_level": 1,
+   "maximum_error_over_tolerance": 0.0,
+   "values_outside_tolerance": 0,
+   "recorded_blend_level": {
+    "level": 1,
+    "source": "Nikon, as shot"
+   }
+  },
+  {
+   "file": "Z f (2)",
+   "case": "wb_disabled_1032_569",
+   "size": [
+    6064,
+    4040
+   ],
+   "selector_q9_rb": [
+    1032,
+    569
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 1,
+   "maximum_error_over_tolerance": 0.0,
+   "values_outside_tolerance": 0,
+   "recorded_blend_level": {
+    "level": 1,
+    "source": "calculated, at the manual code"
+   }
+  },
+  {
+   "file": "Z f (3)",
+   "case": "wb_0_512",
+   "size": [
+    6064,
+    4040
+   ],
+   "selector_q9_rb": [
+    955,
+    617
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 0,
+   "maximum_error_over_tolerance": 0.0,
+   "values_outside_tolerance": 0,
+   "recorded_blend_level": {
+    "level": 0,
+    "source": "calculated, at the manual code"
+   }
+  },
+  {
+   "file": "Z f (3)",
+   "case": "wb_927_642",
+   "size": [
+    6064,
+    4040
+   ],
+   "selector_q9_rb": [
+    955,
+    617
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 0,
+   "maximum_error_over_tolerance": 0.017994836777473114,
+   "values_outside_tolerance": 0,
+   "recorded_blend_level": {
+    "level": 0,
+    "source": "calculated, at the manual code"
+   }
+  },
+  {
+   "file": "Z f (3)",
+   "case": "wb_as_shot_955_617",
+   "size": [
+    6064,
+    4040
+   ],
+   "selector_q9_rb": [
+    955,
+    617
+   ],
+   "selector_auxiliary": 17,
+   "selector_gate": 1353,
+   "blend_level": 0,
+   "maximum_error_over_tolerance": 0.006610792163159745,
+   "values_outside_tolerance": 0,
+   "recorded_blend_level": {
+    "level": 0,
+    "source": "Nikon, as shot"
+   }
+  },
+  {
+   "file": "Z f (3)",
+   "case": "wb_disabled_955_617",
+   "size": [
+    6064,
+    4040
+   ],
+   "selector_q9_rb": [
+    955,
+    617
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 0,
+   "maximum_error_over_tolerance": 0.0009102645959858405,
+   "values_outside_tolerance": 0,
+   "recorded_blend_level": {
+    "level": 0,
+    "source": "calculated, at the manual code"
+   }
+  },
+  {
+   "file": "Z f (4)",
+   "case": "wb_0_512",
+   "size": [
+    6064,
+    4040
+   ],
+   "selector_q9_rb": [
+    949,
+    621
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 0,
+   "maximum_error_over_tolerance": 0.0017946516187282021,
+   "values_outside_tolerance": 0,
+   "recorded_blend_level": {
+    "level": 0,
+    "source": "calculated, at the manual code"
+   }
+  },
+  {
+   "file": "Z f (4)",
+   "case": "wb_927_642",
+   "size": [
+    6064,
+    4040
+   ],
+   "selector_q9_rb": [
+    949,
+    621
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 0,
+   "maximum_error_over_tolerance": 0.0,
+   "values_outside_tolerance": 0,
+   "recorded_blend_level": {
+    "level": 0,
+    "source": "calculated, at the manual code"
+   }
+  },
+  {
+   "file": "Z f (4)",
+   "case": "wb_as_shot_949_621",
+   "size": [
+    6064,
+    4040
+   ],
+   "selector_q9_rb": [
+    949,
+    621
+   ],
+   "selector_auxiliary": 17,
+   "selector_gate": 1336,
+   "blend_level": 1,
+   "maximum_error_over_tolerance": 0.0,
+   "values_outside_tolerance": 0,
+   "recorded_blend_level": {
+    "level": 1,
+    "source": "Nikon, as shot"
+   }
+  },
+  {
+   "file": "Z f (4)",
+   "case": "wb_disabled_949_621",
+   "size": [
+    6064,
+    4040
+   ],
+   "selector_q9_rb": [
+    949,
+    621
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 0,
+   "maximum_error_over_tolerance": 0.0017650078689698825,
+   "values_outside_tolerance": 0,
+   "recorded_blend_level": {
+    "level": 0,
+    "source": "calculated, at the manual code"
+   }
+  },
+  {
+   "file": "Z f (5)",
+   "case": "wb_0_512",
+   "size": [
+    6064,
+    4040
+   ],
+   "selector_q9_rb": [
+    938,
+    646
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 0,
+   "maximum_error_over_tolerance": 0.0,
+   "values_outside_tolerance": 0,
+   "recorded_blend_level": {
+    "level": 0,
+    "source": "calculated, at the manual code"
+   }
+  },
+  {
+   "file": "Z f (5)",
+   "case": "wb_927_642",
+   "size": [
+    6064,
+    4040
+   ],
+   "selector_q9_rb": [
+    938,
+    646
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 0,
+   "maximum_error_over_tolerance": 0.0,
+   "values_outside_tolerance": 0,
+   "recorded_blend_level": {
+    "level": 0,
+    "source": "calculated, at the manual code"
+   }
+  },
+  {
+   "file": "Z f (5)",
+   "case": "wb_as_shot_938_646",
+   "size": [
+    6064,
+    4040
+   ],
+   "selector_q9_rb": [
+    938,
+    646
+   ],
+   "selector_auxiliary": 17,
+   "selector_gate": 1327,
+   "blend_level": 1,
+   "maximum_error_over_tolerance": 0.0,
+   "values_outside_tolerance": 0,
+   "recorded_blend_level": {
+    "level": 1,
+    "source": "Nikon, as shot"
+   }
+  },
+  {
+   "file": "Z f (5)",
+   "case": "wb_disabled_938_646",
+   "size": [
+    6064,
+    4040
+   ],
+   "selector_q9_rb": [
+    938,
+    646
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 0,
+   "maximum_error_over_tolerance": 0.0,
+   "values_outside_tolerance": 0,
+   "recorded_blend_level": {
+    "level": 0,
+    "source": "calculated, at the manual code"
+   }
+  }
+ ],
+ "tiled_cases": [
+  {
+   "file": "Z 7II (7)",
+   "case": "tiles_927_642",
+   "size": [
+    8288,
+    5520
+   ],
+   "selector_q9_rb": [
+    927,
+    642
+   ],
+   "selector_auxiliary": 3,
+   "selector_gate": 0,
+   "blend_level": 0,
+   "maximum_error_over_tolerance": 0.0,
+   "values_outside_tolerance": 0,
+   "colorin_tiles": 361
+  }
+ ],
+ "exported_files_decoded": 210,
+ "unsupported_metadata": "for every file, a copy whose colour-record version is damaged stops the export, and no file is written",
+ "core_maths": {
+  "what": "the C helper with Windows' own C runtime, against the golden files",
+  "compiler": "gcc.exe (Rev7, Built by MSYS2 project) 16.2.0",
+  "pixel_samples": 5526,
+  "groups": [
+   "Z7",
+   "Z6",
+   "Z50",
+   "Z5",
+   "Z8",
+   "Z6III",
+   "Zf",
+   "Z50II"
+  ]
+ },
+ "imports": {
+  "what": "every function the official programs and modules take from the core library is in the changed one",
+  "program_files": 175
+ },
+ "unmodified_darktable_5_8_0": {
+  "what": "opens a catalog whose colorin step was saved here, drops that step and exports the same pixels as without it",
+  "equal": true
+ },
+ "second_build": {
+  "what": "the pair built again from other source and build folders",
+  "identical": true
+ }
+}

@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "upstream": {
+    "url": "https://github.com/darktable-org/darktable.git",
+    "commit": "f3d053079ad7634bb614d9fa5f51ea6f181600a2"
+  },
+  "submodules": [
+    {
+      "path": "src/external/rawspeed",
+      "commit": "504d603bf5a7097142c11efa9a8688d9ed344e13"
+    },
+    {
+      "path": "src/external/LibRaw",
+      "commit": "c000f42d1fb1bd13d67481f2d79839593e94a4b2"
+    },
+    {
+      "path": "src/external/OpenCL",
+      "commit": "8a97ebc88daa3495d6f57ec10bb515224400186f"
+    },
+    {
+      "path": "src/external/libxcf",
+      "commit": "64efecf63ddd952ccf654e479714aaae6f8c5986"
+    },
+    {
+      "path": "src/external/whereami",
+      "commit": "e07bc35ecd92ee4c3ac71cf0fb6b01132bfa50de"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "src/nikon_scene.c",
+      "sha256": "2ceb111616163c4362729251b1b92bbea8450086cdb1e198c11005a264df80fb"
+    },
+    {
+      "path": "src/nikon_scene.h",
+      "sha256": "8bba792de8055dbad6315f373143d228d8b1fc53357e3cfdb7d1e0a6036717d1"
+    },
+    {
+      "path": "src/nikon_nef.c",
+      "sha256": "cb6fd03ba8cde6627a9e525f17ba73ae327724ec997497c4fa241540226951d3"
+    },
+    {
+      "path": "src/nikon_nef.h",
+      "sha256": "4292dfc37418632bf095c3b6dc42a8b3350335999d4ecbe30e8c291477982fc8"
+    },
+    {
+      "path": "src/nikon_scene_data.h",
+      "sha256": "3b8074d7966bde118b3d61c2e0e8f595640838d3da0b247ec7d21c0b508c43ca"
+    }
+  ],
+  "generator_inputs": [
+    {
+      "path": "src/data/nikon_scene.json",
+      "sha256": "e17f6de3bf5d6091c89b74ae633d85ee5aafdedb299e74512f2577ccb8ca07c8"
+    },
+    {
+      "path": "tools/generate_data.py",
+      "sha256": "9b4606fae34bc313cb7a3fc3313bfc772f171c65072dbb4014638d1607893faf"
+    }
+  ],
+  "patch": {
+    "path": "src/darktable-5.8.0.patch",
+    "sha256": "938daf88986c969c58e41709116697a8b49f7ccf9bef6e81227848be46c561a7",
+    "managed_paths": [
+      "src/iop/colorin.c",
+      "src/iop/CMakeLists.txt",
+      "src/develop/pixelpipe_hb.h",
+      "src/develop/pixelpipe_hb.c",
+      "src/develop/develop.c",
+      "src/common/file_location.c",
+      "src/common/darktable.c",
+      "src/common/dbus.c",
+      "tools/get_git_version_string.sh"
+    ]
+  }
+}

@@ -1,0 +1,391 @@
+{
+  "schema_version": 1,
+  "profile": "darktable-5.8.0-windows-x64",
+  "packages": [
+    {
+      "name": "openexr",
+      "version": "3.5.5-1",
+      "url": "https://mirror.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-openexr-3.5.5-1-any.pkg.tar.zst",
+      "sha256": "7bea57f12fbaa8520fd5d6b88e5166969c34076bbbeac621d8ef5e18889848b3",
+      "signature_url": "https://mirror.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-openexr-3.5.5-1-any.pkg.tar.zst.sig",
+      "signature_sha256": "dbdcb74d809c31d2a14250d41d80a577d13445f9518f6b80b14c93fb234ea5ee"
+    },
+    {
+      "name": "imath",
+      "version": "3.2.3-4",
+      "url": "https://mirror.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-imath-3.2.3-4-any.pkg.tar.zst",
+      "sha256": "98c4b2afd786310a7bb4c567f410a9a1345dadbb4cb22170230e2df7db8243f9",
+      "signature_url": "https://mirror.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-imath-3.2.3-4-any.pkg.tar.zst.sig",
+      "signature_sha256": "a0e5067374e30428ac5fdc91aa41c839273da11086c29fa315139f6a87852503"
+    },
+    {
+      "name": "libavif",
+      "version": "1.4.2-2",
+      "url": "https://mirror.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libavif-1.4.2-2-any.pkg.tar.zst",
+      "sha256": "61c5a3c3c24905a4d4b726c209a19660b7e69bb7d91ffdd5ac4aa501f26aa2b3",
+      "signature_url": "https://mirror.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libavif-1.4.2-2-any.pkg.tar.zst.sig",
+      "signature_sha256": "edea348ffc80498a03eb97d56bccd2d0814359491a00f334bef65c2035aded44"
+    },
+    {
+      "name": "libheif",
+      "version": "1.23.7-3",
+      "url": "https://mirror.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libheif-1.23.7-3-any.pkg.tar.zst",
+      "sha256": "d64a71bca022d9b3c8124af5873bb883170a52e6eb18c68473e3b266ac0806f6",
+      "signature_url": "https://mirror.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libheif-1.23.7-3-any.pkg.tar.zst.sig",
+      "signature_sha256": "e0425909a962da4da177fd8c911bef8207308d075caf3839f294a5a5fc650127"
+    },
+    {
+      "name": "lua54",
+      "version": "5.4.9-1",
+      "url": "https://mirror.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-lua54-5.4.9-1-any.pkg.tar.zst",
+      "sha256": "6bd95778bcbbc1fddb557695aa2e779c00aab1d28ad09030ace192e48c02602b",
+      "signature_url": "https://mirror.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-lua54-5.4.9-1-any.pkg.tar.zst.sig",
+      "signature_sha256": "cd1d2ca126763857651d4d0758ab97688adeba02ceeb371351e6aa5d7f9aa718"
+    },
+    {
+      "name": "libgphoto2",
+      "version": "2.5.34-2",
+      "url": "https://mirror.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libgphoto2-2.5.34-2-any.pkg.tar.zst",
+      "sha256": "2657f450ba44205df707b216af7128fdf32daa695e0ec66361a16385a95a61f2",
+      "signature_url": "https://mirror.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libgphoto2-2.5.34-2-any.pkg.tar.zst.sig",
+      "signature_sha256": "97feabbc5876e2fc194123c31d5cac590d5df7cc2eefac647c4b1e09c158f4f0"
+    },
+    {
+      "name": "osm-gps-map",
+      "version": "1.2.2-1",
+      "url": "https://mirror.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-osm-gps-map-1.2.2-1-any.pkg.tar.zst",
+      "sha256": "cbd49a2ec1365547f8a3b85de72f5b91d0434023acb31260f789fbbffe2139cf",
+      "signature_url": "https://mirror.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-osm-gps-map-1.2.2-1-any.pkg.tar.zst.sig",
+      "signature_sha256": "df457a0b805f217f156817260a0aeb8f073758b9f91ba6fd2970c88fc5c64917"
+    },
+    {
+      "name": "graphicsmagick",
+      "version": "1.3.50-1",
+      "url": "https://mirror.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-graphicsmagick-1.3.50-1-any.pkg.tar.zst",
+      "sha256": "cece7e2e547ef4226c1e7d5733b478af92f85dc612aa79ffa506799fa27d79f6",
+      "signature_url": "https://mirror.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-graphicsmagick-1.3.50-1-any.pkg.tar.zst.sig",
+      "signature_sha256": "56c97a8fb7c1d52f4331f2ef670d127ba698805c063b639b2ca02502de97918e"
+    },
+    {
+      "name": "libexif",
+      "version": "0.6.26-1",
+      "url": "https://mirror.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libexif-0.6.26-1-any.pkg.tar.zst",
+      "sha256": "b1bfcb8f983fcbf7d7078e11fa92aa3a77048e94e317a407bfc6f19c7086f741",
+      "signature_url": "https://mirror.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libexif-0.6.26-1-any.pkg.tar.zst.sig",
+      "signature_sha256": "cb41e9e1e16c8dc4a92d7cd65ed45d22507e711526ba2ceb42d17fc39766420b"
+    },
+    {
+      "name": "libsoup3",
+      "version": "3.8.2-1",
+      "url": "https://mirror.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libsoup3-3.8.2-1-any.pkg.tar.zst",
+      "sha256": "4285ce0b0700b769c437c4abdfcc5505cb46a9ff854ceed003d0e2c1589c0256",
+      "signature_url": "https://mirror.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libsoup3-3.8.2-1-any.pkg.tar.zst.sig",
+      "signature_sha256": "9b9fecf8c494513d3e9fb6dc22f7c9078f3c84cc3b4895afc42bc00fa728c2a2"
+    },
+    {
+      "name": "libjxl",
+      "version": "0.13.0-1",
+      "url": "https://mirror.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libjxl-0.13.0-1-any.pkg.tar.zst",
+      "sha256": "85c7c2d81b153a3219072cca8a9fd331a0829a8ecc15b891df995460d4e4ffee",
+      "signature_url": "https://mirror.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libjxl-0.13.0-1-any.pkg.tar.zst.sig",
+      "signature_sha256": "de7941609e77677c7b92539d51a05b56cd1b639ef494cfc0e97684c980a94fee"
+    },
+    {
+      "name": "openjpeg2",
+      "version": "2.5.4-2",
+      "url": "https://mirror.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-openjpeg2-2.5.4-2-any.pkg.tar.zst",
+      "sha256": "2a4c148052b6f8e47abe5e98b29fd8942e2e3c17722ff00f172b1630897a10b9",
+      "signature_url": "https://mirror.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-openjpeg2-2.5.4-2-any.pkg.tar.zst.sig",
+      "signature_sha256": "799c917eccb657a46507a230057709509483e7db0ac41f431234749b57b1610e"
+    },
+    {
+      "name": "icu",
+      "version": "79.1-1",
+      "url": "https://mirror.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-icu-79.1-1-any.pkg.tar.zst",
+      "sha256": "cad5bd462c47590c20431d6d4925ea1b4708be4f9fa491bafd91dbf927ca12f4",
+      "signature_url": "https://mirror.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-icu-79.1-1-any.pkg.tar.zst.sig",
+      "signature_sha256": "96159211432dd6fe50ff62dba006e1d3e9af9a3bd5147b6f9eeda4599cf7c7fc"
+    },
+    {
+      "name": "libsecret",
+      "version": "0.21.8.2-1",
+      "url": "https://mirror.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libsecret-0.21.8.2-1-any.pkg.tar.zst",
+      "sha256": "9d0315b4800c8e7422892d9f7d915f5ad98eff994566fdb21dd0d48df190dcf9",
+      "signature_url": "https://mirror.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libsecret-0.21.8.2-1-any.pkg.tar.zst.sig",
+      "signature_sha256": "59912c15b62ba4684be76b15ffab6c36ed68d8a3e5238da1db27563d1d3d9ffb"
+    },
+    {
+      "name": "highway",
+      "version": "1.4.0-3",
+      "url": "https://mirror.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-highway-1.4.0-3-any.pkg.tar.zst",
+      "sha256": "4d2ed7c528c2323e1bf05921963181412b7a33eee1cde798fdd7e613f59b2ab3",
+      "signature_url": "https://mirror.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-highway-1.4.0-3-any.pkg.tar.zst.sig",
+      "signature_sha256": "4da3758e2901647d8f95a4a704c06ef6df3d85c067b9d4da8bda2553c2b9dcd5"
+    },
+    {
+      "name": "libgcrypt",
+      "version": "1.12.5-1",
+      "url": "https://mirror.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libgcrypt-1.12.5-1-any.pkg.tar.zst",
+      "sha256": "43833cd3f842660d4889404953aab0795c8ae364be8d648ac31e11c06238decc",
+      "signature_url": "https://mirror.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libgcrypt-1.12.5-1-any.pkg.tar.zst.sig",
+      "signature_sha256": "acc5e2ffb5075ad5d1df1744ecefa2439cf1780b8cd438b6139317fbaf74a4ec"
+    },
+    {
+      "name": "libgpg-error",
+      "version": "1.62-1",
+      "url": "https://mirror.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libgpg-error-1.62-1-any.pkg.tar.zst",
+      "sha256": "7709e98149f27e76fb073b7e10ca786ad51e4d4ab393ba19b23c18cda1a86d06",
+      "signature_url": "https://mirror.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libgpg-error-1.62-1-any.pkg.tar.zst.sig",
+      "signature_sha256": "aa747b5a54a94d309e65f53494b53329f8a2af71ed0cd4b7d474639401152da6"
+    },
+    {
+      "name": "opencv",
+      "version": "5.1.0-2",
+      "url": "https://mirror.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-opencv-5.1.0-2-any.pkg.tar.zst",
+      "sha256": "fef626eafe5f8bc7c13b6a138ff92ffbc02f9bf16f12c94f5dcd8ea587b46a98",
+      "signature_url": "https://mirror.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-opencv-5.1.0-2-any.pkg.tar.zst.sig",
+      "signature_sha256": "586b0a4fc922d164a3f9e54e59546109d90c67bfa2e2d31a6d5877e9b7f04a1c"
+    },
+    {
+      "name": "exiv2-source",
+      "version": "0.27.7",
+      "url": "https://github.com/Exiv2/exiv2/releases/download/v0.27.7/exiv2-0.27.7-Source.tar.gz",
+      "sha256": "70629dc27e3d4dd5c3fa91afbea93166d338b1de284e6a4c44bbf9dcfe7bbc6d",
+      "build_options": {
+        "BUILD_SHARED_LIBS": "ON",
+        "EXIV2_BUILD_SAMPLES": "OFF",
+        "EXIV2_BUILD_EXIV2_COMMAND": "OFF",
+        "EXIV2_BUILD_UNIT_TESTS": "OFF",
+        "EXIV2_BUILD_FUZZ_TESTS": "OFF",
+        "EXIV2_BUILD_DOC": "OFF",
+        "EXIV2_ENABLE_BMFF": "ON",
+        "EXIV2_ENABLE_XMP": "ON",
+        "EXIV2_ENABLE_WIN_UNICODE": "ON",
+        "EXIV2_ENABLE_NLS": "ON",
+        "EXIV2_ENABLE_VIDEO": "OFF"
+      },
+      "install_paths": [
+        "include/exiv2",
+        "lib/libexiv2.dll.a",
+        "lib/pkgconfig/exiv2.pc"
+      ]
+    },
+    {
+      "name": "onnxruntime-directml",
+      "version": "1.24.4",
+      "url": "https://api.nuget.org/v3-flatcontainer/microsoft.ml.onnxruntime.directml/1.24.4/microsoft.ml.onnxruntime.directml.1.24.4.nupkg",
+      "sha256": "57e9f11b73437bef7a309496135d4c1f96b1a8e9ddba60013fa27bfc1d788681",
+      "sha512": "6633b2bf8f79be17d55e84c9a76bad4729fc8abd53148bc28f407d24ff106460574b4a05c7e958ed9099a927675528505fa12dc588b64f754eb585dc9814d5e0",
+      "zip_prefixes": [
+        "build/native/include/",
+        "runtimes/win-x64/native/"
+      ],
+      "include": [
+        "onnxruntime.dll",
+        "onnxruntime_providers_shared.dll",
+        "onnxruntime.lib"
+      ]
+    }
+  ],
+  "components": [
+    {
+      "name": "exiv2",
+      "version": "0.27.7"
+    },
+    {
+      "name": "openexr",
+      "version": "3.5.5-1"
+    },
+    {
+      "name": "imath",
+      "version": "3.2.3-4"
+    },
+    {
+      "name": "libavif",
+      "version": "1.4.2-2"
+    },
+    {
+      "name": "libheif",
+      "version": "1.23.7-3"
+    },
+    {
+      "name": "lua",
+      "version": "5.4.9-1"
+    },
+    {
+      "name": "libgphoto2",
+      "version": "2.5.34-2"
+    },
+    {
+      "name": "osm-gps-map",
+      "version": "1.2.2-1"
+    },
+    {
+      "name": "graphicsmagick",
+      "version": "1.3.50-1"
+    },
+    {
+      "name": "onnxruntime",
+      "version": "1.24.4"
+    },
+    {
+      "name": "libexif",
+      "version": "0.6.26-1"
+    },
+    {
+      "name": "libsoup3",
+      "version": "3.8.2-1"
+    },
+    {
+      "name": "jxl",
+      "version": "0.13.0-1"
+    },
+    {
+      "name": "openjpeg",
+      "version": "2.5.4-2"
+    },
+    {
+      "name": "icu",
+      "version": "79.1-1"
+    },
+    {
+      "name": "libsecret",
+      "version": "0.21.8.2-1"
+    },
+    {
+      "name": "highway",
+      "version": "1.4.0-3"
+    },
+    {
+      "name": "libgcrypt",
+      "version": "1.12.5-1"
+    },
+    {
+      "name": "libgpg-error",
+      "version": "1.62-1"
+    },
+    {
+      "name": "opencv",
+      "version": "5.1.0-2"
+    }
+  ],
+  "toolchain": {
+    "mingw-w64-ucrt-x86_64-adwaita-icon-theme": "51.0-1",
+    "mingw-w64-ucrt-x86_64-adwaita-icon-theme-legacy": "46.2-1",
+    "mingw-w64-ucrt-x86_64-atk": "2.62.2-1",
+    "mingw-w64-ucrt-x86_64-binutils": "2.47-5",
+    "mingw-w64-ucrt-x86_64-brotli": "1.2.1-2",
+    "mingw-w64-ucrt-x86_64-bzip2": "1.0.8-4",
+    "mingw-w64-ucrt-x86_64-c-ares": "1.34.9-1",
+    "mingw-w64-ucrt-x86_64-ca-certificates": "20261123-2",
+    "mingw-w64-ucrt-x86_64-cairo": "1.18.6-2",
+    "mingw-w64-ucrt-x86_64-cc-libs": "16.2.0-7",
+    "mingw-w64-ucrt-x86_64-cmake": "4.5.2-1",
+    "mingw-w64-ucrt-x86_64-cppdap": "1.65.r11.g6464cd7-1",
+    "mingw-w64-ucrt-x86_64-crt": "14.0.0.r777.g38da246f8-2",
+    "mingw-w64-ucrt-x86_64-curl": "8.24.0-1",
+    "mingw-w64-ucrt-x86_64-drmingw": "0.9.11-2",
+    "mingw-w64-ucrt-x86_64-egl-headers": "1.5.r284.3ae2b7c-1",
+    "mingw-w64-ucrt-x86_64-exiv2": "0.28.9-2",
+    "mingw-w64-ucrt-x86_64-expat": "2.11.0-1",
+    "mingw-w64-ucrt-x86_64-fontconfig": "2.18.4-1",
+    "mingw-w64-ucrt-x86_64-freetype": "2.15.0-1",
+    "mingw-w64-ucrt-x86_64-fribidi": "1.0.18-1",
+    "mingw-w64-ucrt-x86_64-gcc": "16.2.0-7",
+    "mingw-w64-ucrt-x86_64-gdk-pixbuf2": "2.44.8-1",
+    "mingw-w64-ucrt-x86_64-gettext-libtextstyle": "1.0-1",
+    "mingw-w64-ucrt-x86_64-gettext-runtime": "1.0-1",
+    "mingw-w64-ucrt-x86_64-gettext-tools": "1.0-1",
+    "mingw-w64-ucrt-x86_64-giflib": "6.1.3-2",
+    "mingw-w64-ucrt-x86_64-gles-headers": "3.2.r1065.7fc154c-1",
+    "mingw-w64-ucrt-x86_64-glib2": "2.90.3-1",
+    "mingw-w64-ucrt-x86_64-gmp": "6.3.0-3",
+    "mingw-w64-ucrt-x86_64-gnutls": "3.8.14-2",
+    "mingw-w64-ucrt-x86_64-graphite2": "1.3.15-1",
+    "mingw-w64-ucrt-x86_64-gtk-update-icon-cache": "3.24.52-1",
+    "mingw-w64-ucrt-x86_64-gtk3": "3.24.52-1",
+    "mingw-w64-ucrt-x86_64-harfbuzz": "15.2.0-2",
+    "mingw-w64-ucrt-x86_64-headers": "14.0.0.r777.g38da246f8-2",
+    "mingw-w64-ucrt-x86_64-hicolor-icon-theme": "0.18-1",
+    "mingw-w64-ucrt-x86_64-imath": "3.2.3-4",
+    "mingw-w64-ucrt-x86_64-isl": "0.28-1",
+    "mingw-w64-ucrt-x86_64-iso-codes": "4.20.1-1",
+    "mingw-w64-ucrt-x86_64-jbigkit": "2.2-1",
+    "mingw-w64-ucrt-x86_64-json-glib": "1.10.8-2",
+    "mingw-w64-ucrt-x86_64-jsoncpp": "1.9.8-1",
+    "mingw-w64-ucrt-x86_64-lcms2": "2.20-1",
+    "mingw-w64-ucrt-x86_64-leancrypto": "1.9.1-1",
+    "mingw-w64-ucrt-x86_64-lensfun": "0.3.4-8",
+    "mingw-w64-ucrt-x86_64-lerc": "4.3.1-1",
+    "mingw-w64-ucrt-x86_64-libarchive": "3.8.11-3",
+    "mingw-w64-ucrt-x86_64-libb2": "0.98.1-3",
+    "mingw-w64-ucrt-x86_64-libdatrie": "0.2.14-1",
+    "mingw-w64-ucrt-x86_64-libdeflate": "1.27-1",
+    "mingw-w64-ucrt-x86_64-libepoxy": "1.5.10-7",
+    "mingw-w64-ucrt-x86_64-libffi": "3.8.3-1",
+    "mingw-w64-ucrt-x86_64-libgcc": "16.2.0-7",
+    "mingw-w64-ucrt-x86_64-libgomp": "16.2.0-7",
+    "mingw-w64-ucrt-x86_64-libiconv": "1.19.1-1",
+    "mingw-w64-ucrt-x86_64-libidn2": "2.3.8-5",
+    "mingw-w64-ucrt-x86_64-libinih": "63-1",
+    "mingw-w64-ucrt-x86_64-libjpeg-turbo": "3.2.2-1",
+    "mingw-w64-ucrt-x86_64-libpng": "1.6.59-2",
+    "mingw-w64-ucrt-x86_64-libpsl": "0.23.3-1",
+    "mingw-w64-ucrt-x86_64-libraw": "0.22.3-1",
+    "mingw-w64-ucrt-x86_64-librsvg": "2.63.5-1",
+    "mingw-w64-ucrt-x86_64-libssh2": "1.11.1-4",
+    "mingw-w64-ucrt-x86_64-libstdc++": "16.2.0-7",
+    "mingw-w64-ucrt-x86_64-libsystre": "1.0.2-3",
+    "mingw-w64-ucrt-x86_64-libtasn1": "4.21.0-2",
+    "mingw-w64-ucrt-x86_64-libthai": "0.1.30-1",
+    "mingw-w64-ucrt-x86_64-libtiff": "4.7.2-2",
+    "mingw-w64-ucrt-x86_64-libtre": "0.9.0-2",
+    "mingw-w64-ucrt-x86_64-libunistring": "1.5-1",
+    "mingw-w64-ucrt-x86_64-libuv": "1.53.0-1",
+    "mingw-w64-ucrt-x86_64-libwebp": "1.6.0-1",
+    "mingw-w64-ucrt-x86_64-libwinpthread": "14.0.0.r777.g38da246f8-2",
+    "mingw-w64-ucrt-x86_64-libxml2": "2.15.4-3",
+    "mingw-w64-ucrt-x86_64-libxslt": "1.1.45-2",
+    "mingw-w64-ucrt-x86_64-lz4": "1.11.1-3",
+    "mingw-w64-ucrt-x86_64-lzo2": "2.10-3",
+    "mingw-w64-ucrt-x86_64-mpc": "1.4.1-1",
+    "mingw-w64-ucrt-x86_64-mpdecimal": "4.0.1-3",
+    "mingw-w64-ucrt-x86_64-mpfr": "4.2.2-4",
+    "mingw-w64-ucrt-x86_64-ncurses": "6.6-5",
+    "mingw-w64-ucrt-x86_64-nettle": "4.0-1",
+    "mingw-w64-ucrt-x86_64-nghttp2": "1.71.0-1",
+    "mingw-w64-ucrt-x86_64-nghttp3": "1.19.0-1",
+    "mingw-w64-ucrt-x86_64-ngtcp2": "1.26.0-3",
+    "mingw-w64-ucrt-x86_64-ninja": "1.13.2-1",
+    "mingw-w64-ucrt-x86_64-openexr": "3.5.5-1",
+    "mingw-w64-ucrt-x86_64-openjph": "0.33.0-1",
+    "mingw-w64-ucrt-x86_64-openssl": "4.1.1-3",
+    "mingw-w64-ucrt-x86_64-p11-kit": "0.26.6-1",
+    "mingw-w64-ucrt-x86_64-pango": "1.59.0-1",
+    "mingw-w64-ucrt-x86_64-pcre2": "10.50-2",
+    "mingw-w64-ucrt-x86_64-pixman": "0.46.4-3",
+    "mingw-w64-ucrt-x86_64-pkgconf": "1~3.0.11-2",
+    "mingw-w64-ucrt-x86_64-potrace": "1.16-3",
+    "mingw-w64-ucrt-x86_64-pugixml": "1.16-1",
+    "mingw-w64-ucrt-x86_64-python": "3.14.11-1",
+    "mingw-w64-ucrt-x86_64-python-attrs": "26.1.0-2",
+    "mingw-w64-ucrt-x86_64-python-jsonschema": "4.26.0-2",
+    "mingw-w64-ucrt-x86_64-python-jsonschema-specifications": "2025.9.1-3",
+    "mingw-w64-ucrt-x86_64-python-packaging": "26.4-1",
+    "mingw-w64-ucrt-x86_64-python-referencing": "0.37.0-3",
+    "mingw-w64-ucrt-x86_64-python-rpds-py": "2026.9.1-1",
+    "mingw-w64-ucrt-x86_64-python-typing_extensions": "4.16.0-1",
+    "mingw-w64-ucrt-x86_64-rhash": "1.4.7-1",
+    "mingw-w64-ucrt-x86_64-shared-mime-info": "2.5.1-2",
+    "mingw-w64-ucrt-x86_64-sqlite": "3.55.0-1",
+    "mingw-w64-ucrt-x86_64-tcl": "8.6.18-1",
+    "mingw-w64-ucrt-x86_64-tk": "8.6.18-1",
+    "mingw-w64-ucrt-x86_64-tzdata": "2026f-1",
+    "mingw-w64-ucrt-x86_64-windows-default-manifest": "20260815-1",
+    "mingw-w64-ucrt-x86_64-wineditline": "2.208-1",
+    "mingw-w64-ucrt-x86_64-winpthreads": "14.0.0.r777.g38da246f8-2",
+    "mingw-w64-ucrt-x86_64-xz": "5.8.5-1",
+    "mingw-w64-ucrt-x86_64-zlib": "1.4-3",
+    "mingw-w64-ucrt-x86_64-zstd": "1.6.0-1"
+  }
+}

@@ -1,0 +1,340 @@
+Libraries and data in this package
+==================================
+
+This package holds the official darktable 5.8.0 for Windows. darktable's
+developers built it with the libraries below, and this project did not change
+them. The names are those of the MSYS2 packages that hold them.
+
+Licences and source code of each:
+
+    https://packages.msys2.org/packages/mingw-w64-ucrt-x86_64-<name>
+    https://repo.msys2.org/mingw/sources/
+
+The official package does not record which version of each library it holds.
+The list was made by comparing file names with MSYS2's packages, and the
+licences are as MSYS2 gives them.
+
+Not from MSYS2:
+
+- darktable, with its parts LibRaw, rawspeed, libxcf, whereami, the OpenCL
+  headers, lua-scripts and PhotoSwipe. Their source and licences are in the
+  source archive on the release page.
+- Exiv2 0.27.7, GPL-2.0-or-later: https://exiv2.org/
+- ONNX Runtime 1.24.4, MIT: https://github.com/microsoft/onnxruntime
+
+abseil-cpp             Apache-2.0
+                       https://abseil.io
+adwaita-icon-theme     LGPL-3.0-or-later OR CC-BY-SA-3.0
+                       https://gitlab.gnome.org/GNOME/adwaita-icon-theme
+aom                    BSD-2-Clause
+                       https://aomedia.org/
+atk                    LGPL-2.1-or-later
+                       https://gnome.pages.gitlab.gnome.org/at-spi2-core/atk/
+brotli                 MIT
+                       https://github.com/google/brotli
+bzip2                  bzip2-1.0.6
+                       https://sourceware.org/bzip2/
+ca-certificates        MPL, GPL
+                       https://www.mozilla.org/en-US/about/governance/policies/security-group/certs/
+cairo                  LGPL-2.1-or-later OR MPL-1.1
+                       https://cairographics.org/
+crypto++               BSL-1.0
+                       https://github.com/weidai11/cryptopp
+curl                   MIT
+                       https://curl.se/
+dav1d                  BSD-2-Clause
+                       https://code.videolan.org/videolan/dav1d
+drmingw                LGPL-2.1-or-later
+                       https://github.com/jrfonseca/drmingw
+expat                  MIT
+                       https://libexpat.github.io/
+ffmpeg                 GPL-3.0-or-later
+                       https://ffmpeg.org/
+fftw                   GPL-2.0-or-later
+                       https://www.fftw.org/
+fontconfig             HPND
+                       https://wiki.freedesktop.org/www/Software/fontconfig/
+freetype               GPL-2.0-or-later OR FTL
+                       https://www.freetype.org/
+fribidi                LGPL-2.1-or-later
+                       https://github.com/fribidi/fribidi
+gdk-pixbuf2            LGPL-2.1-or-later
+                       https://gitlab.gnome.org/GNOME/gdk-pixbuf
+gettext-runtime        GPL-3.0-or-later AND LGPL-2.1-or-later
+                       https://www.gnu.org/software/gettext/
+gettext-tools          GPL-3.0-or-later
+                       https://www.gnu.org/software/gettext/
+ggml                   MIT
+                       https://github.com/ggml-org/ggml
+glib-networking        LGPL-2.1-or-later
+                       https://gitlab.gnome.org/GNOME/glib-networking
+glib2                  LGPL-2.1-or-later
+                       https://gitlab.gnome.org/GNOME/glib
+gmic                   CECILL-2.1 AND CECILL-C
+                       https://gmic.eu
+gmp                    LGPL3, GPL
+                       https://gmplib.org/
+gnutls                 GPL-3.0-or-later, LGPL-2.1-or-later
+                       https://www.gnutls.org/
+graphicsmagick         MIT
+                       https://www.graphicsmagick.org/
+graphite2              LGPL-2.1-or-later
+                       https://github.com/silnrsi/graphite
+gsm                    TU-Berlin-2.0
+                       https://www.quut.com/gsm/
+gst-plugins-base       LGPL-2.1-or-later
+                       https://gstreamer.freedesktop.org/
+gstreamer              LGPL-2.1-or-later
+                       https://gstreamer.freedesktop.org/
+gtk-update-icon-cache  LGPL-2.1-or-later
+                       https://www.gtk.org/
+gtk3                   LGPL-2.1-or-later
+                       https://www.gtk.org/
+harfbuzz               MIT
+                       https://harfbuzz.github.io/
+hicolor-icon-theme     GPL-2.0-or-later
+                       https://wiki.freedesktop.org/www/Software/icon-theme/
+highway                Apache-2.0
+                       https://github.com/google/highway
+icu                    ICU
+                       https://icu.unicode.org/home/
+imath                  BSD-3-Clause
+                       https://www.openexr.com/
+iso-codes              LGPL-2.1-or-later
+                       https://salsa.debian.org/iso-codes-team/iso-codes
+jasper                 JasPer-2.0
+                       https://www.ece.uvic.ca/~mdadams/jasper
+jbigkit                GPL-2.0
+                       https://www.cl.cam.ac.uk/~mgk25/jbigkit/
+json-glib              LGPL-2.1-or-later
+                       https://gnome.pages.gitlab.gnome.org/json-glib/
+kvazaar                BSD-3-Clause
+                       https://ultravideo.fi/kvazaar.html
+lame                   LGPL
+                       https://lame.sourceforge.io/
+lcms2                  MIT AND GPL-3.0-or-later
+                       https://www.littlecms.com/color-engine/
+leancrypto             BSD-3-Clause OR GPL-2.0-only
+                       https://leancrypto.org/
+lensfun                LGPL-3.0-only AND GPL-3.0-only AND CC-BY-SA-3.0
+                       https://lensfun.github.io/
+lerc                   Apache-2.0
+                       https://github.com/Esri/lerc
+libarchive             BSD-2-Clause
+                       https://www.libarchive.org/
+libass                 ISC
+                       https://github.com/libass/libass
+libavif                BSD-2-Clause
+                       https://github.com/AOMediaCodec/libavif
+libb2                  CC0
+                       https://blake2.net/
+libbluray              LGPL-2.1-or-later
+                       https://www.videolan.org/developers/libbluray.html
+libcaca                LGPL
+                       https://github.com/cacalabs/libcaca
+libdatrie              LGPL
+                       https://linux.thai.net/projects/datrie
+libde265               LGPL-3.0-or-later, MIT
+                       https://github.com/strukturag/libde265
+libdeflate             MIT
+                       https://github.com/ebiggers/libdeflate
+libdovi                MIT
+                       https://github.com/quietvoid/dovi_tool/tree/main/dolby_vision
+libepoxy               MIT
+                       https://github.com/anholt/libepoxy
+libexif                LGPL-2.1
+                       https://libexif.github.io/
+libffi                 MIT
+                       https://sourceware.org/libffi
+libgcc                 GPL-3.0-or-later WITH GCC-exception-3.1 AND GFDL-1.3-or-later
+                       https://gcc.gnu.org
+libgcrypt              LGPL-2.1-or-later AND GPL-2.0-or-later
+                       https://gnupg.org
+libgd                  GD
+                       https://libgd.github.io/
+libgme                 LGPL
+                       https://github.com/libgme/game-music-emu
+libgomp                GPL-3.0-or-later WITH GCC-exception-3.1 AND GFDL-1.3-or-later
+                       https://gcc.gnu.org
+libgpg-error           LGPL-2.1-or-later
+                       https://gnupg.org
+libgphoto2             LGPL-2.1-or-later
+                       http://gphoto.org/proj/libgphoto2/
+libheif                LGPL-3.0 AND MIT
+                       https://github.com/strukturag/libheif
+libiconv               LGPL-2.1-or-later, documentation: GPL-3.0-or-later
+                       https://www.gnu.org/software/libiconv/
+libidn2                GPL-2.0-or-later, LGPL-3.0-or-later
+                       https://www.gnu.org/software/libidn/#libidn2
+libjpeg-turbo          BSD-like
+                       https://libjpeg-turbo.virtualgl.org/
+libjxl                 BSD-3-Clause
+                       https://jpeg.org/jpegxl/
+liblc3                 Apache-2.0
+                       https://github.com/google/liblc3
+libmodplug             PublicDomain
+                       https://modplug-xmms.sourceforge.io/
+libogg                 BSD-3-Clause
+                       https://xiph.org/
+libplacebo             LGPL2.1
+                       https://code.videolan.org/videolan/libplacebo
+libpng                 libpng-2.0
+                       http://www.libpng.org/pub/png/libpng.html
+libpsl                 MIT
+                       https://rockdaboot.github.io/libpsl/
+librsvg                LGPL-2.1-or-later
+                       https://wiki.gnome.org/Projects/LibRsvg
+libsecret              LGPL-2.1-or-later
+                       https://wiki.gnome.org/Projects/Libsecret
+libsoup3               LGPL-2.0-or-later
+                       https://wiki.gnome.org/Projects/libsoup/
+libsoxr                LGPL-2.1-or-later
+                       https://sourceforge.net/p/soxr/wiki/Home/
+libssh                 LGPL-2.1-or-later
+                       https://www.libssh.org/
+libssh2                BSD-3-Clause
+                       https://libssh2.org/
+libstdc++              GPL-3.0-or-later WITH GCC-exception-3.1 AND GFDL-1.3-or-later
+                       https://gcc.gnu.org
+libsystre              BSD-2-Clause
+                       https://github.com/msys2/MINGW-packages/tree/master/mingw-w64-libsystre
+libtasn1               GPL3, LGPL
+                       https://www.gnu.org/software/libtasn1/
+libthai                LGPL-2.1-or-later
+                       https://linux.thai.net/projects/libthai
+libtheora              BSD-3-Clause
+                       https://www.theora.org
+libtiff                MIT
+                       https://libtiff.gitlab.io/libtiff/
+libtool                LGPL-2.0-or-later WITH Libtool-exception
+                       https://www.gnu.org/software/libtool
+libtre                 BSD
+                       https://github.com/laurikari/tre
+libunibreak            Zlib
+                       https://github.com/adah1972/libunibreak/
+libunistring           LGPL-3.0-or-later OR GPL-3.0-or-later
+                       https://www.gnu.org/software/libunistring
+libusb                 LGPL-2.1
+                       https://libusb.info/
+libva                  MIT
+                       https://intel.github.io/libva/
+libvorbis              BSD-3-Clause
+                       https://xiph.org/
+libvpl                 MIT
+                       https://intel.github.io/libvpl
+libvpx                 BSD-3-Clause
+                       https://www.webmproject.org/
+libwebp                BSD-3-Clause
+                       https://developers.google.com/speed/webp/
+libwinpthread          MIT AND BSD-3-Clause
+                       https://www.mingw-w64.org/
+libwmf                 LGPL-2.0-or-later AND GPL-2.0-or-later
+                       https://wvWare.sourceforge.io/
+libxml2                MIT
+                       https://gitlab.gnome.org/GNOME/libxml2/-/wikis/home
+libyuv                 BSD-3-Clause
+                       https://chromium.googlesource.com/libyuv/libyuv
+lua                    MIT
+                       https://www.lua.org/
+lz4                    BSD-2-Clause AND GPL-2.0-or-later
+                       https://lz4.github.io/lz4/
+lzo2                   GPL-2.0-or-later
+                       https://www.oberhumer.com/opensource/lzo
+mpg123                 LGPL-2.1-or-later
+                       https://www.mpg123.com/
+nettle                 GPL-2.0-or-later, LGPL-3.0-or-later
+                       https://www.lysator.liu.se/~nisse/nettle
+nghttp2                MIT
+                       https://nghttp2.org/
+nghttp3                MIT
+                       https://nghttp2.org/nghttp3/
+ngtcp2                 MIT
+                       https://nghttp2.org/ngtcp2/
+openal                 GPL-2.0-or-later
+                       https://github.com/kcat/openal-soft
+opencore-amr           Apache
+                       https://opencore-amr.sourceforge.io/
+opencv                 Apache-2.0
+                       https://opencv.org/
+openexr                BSD-3-Clause
+                       https://www.openexr.com/
+openh264               BSD-2-Clause
+                       https://www.openh264.org/
+openjpeg2              BSD-2-Clause
+                       https://www.openjpeg.org/
+openjph                BSD-2-Clause
+                       https://openjph.org/
+openssl                Apache-2.0
+                       https://openssl-library.org
+opus                   BSD-3-Clause
+                       https://www.opus-codec.org/
+orc                    BSD-3-Clause
+                       https://gstreamer.freedesktop.org/projects/orc.html
+osm-gps-map            GPL-2.0-only
+                       https://nzjrs.github.io/osm-gps-map/
+p11-kit                BSD-3-Clause
+                       https://p11-glue.freedesktop.org/p11-kit.html
+pango                  LGPL-2.1
+                       https://www.pango.org/
+pcre2                  BSD-3-Clause
+                       https://pcre.org/
+pixman                 MIT
+                       https://gitlab.freedesktop.org/pixman/pixman
+portmidi               MIT
+                       https://github.com/PortMidi/portmidi
+potrace                GPL-2.0-or-later
+                       https://potrace.sourceforge.io/
+protobuf               BSD-3-Clause
+                       https://developers.google.com/protocol-buffers/
+pugixml                MIT
+                       https://pugixml.org/
+rav1e                  BSD-2-Clause
+                       https://github.com/xiph/rav1e/
+rtmpdump               GPL-2.0-or-later, LGPL-2.1-or-later
+                       https://rtmpdump.mplayerhq.hu/
+SDL2                   Zlib
+                       https://libsdl.org/
+sdl3                   Zlib
+                       https://libsdl.org/
+shaderc                Apache-2.0
+                       https://github.com/google/shaderc
+shared-mime-info       GPL-2.0-or-later
+                       https://freedesktop.org/Software/shared-mime-info
+speex                  BSD
+                       https://speex.org/
+spirv-cross            Apache-2.0
+                       https://github.com/KhronosGroup/SPIRV-Cross/
+sqlite                 PublicDomain
+                       https://www.sqlite.org/
+srt                    MPL-2.0
+                       https://www.srtalliance.org/
+svt-av1                BSD-3-Clause-Clear
+                       https://github.com/AOMediaCodec/SVT-AV1
+tbb                    Apache-2.0
+                       https://software.intel.com/en-us/oneapi/onetbb
+vid.stab               GPL-2.0-or-later
+                       http://public.hronopik.de/vid.stab
+webp-pixbuf-loader     LGPL-2.0-or-later
+                       https://github.com/aruiz/webp-pixbuf-loader
+whisper.cpp            MIT
+                       https://github.com/ggml-org/whisper.cpp
+wineditline            BSD-3-Clause
+                       https://mingweditline.sourceforge.io/
+x264                   GPL-2.0-or-later
+                       https://www.videolan.org/developers/x264.html
+x265                   GPL
+                       https://www.x265.org
+xpm-nox                Groupe Bull
+                       ftp://koala.inria.fr/pub/xpm
+xvidcore               GPL
+                       https://www.xvid.com/
+xz                     0BSD AND LGPL-2.1-or-later AND GPL-2.0-or-later
+                       https://tukaani.org/xz
+zimg                   WTFPL
+                       https://github.com/sekrit-twc/zimg
+zlib                   Zlib
+                       https://www.zlib.net/
+zstd                   BSD-3-Clause OR GPL-2.0-or-later
+                       https://facebook.github.io/zstd/
+zvbi                   GPL-2.0-or-later AND BSD-2-Clause AND LGPL-2.1-or-later AND MIT
+                       http://zapping.sourceforge.net/cgi-bin/view/ZVBI/WebHome

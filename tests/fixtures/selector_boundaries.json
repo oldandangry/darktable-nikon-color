@@ -1,0 +1,429 @@
+{
+ "schema": "nikon-selector-boundaries/1",
+ "about": "Blend levels at the edges of the Z7 and Z5 groups' gate tables and for eligible and ineligible WhiteBalance codes.",
+ "boundaries": [
+  {
+   "label": "gate -1219: trunc(gate/4) = -304 at threshold -304",
+   "group": "Z7",
+   "body_q14": [16106, 16, 262, -13, 16469, -72, -35, 291, 16128],
+   "q9_rb": [960, 600],
+   "auxiliary": 17,
+   "gate": -1219,
+   "blend": 6
+  },
+  {
+   "label": "gate -1215: trunc(gate/4) = -303 at threshold -304",
+   "group": "Z7",
+   "body_q14": [16106, 16, 262, -13, 16469, -72, -35, 291, 16128],
+   "q9_rb": [960, 600],
+   "auxiliary": 17,
+   "gate": -1215,
+   "blend": 6
+  },
+  {
+   "label": "gate -131: trunc(gate/4) = -32 at threshold -32",
+   "group": "Z7",
+   "body_q14": [16106, 16, 262, -13, 16469, -72, -35, 291, 16128],
+   "q9_rb": [960, 600],
+   "auxiliary": 17,
+   "gate": -131,
+   "blend": 6
+  },
+  {
+   "label": "gate -127: trunc(gate/4) = -31 at threshold -32",
+   "group": "Z7",
+   "body_q14": [16106, 16, 262, -13, 16469, -72, -35, 291, 16128],
+   "q9_rb": [960, 600],
+   "auxiliary": 17,
+   "gate": -127,
+   "blend": 5
+  },
+  {
+   "label": "gate 259: trunc(gate/4) = 64 at threshold 64",
+   "group": "Z7",
+   "body_q14": [16106, 16, 262, -13, 16469, -72, -35, 291, 16128],
+   "q9_rb": [960, 600],
+   "auxiliary": 17,
+   "gate": 259,
+   "blend": 5
+  },
+  {
+   "label": "gate 263: trunc(gate/4) = 65 at threshold 64",
+   "group": "Z7",
+   "body_q14": [16106, 16, 262, -13, 16469, -72, -35, 291, 16128],
+   "q9_rb": [960, 600],
+   "auxiliary": 17,
+   "gate": 263,
+   "blend": 4
+  },
+  {
+   "label": "gate 643: trunc(gate/4) = 160 at threshold 160",
+   "group": "Z7",
+   "body_q14": [16106, 16, 262, -13, 16469, -72, -35, 291, 16128],
+   "q9_rb": [960, 600],
+   "auxiliary": 17,
+   "gate": 643,
+   "blend": 4
+  },
+  {
+   "label": "gate 647: trunc(gate/4) = 161 at threshold 160",
+   "group": "Z7",
+   "body_q14": [16106, 16, 262, -13, 16469, -72, -35, 291, 16128],
+   "q9_rb": [960, 600],
+   "auxiliary": 17,
+   "gate": 647,
+   "blend": 3
+  },
+  {
+   "label": "gate 835: trunc(gate/4) = 208 at threshold 208",
+   "group": "Z7",
+   "body_q14": [16106, 16, 262, -13, 16469, -72, -35, 291, 16128],
+   "q9_rb": [960, 600],
+   "auxiliary": 17,
+   "gate": 835,
+   "blend": 3
+  },
+  {
+   "label": "gate 839: trunc(gate/4) = 209 at threshold 208",
+   "group": "Z7",
+   "body_q14": [16106, 16, 262, -13, 16469, -72, -35, 291, 16128],
+   "q9_rb": [960, 600],
+   "auxiliary": 17,
+   "gate": 839,
+   "blend": 2
+  },
+  {
+   "label": "gate 1091: trunc(gate/4) = 272 at threshold 272",
+   "group": "Z7",
+   "body_q14": [16106, 16, 262, -13, 16469, -72, -35, 291, 16128],
+   "q9_rb": [960, 600],
+   "auxiliary": 17,
+   "gate": 1091,
+   "blend": 2
+  },
+  {
+   "label": "gate 1095: trunc(gate/4) = 273 at threshold 272",
+   "group": "Z7",
+   "body_q14": [16106, 16, 262, -13, 16469, -72, -35, 291, 16128],
+   "q9_rb": [960, 600],
+   "auxiliary": 17,
+   "gate": 1095,
+   "blend": 1
+  },
+  {
+   "label": "gate 1347: trunc(gate/4) = 336 at threshold 336",
+   "group": "Z7",
+   "body_q14": [16106, 16, 262, -13, 16469, -72, -35, 291, 16128],
+   "q9_rb": [960, 600],
+   "auxiliary": 17,
+   "gate": 1347,
+   "blend": 1
+  },
+  {
+   "label": "gate 1351: trunc(gate/4) = 337 at threshold 336",
+   "group": "Z7",
+   "body_q14": [16106, 16, 262, -13, 16469, -72, -35, 291, 16128],
+   "q9_rb": [960, 600],
+   "auxiliary": 17,
+   "gate": 1351,
+   "blend": 0
+  },
+  {
+   "label": "gate 3843: trunc(gate/4) = 960 at threshold 960",
+   "group": "Z7",
+   "body_q14": [16106, 16, 262, -13, 16469, -72, -35, 291, 16128],
+   "q9_rb": [960, 600],
+   "auxiliary": 17,
+   "gate": 3843,
+   "blend": 0
+  },
+  {
+   "label": "gate 3847: trunc(gate/4) = 961 at threshold 960",
+   "group": "Z7",
+   "body_q14": [16106, 16, 262, -13, 16469, -72, -35, 291, 16128],
+   "q9_rb": [960, 600],
+   "auxiliary": 17,
+   "gate": 3847,
+   "blend": 0
+  },
+  {
+   "label": "gate below the first threshold",
+   "group": "Z7",
+   "body_q14": [16106, 16, 262, -13, 16469, -72, -35, 291, 16128],
+   "q9_rb": [960, 600],
+   "auxiliary": 17,
+   "gate": -32768,
+   "blend": 6
+  },
+  {
+   "label": "gate above the last threshold",
+   "group": "Z7",
+   "body_q14": [16106, 16, 262, -13, 16469, -72, -35, 291, 16128],
+   "q9_rb": [960, 600],
+   "auxiliary": 17,
+   "gate": 32767,
+   "blend": 0
+  },
+  {
+   "label": "code 0 is eligible",
+   "group": "Z7",
+   "body_q14": [16106, 16, 262, -13, 16469, -72, -35, 291, 16128],
+   "q9_rb": [960, 600],
+   "auxiliary": 0,
+   "gate": -611,
+   "blend": 6
+  },
+  {
+   "label": "code 18 is eligible",
+   "group": "Z7",
+   "body_q14": [16106, 16, 262, -13, 16469, -72, -35, 291, 16128],
+   "q9_rb": [960, 600],
+   "auxiliary": 18,
+   "gate": -611,
+   "blend": 6
+  },
+  {
+   "label": "code 19 is eligible",
+   "group": "Z7",
+   "body_q14": [16106, 16, 262, -13, 16469, -72, -35, 291, 16128],
+   "q9_rb": [960, 600],
+   "auxiliary": 19,
+   "gate": -611,
+   "blend": 6
+  },
+  {
+   "label": "code 20 is eligible",
+   "group": "Z7",
+   "body_q14": [16106, 16, 262, -13, 16469, -72, -35, 291, 16128],
+   "q9_rb": [960, 600],
+   "auxiliary": 20,
+   "gate": -611,
+   "blend": 6
+  },
+  {
+   "label": "code 3 is not eligible",
+   "group": "Z7",
+   "body_q14": [16106, 16, 262, -13, 16469, -72, -35, 291, 16128],
+   "q9_rb": [960, 600],
+   "auxiliary": 3,
+   "gate": -611,
+   "blend": 0
+  },
+  {
+   "label": "code 16 is not eligible",
+   "group": "Z7",
+   "body_q14": [16106, 16, 262, -13, 16469, -72, -35, 291, 16128],
+   "q9_rb": [960, 600],
+   "auxiliary": 16,
+   "gate": -611,
+   "blend": 0
+  },
+  {
+   "label": "code 22 is not eligible",
+   "group": "Z7",
+   "body_q14": [16106, 16, 262, -13, 16469, -72, -35, 291, 16128],
+   "q9_rb": [960, 600],
+   "auxiliary": 22,
+   "gate": -611,
+   "blend": 0
+  },
+  {
+   "label": "code 23 is not eligible",
+   "group": "Z7",
+   "body_q14": [16106, 16, 262, -13, 16469, -72, -35, 291, 16128],
+   "q9_rb": [960, 600],
+   "auxiliary": 23,
+   "gate": -611,
+   "blend": 0
+  },
+  {
+   "label": "code 55 is not eligible",
+   "group": "Z7",
+   "body_q14": [16106, 16, 262, -13, 16469, -72, -35, 291, 16128],
+   "q9_rb": [960, 600],
+   "auxiliary": 55,
+   "gate": -611,
+   "blend": 0
+  },
+  {
+   "label": "code 21 selects level 0 where the map gives 4",
+   "group": "Z7",
+   "body_q14": [16301, 66, 17, 42, 16385, -43, -12, 203, 16193],
+   "q9_rb": [601, 1125],
+   "auxiliary": 21,
+   "gate": -611,
+   "blend": 0
+  },
+  {
+   "label": "code 21 with a gate that would give 6",
+   "group": "Z7",
+   "body_q14": [16301, 66, 17, 42, 16385, -43, -12, 203, 16193],
+   "q9_rb": [601, 1125],
+   "auxiliary": 21,
+   "gate": -32768,
+   "blend": 0
+  },
+  {
+   "label": "Z5 gate -131: trunc(gate/4) = -32 at threshold -32",
+   "group": "Z5",
+   "body_q14": [16274, 32, 78, 11, 16544, -171, 15, 312, 16057],
+   "q9_rb": [1097, 596],
+   "auxiliary": 17,
+   "gate": -131,
+   "blend": 10
+  },
+  {
+   "label": "Z5 gate -127: trunc(gate/4) = -31 at threshold -32",
+   "group": "Z5",
+   "body_q14": [16274, 32, 78, 11, 16544, -171, 15, 312, 16057],
+   "q9_rb": [1097, 596],
+   "auxiliary": 17,
+   "gate": -127,
+   "blend": 9
+  },
+  {
+   "label": "Z5 gate 67: trunc(gate/4) = 16 at threshold 16",
+   "group": "Z5",
+   "body_q14": [16274, 32, 78, 11, 16544, -171, 15, 312, 16057],
+   "q9_rb": [1097, 596],
+   "auxiliary": 17,
+   "gate": 67,
+   "blend": 9
+  },
+  {
+   "label": "Z5 gate 71: trunc(gate/4) = 17 at threshold 16",
+   "group": "Z5",
+   "body_q14": [16274, 32, 78, 11, 16544, -171, 15, 312, 16057],
+   "q9_rb": [1097, 596],
+   "auxiliary": 17,
+   "gate": 71,
+   "blend": 8
+  },
+  {
+   "label": "Z5 gate 259: trunc(gate/4) = 64 at threshold 64",
+   "group": "Z5",
+   "body_q14": [16274, 32, 78, 11, 16544, -171, 15, 312, 16057],
+   "q9_rb": [1097, 596],
+   "auxiliary": 17,
+   "gate": 259,
+   "blend": 8
+  },
+  {
+   "label": "Z5 gate 263: trunc(gate/4) = 65 at threshold 64",
+   "group": "Z5",
+   "body_q14": [16274, 32, 78, 11, 16544, -171, 15, 312, 16057],
+   "q9_rb": [1097, 596],
+   "auxiliary": 17,
+   "gate": 263,
+   "blend": 7
+  },
+  {
+   "label": "Z5 gate 451: trunc(gate/4) = 112 at threshold 112",
+   "group": "Z5",
+   "body_q14": [16274, 32, 78, 11, 16544, -171, 15, 312, 16057],
+   "q9_rb": [1097, 596],
+   "auxiliary": 17,
+   "gate": 451,
+   "blend": 7
+  },
+  {
+   "label": "Z5 gate 455: trunc(gate/4) = 113 at threshold 112",
+   "group": "Z5",
+   "body_q14": [16274, 32, 78, 11, 16544, -171, 15, 312, 16057],
+   "q9_rb": [1097, 596],
+   "auxiliary": 17,
+   "gate": 455,
+   "blend": 6
+  },
+  {
+   "label": "Z5 gate 643: trunc(gate/4) = 160 at threshold 160",
+   "group": "Z5",
+   "body_q14": [16274, 32, 78, 11, 16544, -171, 15, 312, 16057],
+   "q9_rb": [1097, 596],
+   "auxiliary": 17,
+   "gate": 643,
+   "blend": 6
+  },
+  {
+   "label": "Z5 gate 647: trunc(gate/4) = 161 at threshold 160",
+   "group": "Z5",
+   "body_q14": [16274, 32, 78, 11, 16544, -171, 15, 312, 16057],
+   "q9_rb": [1097, 596],
+   "auxiliary": 17,
+   "gate": 647,
+   "blend": 5
+  },
+  {
+   "label": "Z5 gate 835: trunc(gate/4) = 208 at threshold 208",
+   "group": "Z5",
+   "body_q14": [16274, 32, 78, 11, 16544, -171, 15, 312, 16057],
+   "q9_rb": [1097, 596],
+   "auxiliary": 17,
+   "gate": 835,
+   "blend": 5
+  },
+  {
+   "label": "Z5 gate 839: trunc(gate/4) = 209 at threshold 208",
+   "group": "Z5",
+   "body_q14": [16274, 32, 78, 11, 16544, -171, 15, 312, 16057],
+   "q9_rb": [1097, 596],
+   "auxiliary": 17,
+   "gate": 839,
+   "blend": 4
+  },
+  {
+   "label": "Z5 gate 963: trunc(gate/4) = 240 at threshold 240",
+   "group": "Z5",
+   "body_q14": [16274, 32, 78, 11, 16544, -171, 15, 312, 16057],
+   "q9_rb": [1097, 596],
+   "auxiliary": 17,
+   "gate": 963,
+   "blend": 4
+  },
+  {
+   "label": "Z5 gate 967: trunc(gate/4) = 241 at threshold 240",
+   "group": "Z5",
+   "body_q14": [16274, 32, 78, 11, 16544, -171, 15, 312, 16057],
+   "q9_rb": [1097, 596],
+   "auxiliary": 17,
+   "gate": 967,
+   "blend": 3
+  },
+  {
+   "label": "Z5 gate 1091: trunc(gate/4) = 272 at threshold 272",
+   "group": "Z5",
+   "body_q14": [16274, 32, 78, 11, 16544, -171, 15, 312, 16057],
+   "q9_rb": [1097, 596],
+   "auxiliary": 17,
+   "gate": 1091,
+   "blend": 3
+  },
+  {
+   "label": "Z5 gate 1095: trunc(gate/4) = 273 at threshold 272",
+   "group": "Z5",
+   "body_q14": [16274, 32, 78, 11, 16544, -171, 15, 312, 16057],
+   "q9_rb": [1097, 596],
+   "auxiliary": 17,
+   "gate": 1095,
+   "blend": 2
+  },
+  {
+   "label": "Z5 gate 1219: trunc(gate/4) = 304 at threshold 304",
+   "group": "Z5",
+   "body_q14": [16274, 32, 78, 11, 16544, -171, 15, 312, 16057],
+   "q9_rb": [1097, 596],
+   "auxiliary": 17,
+   "gate": 1219,
+   "blend": 2
+  },
+  {
+   "label": "Z5 gate 1223: trunc(gate/4) = 305 at threshold 304",
+   "group": "Z5",
+   "body_q14": [16274, 32, 78, 11, 16544, -171, 15, 312, 16057],
+   "q9_rb": [1097, 596],
+   "auxiliary": 17,
+   "gate": 1223,
+   "blend": 1
+  }
+ ]
+}

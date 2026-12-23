@@ -1,0 +1,21 @@
+{
+ "status": "pass",
+ "what": "the pair loads with only the unchanged official package's DLLs and Windows' own, and describes its parameters",
+ "pair": {
+  "core": {
+   "path": "bin/libdarktable.dll",
+   "sha256": "3be0d467f573e6089e8f90c366f2dd61cbc9a52ffcc036097b4a9e273b81939c"
+  },
+  "colorin": {
+   "path": "lib/darktable/plugins/libcolorin.dll",
+   "sha256": "c6d73f4f229af2ef956c066d1f146bd22691d476e648bffe7cc8127666e63395"
+  }
+ },
+ "module": {
+  "api_version": 8,
+  "params_version": 1009,
+  "type_name": "dt_iop_colorin_params_t",
+  "size": 1052
+ },
+ "probe": "tests/windows_probe.c"
+}

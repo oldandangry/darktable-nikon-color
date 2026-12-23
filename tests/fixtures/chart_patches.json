@@ -1,0 +1,31 @@
+{
+ "about": "A ColorChecker in two of DPReview's Z 7II studio test photos: the average raw values of each patch, black level subtracted, and the values its maker published for charts made before November 2014 (CIE xyY, illuminant D50, 2-degree observer). The photos are not included.",
+ "camera": "Z 7II",
+ "body_matrix_q14": [16301, 66, 17, 42, 16385, -43, -12, 203, 16193],
+ "patches": [
+  {"patch": "dark skin", "daylight": [549.49, 659.4, 459.0], "low_light": [613.82, 390.79, 113.91], "published_xyY": [0.43163, 0.37772, 0.1008]},
+  {"patch": "light skin", "daylight": [1846.99, 2313.51, 1830.64], "low_light": [2002.3, 1258.44, 452.19], "published_xyY": [0.41968, 0.37442, 0.34952]},
+  {"patch": "blue sky", "daylight": [635.28, 1763.89, 2160.98], "low_light": [666.56, 903.68, 509.41], "published_xyY": [0.27613, 0.30166, 0.18358]},
+  {"patch": "foliage", "daylight": [449.87, 1003.7, 518.92], "low_light": [560.66, 672.44, 167.07], "published_xyY": [0.37037, 0.44996, 0.13251]},
+  {"patch": "blue flower", "daylight": [1033.83, 2222.37, 2970.77], "low_light": [1353.37, 1343.52, 799.84], "published_xyY": [0.29993, 0.28562, 0.23039]},
+  {"patch": "bluish green", "daylight": [1083.47, 3721.11, 3201.17], "low_light": [1252.58, 2312.53, 964.36], "published_xyY": [0.28484, 0.39118, 0.4178]},
+  {"patch": "orange", "daylight": [2002.17, 1496.71, 498.62], "low_light": [2329.57, 1087.86, 166.11], "published_xyY": [0.52954, 0.40553, 0.31182]},
+  {"patch": "purplish blue", "daylight": [468.4, 1318.36, 2356.32], "low_light": [428.43, 531.25, 461.29], "published_xyY": [0.23057, 0.21069, 0.11263]},
+  {"patch": "moderate red", "daylight": [1636.02, 1033.49, 903.67], "low_light": [1980.07, 678.13, 229.82], "published_xyY": [0.50121, 0.3273, 0.19376]},
+  {"patch": "purple", "daylight": [396.3, 572.77, 834.79], "low_light": [547.78, 346.6, 209.61], "published_xyY": [0.33191, 0.24829, 0.06369]},
+  {"patch": "yellow green", "daylight": [1407.94, 3028.05, 1126.68], "low_light": [1881.82, 2267.03, 460.77], "published_xyY": [0.39836, 0.50082, 0.44456]},
+  {"patch": "orange yellow", "daylight": [2206.89, 2377.54, 649.96], "low_light": [2956.27, 1911.71, 261.96], "published_xyY": [0.49569, 0.44273, 0.43571]},
+  {"patch": "blue", "daylight": [254.54, 825.9, 1668.24], "low_light": [211.87, 298.39, 304.59], "published_xyY": [0.20187, 0.16925, 0.05752]},
+  {"patch": "green", "daylight": [573.13, 1970.0, 956.09], "low_light": [544.55, 1046.0, 274.81], "published_xyY": [0.32528, 0.50328, 0.23184]},
+  {"patch": "red", "daylight": [1249.73, 565.96, 384.62], "low_light": [1565.32, 374.5, 105.43], "published_xyY": [0.5686, 0.3303, 0.12565]},
+  {"patch": "yellow", "daylight": [2702.89, 3705.61, 999.06], "low_light": [3464.57, 2735.66, 423.29], "published_xyY": [0.46969, 0.47338, 0.59807]},
+  {"patch": "magenta", "daylight": [1618.23, 1306.51, 1837.7], "low_light": [2484.69, 925.65, 516.31], "published_xyY": [0.4159, 0.26883, 0.20087]},
+  {"patch": "cyan", "daylight": [480.4, 2183.51, 2746.83], "low_light": [457.21, 1121.6, 747.89], "published_xyY": [0.21316, 0.30234, 0.19301]},
+  {"patch": "white 9.5 (.05 D)", "daylight": [3804.07, 7444.39, 6660.82], "low_light": [3698.32, 3696.52, 1447.14], "published_xyY": [0.34698, 0.36081, 0.91314]},
+  {"patch": "neutral 8 (.23 D)", "daylight": [2444.35, 4857.82, 4413.25], "low_light": [2418.88, 2460.22, 973.98], "published_xyY": [0.34406, 0.35847, 0.58937]},
+  {"patch": "neutral 6.5 (.44 D)", "daylight": [1478.05, 2952.17, 2675.52], "low_light": [1576.83, 1618.83, 640.69], "published_xyY": [0.34322, 0.35817, 0.36323]},
+  {"patch": "neutral 5 (.70 D)", "daylight": [794.39, 1572.31, 1424.93], "low_light": [954.07, 973.79, 384.22], "published_xyY": [0.34462, 0.35799, 0.19154]},
+  {"patch": "neutral 3.5 (1.05 D)", "daylight": [377.59, 765.5, 706.02], "low_light": [495.62, 516.16, 206.17], "published_xyY": [0.34018, 0.35482, 0.08831]},
+  {"patch": "black 2 (1.5 D)", "daylight": [144.91, 290.15, 267.95], "low_light": [193.92, 197.65, 79.15], "published_xyY": [0.34061, 0.35379, 0.03105]}
+ ]
+}

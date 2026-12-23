@@ -1,0 +1,191 @@
+{
+  "build_status": "candidate",
+  "files": {
+    "colorin": {
+      "path": "lib/darktable/plugins/libcolorin.dll",
+      "sha256": "c6d73f4f229af2ef956c066d1f146bd22691d476e648bffe7cc8127666e63395"
+    },
+    "core": {
+      "path": "bin/libdarktable.dll",
+      "sha256": "3be0d467f573e6089e8f90c366f2dd61cbc9a52ffcc036097b4a9e273b81939c"
+    }
+  },
+  "qualification_note": "A successful build and stage do not qualify an exact host package.",
+  "schema_version": 1,
+  "source_manifest_sha256": "b7f90959a680954ccdb1c40edb8a1b2e1e38c9eef4f1edc536099563af577647",
+  "toolchain": {
+    "artifacts": {
+      "bin/libdarktable.dll": "3be0d467f573e6089e8f90c366f2dd61cbc9a52ffcc036097b4a9e273b81939c",
+      "lib/darktable/plugins/libcolorin.dll": "c6d73f4f229af2ef956c066d1f146bd22691d476e648bffe7cc8127666e63395"
+    },
+    "build_type": "Release",
+    "cmake": "cmake version 4.5.2",
+    "cmake_generator": "Ninja",
+    "cmake_reported_versions": {
+      "CMAKE_CACHE_MAJOR_VERSION": "4",
+      "CMAKE_CACHE_MINOR_VERSION": "5",
+      "CMAKE_CACHE_PATCH_VERSION": "2",
+      "CMAKE_PROJECT_VERSION": "0",
+      "CPACK_NSIS_GPHOTO2_PORT_VERSION": "0.12.2",
+      "CPACK_NSIS_GPHOTO2_VERSION": "2.5.34",
+      "Exiv2_PKGCONF_VERSION": "0.27.7",
+      "GLIB_gio-2.0_VERSION": "2.90.3",
+      "GLIB_glib-2.0_VERSION": "2.90.3",
+      "GLIB_gmodule-2.0_VERSION": "2.90.3",
+      "GLIB_gobject-2.0_VERSION": "2.90.3",
+      "GTK3_VERSION": "3.24.52",
+      "Glib_PKGCONF_VERSION": "2.90.3",
+      "Gphoto2_PKGCONF_VERSION": "2.5.34",
+      "Gphoto2_PORT_PKGCONF_VERSION": "0.12.2",
+      "GraphicsMagick_PKGCONF_VERSION": "1.3.50",
+      "JSON_GLIB_VERSION": "1.10.8",
+      "JXL_PKGCONF_VERSION": "0.13.0",
+      "JsonGlib_PKGCONF_VERSION": "1.10.8",
+      "LCMS2_VERSION": "2.20",
+      "LensFun_PKGCONF_VERSION": "0.3.4.0",
+      "Libsecret_VERSION": "0.21.8.2",
+      "Lua54_VERSION": "5.4.9",
+      "ONNXRUNTIME_DIRECTML_VERSION": "1.24.4",
+      "ONNXRUNTIME_VERSION": "1.24.4",
+      "OSMGpsMap_VERSION": "1.2.2",
+      "PC_IsoCodes_VERSION": "4.20.1",
+      "PC_LIBXML_VERSION": "2.15.4",
+      "PC_SQLite3_VERSION": "3.55.0",
+      "Pugixml_PKGCONF_VERSION": "1.16",
+      "RSVG2_VERSION": "2.63.5",
+      "WebP_PKGCONF_VERSION": "1.6.0",
+      "_brotli_libbrotlicommon_VERSION": "1.2.1",
+      "_brotli_libbrotlidec_VERSION": "1.2.1",
+      "_libidn2_VERSION": "2.3.8",
+      "_libpsl_VERSION": "0.23.3",
+      "_libssh2_VERSION": "1.11.1",
+      "_nghttp2_VERSION": "1.71.0",
+      "_nghttp3_VERSION": "1.19.0",
+      "_ngtcp2_libngtcp2_VERSION": "1.26.0",
+      "_ngtcp2_libngtcp2_crypto_ossl_VERSION": "1.26.0",
+      "_zstd_VERSION": "1.6.0"
+    },
+    "compiler": "cc.exe (Rev7, Built by MSYS2 project) 16.2.0",
+    "configuration_sha256": {
+      "CMakeCache.txt": "577b470437b16ab13160267d37948db36e3dc193cb0a6eecd062faf4e2c8820d",
+      "bin/config.h": "19786b1beb00dbd1ebfb1a306e434667a91d7f83be6a0c3bc4b26abe2ce72770",
+      "compile_commands.json": "49fe60f5301c91b7ba05a656f08aa31701d18770b776cf7732a171dbad9f2546"
+    },
+    "darktable_version": "5.8.0+nikon.1",
+    "ninja": "1.13.2",
+    "options": {
+      "BINARY_PACKAGE_BUILD": "ON",
+      "BUILD_DOCS": "OFF",
+      "BUILD_PRINT": "ON",
+      "BUILD_TESTING": "OFF",
+      "DONT_USE_INTERNAL_LUA": "ON",
+      "USE_AI": "ON",
+      "USE_AVIF": "ON",
+      "USE_CAMERA_SUPPORT": "ON",
+      "USE_GMIC": "OFF",
+      "USE_GRAPHICSMAGICK": "ON",
+      "USE_HEIF": "ON",
+      "USE_ICU": "ON",
+      "USE_IMAGEMAGICK": "OFF",
+      "USE_JXL": "ON",
+      "USE_LIBSECRET": "ON",
+      "USE_LUA": "ON",
+      "USE_MAP": "ON",
+      "USE_MCP": "ON",
+      "USE_OPENCL": "ON",
+      "USE_OPENCV": "ON",
+      "USE_OPENEXR": "ON",
+      "USE_OPENJPEG": "ON"
+    },
+    "toolchain": "msys2",
+    "windows_sdk": {
+      "components": [
+        {
+          "name": "exiv2",
+          "version": "0.27.7"
+        },
+        {
+          "name": "openexr",
+          "version": "3.5.5-1"
+        },
+        {
+          "name": "imath",
+          "version": "3.2.3-4"
+        },
+        {
+          "name": "libavif",
+          "version": "1.4.2-2"
+        },
+        {
+          "name": "libheif",
+          "version": "1.23.7-3"
+        },
+        {
+          "name": "lua",
+          "version": "5.4.9-1"
+        },
+        {
+          "name": "libgphoto2",
+          "version": "2.5.34-2"
+        },
+        {
+          "name": "osm-gps-map",
+          "version": "1.2.2-1"
+        },
+        {
+          "name": "graphicsmagick",
+          "version": "1.3.50-1"
+        },
+        {
+          "name": "onnxruntime",
+          "version": "1.24.4"
+        },
+        {
+          "name": "libexif",
+          "version": "0.6.26-1"
+        },
+        {
+          "name": "libsoup3",
+          "version": "3.8.2-1"
+        },
+        {
+          "name": "jxl",
+          "version": "0.13.0-1"
+        },
+        {
+          "name": "openjpeg",
+          "version": "2.5.4-2"
+        },
+        {
+          "name": "icu",
+          "version": "79.1-1"
+        },
+        {
+          "name": "libsecret",
+          "version": "0.21.8.2-1"
+        },
+        {
+          "name": "highway",
+          "version": "1.4.0-3"
+        },
+        {
+          "name": "libgcrypt",
+          "version": "1.12.5-1"
+        },
+        {
+          "name": "libgpg-error",
+          "version": "1.62-1"
+        },
+        {
+          "name": "opencv",
+          "version": "5.1.0-2"
+        }
+      ],
+      "lock_sha256": "dccb2d3e74cd9e038ad74a1185b92245e343f8b360a8fe17014f4ef4d7e5bdaa",
+      "manifest_sha256": "430bc05b2800918d14ad2910ab9e00c4050963ddc309061c07cee69179a2ce0c",
+      "profile": "darktable-5.8.0-windows-x64",
+      "toolchain_packages": 117
+    }
+  },
+  "upstream_commit": "f3d053079ad7634bb614d9fa5f51ea6f181600a2"
+}

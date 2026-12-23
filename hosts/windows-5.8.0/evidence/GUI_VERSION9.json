@@ -1,0 +1,564 @@
+{
+ "status": "pass",
+ "version": "darktable 5.8.0+nikon.1",
+ "pair": {
+  "core": {
+   "path": "bin/libdarktable.dll",
+   "sha256": "3be0d467f573e6089e8f90c366f2dd61cbc9a52ffcc036097b4a9e273b81939c"
+  },
+  "colorin": {
+   "path": "lib/darktable/plugins/libcolorin.dll",
+   "sha256": "c6d73f4f229af2ef956c066d1f146bd22691d476e648bffe7cc8127666e63395"
+  }
+ },
+ "what": "the white-balance sequence of a version-9 camera on darktable's two live pipes, and a one-pixel probe, against tests/reference",
+ "original_offline": "only darktable's local copy was there from before Nikon was turned on",
+ "sessions": [
+  {
+   "file": "Z5 II (1)",
+   "original_offline": false,
+   "opencl": "off",
+   "session": {
+    "status": "PASS",
+    "message": "version-9 live WB samples and no-commit probe captured",
+    "colorin_params_sha256": "9be803ab703e045bbd89a0a13ae3837c1528e86ab5ba73852121cc3c22de49bf",
+    "wb_params_sha256": "0179a832495c49f779096911b10506a300d334b36fe204ad0f1ad4e4d9d469fd",
+    "wb_enabled": true
+   },
+   "steps": [
+    "activation at the as-shot gains renders both pipes",
+    "red gain x1.1 renders both pipes",
+    "the as-shot gains restored render both pipes",
+    "white balance disabled renders both pipes",
+    "white balance enabled again renders both pipes"
+   ],
+   "probe_against_reference": {
+    "as_shot": 0.0,
+    "red_x1.1": 0.0,
+    "wb_disabled": 0.0,
+    "as_shot_restored": 0.0
+   },
+   "live_against_reference": {
+    "as_shot": {
+     "full": {
+      "samples": 16,
+      "blend": 1,
+      "maximum_absolute_error": 0.0
+     },
+     "preview": {
+      "samples": 16,
+      "blend": 1,
+      "maximum_absolute_error": 0.0
+     }
+    },
+    "changed": {
+     "full": {
+      "samples": 16,
+      "blend": 1,
+      "maximum_absolute_error": 0.0
+     },
+     "preview": {
+      "samples": 16,
+      "blend": 1,
+      "maximum_absolute_error": 0.0
+     }
+    },
+    "restored": {
+     "full": {
+      "samples": 16,
+      "blend": 1,
+      "maximum_absolute_error": 0.0
+     },
+     "preview": {
+      "samples": 16,
+      "blend": 1,
+      "maximum_absolute_error": 0.0
+     }
+    },
+    "disabled": {
+     "full": {
+      "samples": 16,
+      "blend": 1,
+      "maximum_absolute_error": 0.0
+     },
+     "preview": {
+      "samples": 16,
+      "blend": 1,
+      "maximum_absolute_error": 0.0
+     }
+    },
+    "enabled": {
+     "full": {
+      "samples": 16,
+      "blend": 1,
+      "maximum_absolute_error": 0.0
+     },
+     "preview": {
+      "samples": 16,
+      "blend": 1,
+      "maximum_absolute_error": 0.0
+     }
+    }
+   },
+   "zero_filled_inputs_after_colorin": [
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Z6III (2)",
+   "original_offline": false,
+   "opencl": "off",
+   "session": {
+    "status": "PASS",
+    "message": "version-9 live WB samples and no-commit probe captured",
+    "colorin_params_sha256": "9be803ab703e045bbd89a0a13ae3837c1528e86ab5ba73852121cc3c22de49bf",
+    "wb_params_sha256": "8103f0a9f25099df04343f72fc6400fd8bc5ffa84f7819b551e57afe57038361",
+    "wb_enabled": true
+   },
+   "steps": [
+    "activation at the as-shot gains renders both pipes",
+    "red gain x1.1 renders both pipes",
+    "the as-shot gains restored render both pipes",
+    "white balance disabled renders both pipes",
+    "white balance enabled again renders both pipes"
+   ],
+   "probe_against_reference": {
+    "as_shot": 0.0,
+    "red_x1.1": 0.0,
+    "wb_disabled": 0.0,
+    "as_shot_restored": 0.0
+   },
+   "live_against_reference": {
+    "as_shot": {
+     "full": {
+      "samples": 16,
+      "blend": 2,
+      "maximum_absolute_error": 0.0
+     },
+     "preview": {
+      "samples": 16,
+      "blend": 2,
+      "maximum_absolute_error": 0.0
+     }
+    },
+    "changed": {
+     "full": {
+      "samples": 16,
+      "blend": 0,
+      "maximum_absolute_error": 0.0
+     },
+     "preview": {
+      "samples": 16,
+      "blend": 0,
+      "maximum_absolute_error": 0.0
+     }
+    },
+    "restored": {
+     "full": {
+      "samples": 16,
+      "blend": 2,
+      "maximum_absolute_error": 0.0
+     },
+     "preview": {
+      "samples": 16,
+      "blend": 2,
+      "maximum_absolute_error": 0.0
+     }
+    },
+    "disabled": {
+     "full": {
+      "samples": 16,
+      "blend": 0,
+      "maximum_absolute_error": 0.0
+     },
+     "preview": {
+      "samples": 16,
+      "blend": 0,
+      "maximum_absolute_error": 0.0
+     }
+    },
+    "enabled": {
+     "full": {
+      "samples": 16,
+      "blend": 2,
+      "maximum_absolute_error": 0.0
+     },
+     "preview": {
+      "samples": 16,
+      "blend": 2,
+      "maximum_absolute_error": 0.0
+     }
+    }
+   },
+   "zero_filled_inputs_after_colorin": [
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Z 8 (2)",
+   "original_offline": false,
+   "opencl": "off",
+   "session": {
+    "status": "PASS",
+    "message": "version-9 live WB samples and no-commit probe captured",
+    "colorin_params_sha256": "9be803ab703e045bbd89a0a13ae3837c1528e86ab5ba73852121cc3c22de49bf",
+    "wb_params_sha256": "a0e530734327ea03c793255f9d44f473999f1fabff622ee0823b9f7935dccbf5",
+    "wb_enabled": true
+   },
+   "steps": [
+    "activation at the as-shot gains renders both pipes",
+    "red gain x1.1 renders both pipes",
+    "the as-shot gains restored render both pipes",
+    "white balance disabled renders both pipes",
+    "white balance enabled again renders both pipes"
+   ],
+   "probe_against_reference": {
+    "as_shot": 0.0,
+    "red_x1.1": 0.0,
+    "wb_disabled": 0.0,
+    "as_shot_restored": 0.0
+   },
+   "live_against_reference": {
+    "as_shot": {
+     "full": {
+      "samples": 16,
+      "blend": 1,
+      "maximum_absolute_error": 0.0
+     },
+     "preview": {
+      "samples": 16,
+      "blend": 1,
+      "maximum_absolute_error": 0.0
+     }
+    },
+    "changed": {
+     "full": {
+      "samples": 16,
+      "blend": 1,
+      "maximum_absolute_error": 0.0
+     },
+     "preview": {
+      "samples": 16,
+      "blend": 1,
+      "maximum_absolute_error": 0.0
+     }
+    },
+    "restored": {
+     "full": {
+      "samples": 16,
+      "blend": 1,
+      "maximum_absolute_error": 0.0
+     },
+     "preview": {
+      "samples": 16,
+      "blend": 1,
+      "maximum_absolute_error": 0.0
+     }
+    },
+    "disabled": {
+     "full": {
+      "samples": 16,
+      "blend": 1,
+      "maximum_absolute_error": 0.0
+     },
+     "preview": {
+      "samples": 16,
+      "blend": 1,
+      "maximum_absolute_error": 0.0
+     }
+    },
+    "enabled": {
+     "full": {
+      "samples": 16,
+      "blend": 1,
+      "maximum_absolute_error": 0.0
+     },
+     "preview": {
+      "samples": 16,
+      "blend": 1,
+      "maximum_absolute_error": 0.0
+     }
+    }
+   },
+   "zero_filled_inputs_after_colorin": [
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Z 9 (1)",
+   "original_offline": false,
+   "opencl": "off",
+   "session": {
+    "status": "PASS",
+    "message": "version-9 live WB samples and no-commit probe captured",
+    "colorin_params_sha256": "9be803ab703e045bbd89a0a13ae3837c1528e86ab5ba73852121cc3c22de49bf",
+    "wb_params_sha256": "72b1753e721fb1332155611d246dc1d1b91314e4dadc638f50dd59c4abd346ad",
+    "wb_enabled": true
+   },
+   "steps": [
+    "activation at the as-shot gains renders both pipes",
+    "red gain x1.1 renders both pipes",
+    "the as-shot gains restored render both pipes",
+    "white balance disabled renders both pipes",
+    "white balance enabled again renders both pipes"
+   ],
+   "probe_against_reference": {
+    "as_shot": 0.0,
+    "red_x1.1": 0.0,
+    "wb_disabled": 0.0,
+    "as_shot_restored": 0.0
+   },
+   "live_against_reference": {
+    "as_shot": {
+     "full": {
+      "samples": 16,
+      "blend": 1,
+      "maximum_absolute_error": 0.0
+     },
+     "preview": {
+      "samples": 16,
+      "blend": 1,
+      "maximum_absolute_error": 0.0
+     }
+    },
+    "changed": {
+     "full": {
+      "samples": 16,
+      "blend": 1,
+      "maximum_absolute_error": 0.0
+     },
+     "preview": {
+      "samples": 16,
+      "blend": 1,
+      "maximum_absolute_error": 0.0
+     }
+    },
+    "restored": {
+     "full": {
+      "samples": 16,
+      "blend": 1,
+      "maximum_absolute_error": 0.0
+     },
+     "preview": {
+      "samples": 16,
+      "blend": 1,
+      "maximum_absolute_error": 0.0
+     }
+    },
+    "disabled": {
+     "full": {
+      "samples": 16,
+      "blend": 1,
+      "maximum_absolute_error": 0.0
+     },
+     "preview": {
+      "samples": 16,
+      "blend": 1,
+      "maximum_absolute_error": 0.0
+     }
+    },
+    "enabled": {
+     "full": {
+      "samples": 16,
+      "blend": 1,
+      "maximum_absolute_error": 0.0
+     },
+     "preview": {
+      "samples": 16,
+      "blend": 1,
+      "maximum_absolute_error": 0.0
+     }
+    }
+   },
+   "zero_filled_inputs_after_colorin": [
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Z f (1)",
+   "original_offline": false,
+   "opencl": "off",
+   "session": {
+    "status": "PASS",
+    "message": "version-9 live WB samples and no-commit probe captured",
+    "colorin_params_sha256": "9be803ab703e045bbd89a0a13ae3837c1528e86ab5ba73852121cc3c22de49bf",
+    "wb_params_sha256": "80fb3d2b6a0e3c391f4ac1b24c9f93dfc666b2fb1188767c2bd59ae9bda8456e",
+    "wb_enabled": true
+   },
+   "steps": [
+    "activation at the as-shot gains renders both pipes",
+    "red gain x1.1 renders both pipes",
+    "the as-shot gains restored render both pipes",
+    "white balance disabled renders both pipes",
+    "white balance enabled again renders both pipes"
+   ],
+   "probe_against_reference": {
+    "as_shot": 0.0,
+    "red_x1.1": 0.0,
+    "wb_disabled": 0.0,
+    "as_shot_restored": 0.0
+   },
+   "live_against_reference": {
+    "as_shot": {
+     "full": {
+      "samples": 16,
+      "blend": 6,
+      "maximum_absolute_error": 0.0
+     },
+     "preview": {
+      "samples": 16,
+      "blend": 6,
+      "maximum_absolute_error": 0.0
+     }
+    },
+    "changed": {
+     "full": {
+      "samples": 16,
+      "blend": 4,
+      "maximum_absolute_error": 0.0
+     },
+     "preview": {
+      "samples": 16,
+      "blend": 4,
+      "maximum_absolute_error": 0.0
+     }
+    },
+    "restored": {
+     "full": {
+      "samples": 16,
+      "blend": 6,
+      "maximum_absolute_error": 0.0
+     },
+     "preview": {
+      "samples": 16,
+      "blend": 6,
+      "maximum_absolute_error": 0.0
+     }
+    },
+    "disabled": {
+     "full": {
+      "samples": 16,
+      "blend": 4,
+      "maximum_absolute_error": 0.0
+     },
+     "preview": {
+      "samples": 16,
+      "blend": 4,
+      "maximum_absolute_error": 0.0
+     }
+    },
+    "enabled": {
+     "full": {
+      "samples": 16,
+      "blend": 6,
+      "maximum_absolute_error": 0.0
+     },
+     "preview": {
+      "samples": 16,
+      "blend": 6,
+      "maximum_absolute_error": 0.0
+     }
+    }
+   },
+   "zero_filled_inputs_after_colorin": [
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Z 8 (4)",
+   "original_offline": true,
+   "opencl": "off",
+   "session": {
+    "status": "PASS",
+    "message": "version-9 live WB samples and no-commit probe captured",
+    "colorin_params_sha256": "9be803ab703e045bbd89a0a13ae3837c1528e86ab5ba73852121cc3c22de49bf",
+    "wb_params_sha256": "1c53d79b5a5e8825fee36f4b70d0fa65d94514400863a17a74fa5e477d422778",
+    "wb_enabled": true
+   },
+   "steps": [
+    "activation at the as-shot gains renders both pipes",
+    "red gain x1.1 renders both pipes",
+    "the as-shot gains restored render both pipes",
+    "white balance disabled renders both pipes",
+    "white balance enabled again renders both pipes"
+   ],
+   "probe_against_reference": {
+    "as_shot": 0.0,
+    "red_x1.1": 0.0,
+    "wb_disabled": 0.0,
+    "as_shot_restored": 0.0
+   },
+   "live_against_reference": {
+    "as_shot": {
+     "full": {
+      "samples": 16,
+      "blend": 0,
+      "maximum_absolute_error": 0.0
+     },
+     "preview": {
+      "samples": 16,
+      "blend": 0,
+      "maximum_absolute_error": 0.0
+     }
+    },
+    "changed": {
+     "full": {
+      "samples": 16,
+      "blend": 0,
+      "maximum_absolute_error": 0.0
+     },
+     "preview": {
+      "samples": 16,
+      "blend": 0,
+      "maximum_absolute_error": 0.0
+     }
+    },
+    "restored": {
+     "full": {
+      "samples": 16,
+      "blend": 0,
+      "maximum_absolute_error": 0.0
+     },
+     "preview": {
+      "samples": 16,
+      "blend": 0,
+      "maximum_absolute_error": 0.0
+     }
+    },
+    "disabled": {
+     "full": {
+      "samples": 16,
+      "blend": 0,
+      "maximum_absolute_error": 0.0
+     },
+     "preview": {
+      "samples": 16,
+      "blend": 0,
+      "maximum_absolute_error": 0.0
+     }
+    },
+    "enabled": {
+     "full": {
+      "samples": 16,
+      "blend": 0,
+      "maximum_absolute_error": 0.0
+     },
+     "preview": {
+      "samples": 16,
+      "blend": 0,
+      "maximum_absolute_error": 0.0
+     }
+    }
+   },
+   "zero_filled_inputs_after_colorin": [
+    0,
+    0
+   ]
+  }
+ ]
+}
